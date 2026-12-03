@@ -72,19 +72,16 @@
     .stat-l{font-family:var(--fmono);font-size:0.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em}
 
     /* VERTICAL TIMELINE beside the publication cards (rows are built by script around each card) */
-    .tl-row{position:relative;display:grid;grid-template-columns:76px 1fr;column-gap:40px}
-    .tl-row::before{content:'';position:absolute;left:95px;top:0;bottom:-18px;width:2px;background:#D5DCE9}
+    .tl-row{position:relative;padding-left:36px}
+    .tl-row::before{content:'';position:absolute;left:5px;top:0;bottom:-18px;width:2px;background:#D5DCE9}
     .tl-row.first::before{top:36px}
     .tl-row.last::before{bottom:auto;height:36px}
     .tl-row.first.last::before{display:none}
-    .tl-node{position:absolute;left:90px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--white);transition:transform 0.25s var(--ease);z-index:1}
+    .tl-node{position:absolute;left:0;top:30px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--white);transition:transform 0.25s var(--ease);z-index:1}
     .tl-node.pre{background:var(--white);box-shadow:inset 0 0 0 2px var(--slate),0 0 0 4px var(--white)}
     .tl-row:hover .tl-node{transform:scale(1.3)}
-    .tl-when{padding-top:27px;text-align:right;font-family:var(--fmono);line-height:1.25}
-    .tl-md{display:block;font-size:0.78rem;font-weight:500;color:var(--t1)}
-    .tl-y{display:block;font-size:0.62rem;color:var(--t3);letter-spacing:0.06em}
-    .pub-list.no-tl .tl-row{display:block;padding-left:0}
-    .pub-list.no-tl .tl-row::before,.pub-list.no-tl .tl-node,.pub-list.no-tl .tl-when{display:none}
+    .pub-list.no-tl .tl-row{padding-left:0}
+    .pub-list.no-tl .tl-row::before,.pub-list.no-tl .tl-node{display:none}
 
     /* SECTION */
     .sec{padding:var(--gap) 0}
@@ -250,10 +247,7 @@
       .stat{padding:26px 8px}
       .stat-n{font-size:2rem}
       .stat-l{font-size:0.6rem;letter-spacing:0.06em}
-      .tl-row{grid-template-columns:1fr;padding-left:24px}
-      .tl-row::before{left:5px}
-      .tl-when{display:none}
-      .tl-node{left:0}
+      .tl-row{padding-left:24px}
     }
   </style>
 </head>
@@ -340,10 +334,36 @@
         <div class="year-line"></div>
       </div>
 
-      <!-- Proximal Junctional Odontoid Fracture (published 16 Nov 2026) -->
-      <article class="pub-card esj rv" data-journal="esj" data-date="2026-11-16">
+      <!-- NEW: Morbid Obesity Spine Surgery SR/MA (newest — JBJSOA-D-26-00231R3, in production, DOI pending: 10.2106/JBJS.OA.26.00231) -->
+      <article class="pub-card jbjs rv" data-journal="jbjs">
         <div class="pub-rail">
           <div class="pub-index">01</div>
+          <div class="pub-index-slash">/ 19</div>
+        </div>
+        <div class="pub-body">
+          <div class="pub-top">
+            <div class="pub-badges">
+              <span class="journal-badge jbjs">JBJS Open Access</span>
+              <span class="type-badge">SR / Meta-Analysis</span>
+            </div>
+            <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Accepted · In Production</span>
+          </div>
+          <div class="pub-title">Is Morbid Obesity a Risk Factor or Simply a Surgical Challenge? A Systematic Review and Meta-Analysis of Spine Surgery Outcomes</div>
+          <div class="pub-divider"></div>
+          <div class="pub-meta">
+            <div class="pub-role"><span class="role-dot"></span>Corresponding Author</div>
+            <span class="pub-doi pub-doi--soon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              DOI &middot; Coming Soon
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Proximal Junctional Odontoid Fracture (published 16 Nov 2026) -->
+      <article class="pub-card esj rv" data-journal="esj">
+        <div class="pub-rail">
+          <div class="pub-index">02</div>
           <div class="pub-index-slash">/ 19</div>
         </div>
         <div class="pub-body">
@@ -366,10 +386,36 @@
         </div>
       </article>
 
-      <!-- INOM Evidence Map preprint (11 Nov 2026) -->
-      <article class="pub-card rsq rv" data-journal="rsq" data-date="2026-11-11">
+      <!-- GBD 2023 low back pain India (Accepted JBJS Open Access, DOI pending) -->
+      <article class="pub-card jbjs rv" data-journal="jbjs">
         <div class="pub-rail">
-          <div class="pub-index">02</div>
+          <div class="pub-index">03</div>
+          <div class="pub-index-slash">/ 19</div>
+        </div>
+        <div class="pub-body">
+          <div class="pub-top">
+            <div class="pub-badges">
+              <span class="journal-badge jbjs">JBJS Open Access</span>
+              <span class="type-badge">GBD Systematic Analysis</span>
+            </div>
+            <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Accepted Oct 16, 2026 · Online First</span>
+          </div>
+          <div class="pub-title">National and subnational burden of low back pain in India, 1990&ndash;2023: a systematic analysis for the Global Burden of Disease Study 2023</div>
+          <div class="pub-divider"></div>
+          <div class="pub-meta">
+            <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
+            <span class="pub-doi pub-doi--soon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              DOI &middot; Coming Soon
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- INOM Evidence Map preprint (11 Nov 2026) -->
+      <article class="pub-card rsq rv" data-journal="rsq">
+        <div class="pub-rail">
+          <div class="pub-index">04</div>
           <div class="pub-index-slash">/ 19</div>
         </div>
         <div class="pub-body">
@@ -393,9 +439,9 @@
       </article>
 
       <!-- INOM Diagnostic Accuracy preprint (10 Nov 2026) -->
-      <article class="pub-card rsq rv" data-journal="rsq" data-date="2026-11-10">
+      <article class="pub-card rsq rv" data-journal="rsq">
         <div class="pub-rail">
-          <div class="pub-index">03</div>
+          <div class="pub-index">05</div>
           <div class="pub-index-slash">/ 19</div>
         </div>
         <div class="pub-body">
@@ -418,87 +464,10 @@
         </div>
       </article>
 
-      <!-- Morbid Obesity Spine Surgery SR/MA (JBJSOA-D-26-00231R3, in production, DOI pending: 10.2106/JBJS.OA.26.00231) -->
-      <article class="pub-card jbjs rv" data-journal="jbjs" data-date="2026-11">
-        <div class="pub-rail">
-          <div class="pub-index">04</div>
-          <div class="pub-index-slash">/ 19</div>
-        </div>
-        <div class="pub-body">
-          <div class="pub-top">
-            <div class="pub-badges">
-              <span class="journal-badge jbjs">JBJS Open Access</span>
-              <span class="type-badge">SR / Meta-Analysis</span>
-            </div>
-            <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Accepted · In Production</span>
-          </div>
-          <div class="pub-title">Is Morbid Obesity a Risk Factor or Simply a Surgical Challenge? A Systematic Review and Meta-Analysis of Spine Surgery Outcomes</div>
-          <div class="pub-divider"></div>
-          <div class="pub-meta">
-            <div class="pub-role"><span class="role-dot"></span>Corresponding Author</div>
-            <span class="pub-doi pub-doi--soon">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              DOI &middot; Coming Soon
-            </span>
-          </div>
-        </div>
-      </article>
-
-      <article class="pub-card joa rv" data-journal="joa" data-date="2026-10-22">
-        <div class="pub-rail">
-          <div class="pub-index">05</div>
-          <div class="pub-index-slash">/ 19</div>
-        </div>
-        <div class="pub-body">
-          <div class="pub-top">
-            <div class="pub-badges">
-              <span class="journal-badge joa">Journal of Arthroplasty</span>
-              <span class="type-badge">LLM Evaluation &middot; Clinical AI</span>
-            </div>
-            <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>October 22, 2026</span>
-          </div>
-          <div class="pub-title">Evaluating Large Language Models for Patient-Facing Total Knee Arthroplasty Information in Knee Osteoarthritis: Development and Application of the Composite Clinical Reliability Score (CCRS)</div>
-          <div class="pub-divider"></div>
-          <div class="pub-meta">
-            <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
-            <a href="https://doi.org/10.1016/j.arth.2026.10.030" target="_blank" rel="noopener" class="pub-doi">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-              View Full Text · DOI
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- GBD 2023 low back pain India (Accepted JBJS Open Access, DOI pending) -->
-      <article class="pub-card jbjs rv" data-journal="jbjs" data-date="2026-10-16">
+      <!-- Aggressive Lesions of C2 Vertebra (published 27 Sep 2026) -->
+      <article class="pub-card ijo rv" data-journal="ijo">
         <div class="pub-rail">
           <div class="pub-index">06</div>
-          <div class="pub-index-slash">/ 19</div>
-        </div>
-        <div class="pub-body">
-          <div class="pub-top">
-            <div class="pub-badges">
-              <span class="journal-badge jbjs">JBJS Open Access</span>
-              <span class="type-badge">GBD Systematic Analysis</span>
-            </div>
-            <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Accepted Oct 16, 2026 · Online First</span>
-          </div>
-          <div class="pub-title">National and subnational burden of low back pain in India, 1990&ndash;2023: a systematic analysis for the Global Burden of Disease Study 2023</div>
-          <div class="pub-divider"></div>
-          <div class="pub-meta">
-            <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
-            <span class="pub-doi pub-doi--soon">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              DOI &middot; Coming Soon
-            </span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Aggressive Lesions of C2 Vertebra (published 27 Sep 2026) -->
-      <article class="pub-card ijo rv" data-journal="ijo" data-date="2026-09-27">
-        <div class="pub-rail">
-          <div class="pub-index">07</div>
           <div class="pub-index-slash">/ 19</div>
         </div>
         <div class="pub-body">
@@ -521,7 +490,32 @@
         </div>
       </article>
 
-      <article class="pub-card jocr rv" data-journal="jocr" data-date="2026-08">
+      <article class="pub-card joa rv" data-journal="joa">
+        <div class="pub-rail">
+          <div class="pub-index">07</div>
+          <div class="pub-index-slash">/ 19</div>
+        </div>
+        <div class="pub-body">
+          <div class="pub-top">
+            <div class="pub-badges">
+              <span class="journal-badge joa">Journal of Arthroplasty</span>
+              <span class="type-badge">LLM Evaluation &middot; Clinical AI</span>
+            </div>
+            <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>October 22, 2026</span>
+          </div>
+          <div class="pub-title">Evaluating Large Language Models for Patient-Facing Total Knee Arthroplasty Information in Knee Osteoarthritis: Development and Application of the Composite Clinical Reliability Score (CCRS)</div>
+          <div class="pub-divider"></div>
+          <div class="pub-meta">
+            <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
+            <a href="https://doi.org/10.1016/j.arth.2026.10.030" target="_blank" rel="noopener" class="pub-doi">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              View Full Text · DOI
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub-card jocr rv" data-journal="jocr">
         <div class="pub-rail">
           <div class="pub-index">08</div>
           <div class="pub-index-slash">/ 19</div>
@@ -546,34 +540,9 @@
         </div>
       </article>
 
-      <article class="pub-card jbjs rv" data-journal="jbjs" data-date="2026-08">
+      <article class="pub-card esj rv" data-journal="esj">
         <div class="pub-rail">
           <div class="pub-index">09</div>
-          <div class="pub-index-slash">/ 19</div>
-        </div>
-        <div class="pub-body">
-          <div class="pub-top">
-            <div class="pub-badges">
-              <span class="journal-badge jbjs">JBJS Open Access</span>
-              <span class="type-badge">Agentic AI · SR Automation</span>
-            </div>
-            <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>August 2026</span>
-          </div>
-          <div class="pub-title">A Locally Executed Agentic AI Framework for Deduplication, Screening, and Structured Data Extraction in Spine Surgery Systematic Reviews: A PRISMA-trAIce Compliant Evaluation</div>
-          <div class="pub-divider"></div>
-          <div class="pub-meta">
-            <div class="pub-role"><span class="role-dot"></span>Author</div>
-            <a href="https://doi.org/10.2106/jbjs.oa.26.00102" target="_blank" rel="noopener" class="pub-doi">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-              View Full Text · DOI
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="pub-card esj rv" data-journal="esj" data-date="2026-07-23">
-        <div class="pub-rail">
-          <div class="pub-index">10</div>
           <div class="pub-index-slash">/ 19</div>
         </div>
         <div class="pub-body">
@@ -596,9 +565,10 @@
         </div>
       </article>
 
-      <article class="pub-card esj rv" data-journal="esj" data-date="2026-07-18">
+      <!-- 0 (newest — Accepted) -->
+      <article class="pub-card esj rv" data-journal="esj">
         <div class="pub-rail">
-          <div class="pub-index">11</div>
+          <div class="pub-index">10</div>
           <div class="pub-index-slash">/ 19</div>
         </div>
         <div class="pub-body">
@@ -621,7 +591,34 @@
         </div>
       </article>
 
-      <article class="pub-card gsj rv" data-journal="gsj" data-date="2026-06-26">
+      <!-- 1 (In Press) -->
+      <article class="pub-card jbjs rv" data-journal="jbjs">
+        <div class="pub-rail">
+          <div class="pub-index">11</div>
+          <div class="pub-index-slash">/ 19</div>
+        </div>
+        <div class="pub-body">
+          <div class="pub-top">
+            <div class="pub-badges">
+              <span class="journal-badge jbjs">JBJS Open Access</span>
+              <span class="type-badge">Agentic AI · SR Automation</span>
+            </div>
+            <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>August 2026</span>
+          </div>
+          <div class="pub-title">A Locally Executed Agentic AI Framework for Deduplication, Screening, and Structured Data Extraction in Spine Surgery Systematic Reviews: A PRISMA-trAIce Compliant Evaluation</div>
+          <div class="pub-divider"></div>
+          <div class="pub-meta">
+            <div class="pub-role"><span class="role-dot"></span>Author</div>
+            <a href="https://doi.org/10.2106/jbjs.oa.26.00102" target="_blank" rel="noopener" class="pub-doi">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              View Full Text · DOI
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1 -->
+      <article class="pub-card gsj rv" data-journal="gsj">
         <div class="pub-rail">
           <div class="pub-index">12</div>
           <div class="pub-index-slash">/ 19</div>
@@ -646,7 +643,8 @@
         </div>
       </article>
 
-      <article class="pub-card esj rv d1" data-journal="esj" data-date="2026-06-09">
+      <!-- 2 -->
+      <article class="pub-card esj rv d1" data-journal="esj">
         <div class="pub-rail">
           <div class="pub-index">13</div>
           <div class="pub-index-slash">/ 19</div>
@@ -671,7 +669,8 @@
         </div>
       </article>
 
-      <article class="pub-card ijo rv d2" data-journal="ijo" data-date="2026-05-26">
+      <!-- 3 -->
+      <article class="pub-card ijo rv d2" data-journal="ijo">
         <div class="pub-rail">
           <div class="pub-index">14</div>
           <div class="pub-index-slash">/ 19</div>
@@ -696,7 +695,8 @@
         </div>
       </article>
 
-      <article class="pub-card gsj rv" data-journal="gsj" data-date="2026-04-21">
+      <!-- 4 -->
+      <article class="pub-card gsj rv" data-journal="gsj">
         <div class="pub-rail">
           <div class="pub-index">15</div>
           <div class="pub-index-slash">/ 19</div>
@@ -721,7 +721,8 @@
         </div>
       </article>
 
-      <article class="pub-card gsj rv d1" data-journal="gsj" data-date="2026-03-05">
+      <!-- 5 -->
+      <article class="pub-card gsj rv d1" data-journal="gsj">
         <div class="pub-rail">
           <div class="pub-index">16</div>
           <div class="pub-index-slash">/ 19</div>
@@ -746,7 +747,8 @@
         </div>
       </article>
 
-      <article class="pub-card wjr rv d2" data-journal="wjr" data-date="2026-03">
+      <!-- 6 -->
+      <article class="pub-card wjr rv d2" data-journal="wjr">
         <div class="pub-rail">
           <div class="pub-index">17</div>
           <div class="pub-index-slash">/ 19</div>
@@ -771,7 +773,8 @@
         </div>
       </article>
 
-      <article class="pub-card gsj rv" data-journal="gsj" data-date="2026-02-11">
+      <!-- 7 -->
+      <article class="pub-card gsj rv" data-journal="gsj">
         <div class="pub-rail">
           <div class="pub-index">18</div>
           <div class="pub-index-slash">/ 19</div>
@@ -796,7 +799,8 @@
         </div>
       </article>
 
-      <article class="pub-card gsj rv d1" data-journal="gsj" data-date="2026-02-10">
+      <!-- 8 -->
+      <article class="pub-card gsj rv d1" data-journal="gsj">
         <div class="pub-rail">
           <div class="pub-index">19</div>
           <div class="pub-index-slash">/ 19</div>
@@ -907,28 +911,18 @@
   hbg.addEventListener('click',()=>nl.classList.toggle('open'));
   nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
 
-  /* VERTICAL TIMELINE — wrap each card in a row with its date and a point on the line.
-     Dates come from the card's data-date: YYYY-MM-DD, or YYYY-MM when only the month is known. */
-  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  /* VERTICAL TIMELINE — wrap each card in a row with a point on the line, in the card's journal colour */
   const pubList=document.getElementById('pub-list'),cards=Array.from(pubList.querySelectorAll('.pub-card'));
   cards.forEach(c=>{
-    const row=document.createElement('div'),when=document.createElement('div'),node=document.createElement('span');
+    const row=document.createElement('div'),node=document.createElement('span');
     row.className='tl-row';
     ['rv','d1','d2','d3'].forEach(k=>{if(c.classList.contains(k)){c.classList.remove(k);row.classList.add(k)}});
-    when.className='tl-when';
-    when.setAttribute('aria-hidden','true');
-    if(c.dataset.date){
-      const[y,m,d]=c.dataset.date.split('-').map(Number),md=document.createElement('span'),yr=document.createElement('span');
-      md.className='tl-md';md.textContent=MON[m-1]+(d?' '+d:'');
-      yr.className='tl-y';yr.textContent=y;
-      when.append(md,yr);
-    }
     node.className='tl-node';
     node.setAttribute('aria-hidden','true');
     if(c.dataset.journal==='rsq')node.classList.add('pre');
     else node.style.background=getComputedStyle(c).getPropertyValue('--accent').trim();
     c.replaceWith(row);
-    row.append(when,node,c);
+    row.append(node,c);
   });
 
   /* SCROLL REVEAL */
