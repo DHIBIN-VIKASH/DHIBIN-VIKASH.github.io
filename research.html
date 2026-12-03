@@ -81,6 +81,9 @@
     .f-tab{font-family:var(--fmono);font-size:0.72rem;padding:7px 16px;border-radius:6px;border:1px solid var(--border);background:var(--white);color:var(--t2);cursor:pointer;transition:border-color 0.2s,background 0.2s,color 0.2s;letter-spacing:0.04em;user-select:none}
     .f-tab:hover{border-color:rgba(27,106,245,0.3);color:var(--blue)}
     .f-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+    .sort-wrap{margin-left:auto;display:flex;align-items:center;gap:8px}
+    .sort-sel{font-family:var(--fmono);font-size:0.72rem;padding:7px 12px;border-radius:6px;border:1px solid var(--border);background:var(--white);color:var(--t2);cursor:pointer;letter-spacing:0.04em}
+    .sort-sel:hover,.sort-sel:focus{border-color:rgba(27,106,245,0.3);color:var(--blue);outline:none}
 
     /* PUB CARDS */
     .pub-list{display:flex;flex-direction:column;gap:18px}
@@ -280,12 +283,12 @@
       <div class="stat-l">Peer-Reviewed Publications</div>
     </div>
     <div class="stat rv d1">
-      <div class="stat-n"><span class="counter teal" data-to="5">0</span></div>
-      <div class="stat-l">Global Spine Journal</div>
+      <div class="stat-n"><span class="counter teal" data-to="1.7" data-dec="1">0</span></div>
+      <div class="stat-l">Papers per Month in 2026</div>
     </div>
     <div class="stat rv d2">
-      <div class="stat-n"><span class="counter purple" data-to="5">0</span></div>
-      <div class="stat-l">European Spine / Other</div>
+      <div class="stat-n"><span class="counter purple" data-to="7">0</span></div>
+      <div class="stat-l">Peer-Reviewed Journals</div>
     </div>
     <div class="stat rv d3">
       <div class="stat-n"><span class="counter" data-to="2">0</span></div>
@@ -301,14 +304,20 @@
     <div class="filter-row rv">
       <span class="filter-label">Filter:</span>
       <button class="f-tab active" data-filter="all">All (19)</button>
-      <button class="f-tab" data-filter="rsq">Research Square (2)</button>
-      <button class="f-tab" data-filter="jbjs">JBJS Open Access (3)</button>
-      <button class="f-tab" data-filter="jocr">J. Ortho Case Reports (1)</button>
-      <button class="f-tab" data-filter="joa">J. Arthroplasty (1)</button>
       <button class="f-tab" data-filter="gsj">Global Spine Journal (5)</button>
       <button class="f-tab" data-filter="esj">European Spine (4)</button>
+      <button class="f-tab" data-filter="jbjs">JBJS Open Access (3)</button>
+      <button class="f-tab" data-filter="other" title="Journal of Arthroplasty, J. Orthopaedic Case Reports, World Journal of Radiology">Other Journals (3)</button>
       <button class="f-tab" data-filter="ijo">Indian J. Orthopaedics (2)</button>
-      <button class="f-tab" data-filter="wjr">World J. Radiology (1)</button>
+      <button class="f-tab" data-filter="rsq">Preprints (2)</button>
+      <div class="sort-wrap">
+        <span class="filter-label">Sort:</span>
+        <select class="sort-sel" id="sort-sel" aria-label="Sort publications">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="journal">By journal</option>
+        </select>
+      </div>
     </div>
 
     <div class="pub-list" id="pub-list">
@@ -903,22 +912,39 @@
 
   /* COUNTER */
   const counters=document.querySelectorAll('.counter');
-  const cObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=parseInt(el.dataset.to,10),step=to/(900/16);let cur=0;const t=setInterval(()=>{cur+=step;if(cur>=to){cur=to;clearInterval(t)}el.textContent=Math.floor(cur)},16);cObs.unobserve(el)})},{threshold:0.5});
+  const cObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=parseFloat(el.dataset.to),dec=parseInt(el.dataset.dec||'0',10),step=to/(900/16);let cur=0;const t=setInterval(()=>{cur+=step;if(cur>=to){cur=to;clearInterval(t)}el.textContent=dec?cur.toFixed(dec):Math.floor(cur)},16);cObs.unobserve(el)})},{threshold:0.5});
   counters.forEach(el=>cObs.observe(el));
 
-  /* FILTER */
-  const tabs=document.querySelectorAll('.f-tab'),cards=document.querySelectorAll('.pub-card'),empty=document.getElementById('empty-state'),dividers=document.querySelectorAll('.year-divider');
+  /* FILTER + SORT */
+  const tabs=document.querySelectorAll('.f-tab'),pubList=document.getElementById('pub-list'),cards=Array.from(pubList.querySelectorAll('.pub-card')),empty=document.getElementById('empty-state'),dividers=pubList.querySelectorAll('.year-divider'),sortSel=document.getElementById('sort-sel');
+  const originalOrder=Array.from(pubList.children);
+  const GROUPS={other:['joa','jocr','wjr']};
+  const JOURNAL_ORDER=['gsj','esj','jbjs','ijo','joa','jocr','wjr','rsq'];
+  const state={filter:'all',sort:'newest'};
+  function apply(){
+    if(state.sort==='newest'){
+      originalOrder.forEach(n=>pubList.appendChild(n));
+    }else{
+      const sorted=state.sort==='oldest'
+        ?cards.slice().reverse()
+        :cards.slice().sort((a,b)=>JOURNAL_ORDER.indexOf(a.dataset.journal)-JOURNAL_ORDER.indexOf(b.dataset.journal));
+      sorted.forEach(c=>pubList.appendChild(c));
+    }
+    const f=state.filter;
+    let v=0;
+    cards.forEach(c=>{const j=c.dataset.journal,m=f==='all'||j===f||(GROUPS[f]||[]).includes(j);c.style.display=m?'':'none';if(m)v++});
+    dividers.forEach(d=>d.style.display=f==='all'&&state.sort==='newest'?'':'none');
+    empty.style.display=v===0?'block':'none';
+  }
   tabs.forEach(tab=>{
     tab.addEventListener('click',()=>{
       tabs.forEach(t=>t.classList.remove('active'));
       tab.classList.add('active');
-      const f=tab.dataset.filter;
-      let v=0;
-      cards.forEach(c=>{const m=f==='all'||c.dataset.journal===f;c.style.display=m?'':'none';if(m)v++});
-      dividers.forEach(d=>d.style.display=f==='all'?'':'none');
-      empty.style.display=v===0?'block':'none';
+      state.filter=tab.dataset.filter;
+      apply();
     });
   });
+  sortSel.addEventListener('change',()=>{state.sort=sortSel.value;apply()});
 </script>
 </body>
 </html>
