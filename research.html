@@ -64,12 +64,36 @@
 
     /* STATS */
     #stats{background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-    .stats-i{max-width:var(--max);margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(4,1fr)}
+    .stats-i{max-width:var(--max);margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(3,1fr)}
     .stat{padding:34px 20px;text-align:center;border-right:1px solid var(--border)}
     .stat:last-child{border-right:none}
     .stat-n{font-family:var(--fdisplay);font-size:2.4rem;font-weight:700;color:var(--t1);letter-spacing:-0.05em;line-height:1;margin-bottom:7px}
     .stat-n .blue{color:var(--blue)}.stat-n .teal{color:var(--teal)}.stat-n .purple{color:var(--purple)}
     .stat-l{font-family:var(--fmono);font-size:0.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em}
+
+    /* TIMELINE */
+    .tl{max-width:var(--max);margin:0 auto;padding:0 28px 30px;position:relative}
+    .tl-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:24px;margin-bottom:18px}
+    .tl-title{font-family:var(--fmono);font-size:0.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em}
+    .tl-title strong{color:var(--t1);font-weight:500}
+    .tl-legend{display:flex;gap:16px;font-family:var(--fmono);font-size:0.66rem;color:var(--t2);text-transform:uppercase;letter-spacing:0.08em}
+    .tl-key{display:inline-flex;align-items:center;gap:6px}
+    .tl-key i{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+    .tl-key i.pre{background:transparent;box-shadow:inset 0 0 0 2px var(--slate)}
+    .tl-plot{display:flex;align-items:flex-end;border-bottom:1px solid var(--border);min-height:24px}
+    .tl-col{flex:1;display:flex;flex-direction:column-reverse;align-items:center}
+    .tl-dot{width:24px;height:20px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:6px}
+    .tl-dot::before{content:'';width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--off);transition:transform 0.15s var(--ease)}
+    .tl-dot.pre::before{background:var(--off);box-shadow:inset 0 0 0 2px var(--slate)}
+    .tl-dot:hover::before,.tl-dot:focus-visible::before{transform:scale(1.35)}
+    .tl-dot:focus-visible{outline:2px solid var(--blue);outline-offset:0}
+    .tl-axis{display:flex;margin-top:8px}
+    .tl-axis span{flex:1;text-align:center;font-family:var(--fmono);font-size:0.62rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.06em}
+    .tl-tip{position:absolute;left:0;top:0;width:max-content;max-width:280px;background:var(--navy);color:#fff;padding:10px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(10,20,40,0.18);pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:5}
+    .tl-tip.on{opacity:1}
+    .tl-tip strong{display:block;font-family:var(--fdisplay);font-size:0.8rem;font-weight:600;line-height:1.35;margin-bottom:4px}
+    .tl-tip span{display:block;font-family:var(--fmono);font-size:0.64rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.06em}
+    .pub-card.flash{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 16px 50px rgba(10,20,40,0.11)}
 
     /* SECTION */
     .sec{padding:var(--gap) 0}
@@ -216,10 +240,6 @@
     /* RESPONSIVE */
     @media(max-width:900px){
       :root{--gap:64px}
-      .stats-i{grid-template-columns:repeat(2,1fr)}
-      .stat:nth-child(2){border-right:none}
-      .stat:nth-child(3){border-right:1px solid var(--border)}
-      .stat:nth-child(4){border-right:none}
       .t-grid{grid-template-columns:1fr}
       .pub-top{gap:10px}
       .pub-meta{gap:12px}
@@ -235,8 +255,11 @@
       .pub-top{flex-direction:column;align-items:flex-start;gap:10px}
       .pub-meta{flex-direction:column;align-items:flex-start}
       .pub-doi{width:100%;justify-content:center}
-      .stats-i{grid-template-columns:repeat(2,1fr)}
-      .stat:nth-child(3){border-right:none}
+      .stats-i{padding:0 16px}
+      .stat{padding:26px 8px}
+      .stat-n{font-size:2rem}
+      .stat-l{font-size:0.6rem;letter-spacing:0.06em}
+      .tl{padding:0 16px 26px}
     }
   </style>
 </head>
@@ -283,17 +306,25 @@
       <div class="stat-l">Peer-Reviewed Publications</div>
     </div>
     <div class="stat rv d1">
-      <div class="stat-n"><span class="counter teal" data-to="1.7" data-dec="1">0</span></div>
-      <div class="stat-l">Papers per Month in 2026</div>
-    </div>
-    <div class="stat rv d2">
-      <div class="stat-n"><span class="counter purple" data-to="7">0</span></div>
+      <div class="stat-n"><span class="counter teal" data-to="7">0</span></div>
       <div class="stat-l">Peer-Reviewed Journals</div>
     </div>
-    <div class="stat rv d3">
+    <div class="stat rv d2">
       <div class="stat-n"><span class="counter" data-to="2">0</span></div>
       <div class="stat-l">Clinical Trials</div>
     </div>
+  </div>
+  <div class="tl rv">
+    <div class="tl-head">
+      <span class="tl-title" id="tl-title">Publication timeline</span>
+      <div class="tl-legend" aria-hidden="true">
+        <span class="tl-key"><i></i>Peer-reviewed</span>
+        <span class="tl-key"><i class="pre"></i>Preprint</span>
+      </div>
+    </div>
+    <div class="tl-plot" id="tl-plot" role="group" aria-labelledby="tl-title"></div>
+    <div class="tl-axis" id="tl-axis" aria-hidden="true"></div>
+    <div class="tl-tip" id="tl-tip" role="tooltip"><strong></strong><span></span></div>
   </div>
 </section>
 
@@ -328,7 +359,7 @@
       </div>
 
       <!-- NEW: Morbid Obesity Spine Surgery SR/MA (newest — JBJSOA-D-26-00231R3, in production, DOI pending: 10.2106/JBJS.OA.26.00231) -->
-      <article class="pub-card jbjs rv" data-journal="jbjs">
+      <article class="pub-card jbjs rv" data-journal="jbjs" data-date="2026-11">
         <div class="pub-rail">
           <div class="pub-index">01</div>
           <div class="pub-index-slash">/ 19</div>
@@ -354,7 +385,7 @@
       </article>
 
       <!-- Proximal Junctional Odontoid Fracture (published 16 Nov 2026) -->
-      <article class="pub-card esj rv" data-journal="esj">
+      <article class="pub-card esj rv" data-journal="esj" data-date="2026-11">
         <div class="pub-rail">
           <div class="pub-index">02</div>
           <div class="pub-index-slash">/ 19</div>
@@ -380,7 +411,7 @@
       </article>
 
       <!-- GBD 2023 low back pain India (Accepted JBJS Open Access, DOI pending) -->
-      <article class="pub-card jbjs rv" data-journal="jbjs">
+      <article class="pub-card jbjs rv" data-journal="jbjs" data-date="2026-10">
         <div class="pub-rail">
           <div class="pub-index">03</div>
           <div class="pub-index-slash">/ 19</div>
@@ -406,7 +437,7 @@
       </article>
 
       <!-- INOM Evidence Map preprint (11 Nov 2026) -->
-      <article class="pub-card rsq rv" data-journal="rsq">
+      <article class="pub-card rsq rv" data-journal="rsq" data-date="2026-11">
         <div class="pub-rail">
           <div class="pub-index">04</div>
           <div class="pub-index-slash">/ 19</div>
@@ -432,7 +463,7 @@
       </article>
 
       <!-- INOM Diagnostic Accuracy preprint (10 Nov 2026) -->
-      <article class="pub-card rsq rv" data-journal="rsq">
+      <article class="pub-card rsq rv" data-journal="rsq" data-date="2026-11">
         <div class="pub-rail">
           <div class="pub-index">05</div>
           <div class="pub-index-slash">/ 19</div>
@@ -458,7 +489,7 @@
       </article>
 
       <!-- Aggressive Lesions of C2 Vertebra (published 27 Sep 2026) -->
-      <article class="pub-card ijo rv" data-journal="ijo">
+      <article class="pub-card ijo rv" data-journal="ijo" data-date="2026-09">
         <div class="pub-rail">
           <div class="pub-index">06</div>
           <div class="pub-index-slash">/ 19</div>
@@ -483,7 +514,7 @@
         </div>
       </article>
 
-      <article class="pub-card joa rv" data-journal="joa">
+      <article class="pub-card joa rv" data-journal="joa" data-date="2026-10">
         <div class="pub-rail">
           <div class="pub-index">07</div>
           <div class="pub-index-slash">/ 19</div>
@@ -508,7 +539,7 @@
         </div>
       </article>
 
-      <article class="pub-card jocr rv" data-journal="jocr">
+      <article class="pub-card jocr rv" data-journal="jocr" data-date="2026-08">
         <div class="pub-rail">
           <div class="pub-index">08</div>
           <div class="pub-index-slash">/ 19</div>
@@ -533,7 +564,7 @@
         </div>
       </article>
 
-      <article class="pub-card esj rv" data-journal="esj">
+      <article class="pub-card esj rv" data-journal="esj" data-date="2026-07">
         <div class="pub-rail">
           <div class="pub-index">09</div>
           <div class="pub-index-slash">/ 19</div>
@@ -559,7 +590,7 @@
       </article>
 
       <!-- 0 (newest — Accepted) -->
-      <article class="pub-card esj rv" data-journal="esj">
+      <article class="pub-card esj rv" data-journal="esj" data-date="2026-07">
         <div class="pub-rail">
           <div class="pub-index">10</div>
           <div class="pub-index-slash">/ 19</div>
@@ -585,7 +616,7 @@
       </article>
 
       <!-- 1 (In Press) -->
-      <article class="pub-card jbjs rv" data-journal="jbjs">
+      <article class="pub-card jbjs rv" data-journal="jbjs" data-date="2026-08">
         <div class="pub-rail">
           <div class="pub-index">11</div>
           <div class="pub-index-slash">/ 19</div>
@@ -611,7 +642,7 @@
       </article>
 
       <!-- 1 -->
-      <article class="pub-card gsj rv" data-journal="gsj">
+      <article class="pub-card gsj rv" data-journal="gsj" data-date="2026-06">
         <div class="pub-rail">
           <div class="pub-index">12</div>
           <div class="pub-index-slash">/ 19</div>
@@ -637,7 +668,7 @@
       </article>
 
       <!-- 2 -->
-      <article class="pub-card esj rv d1" data-journal="esj">
+      <article class="pub-card esj rv d1" data-journal="esj" data-date="2026-06">
         <div class="pub-rail">
           <div class="pub-index">13</div>
           <div class="pub-index-slash">/ 19</div>
@@ -663,7 +694,7 @@
       </article>
 
       <!-- 3 -->
-      <article class="pub-card ijo rv d2" data-journal="ijo">
+      <article class="pub-card ijo rv d2" data-journal="ijo" data-date="2026-05">
         <div class="pub-rail">
           <div class="pub-index">14</div>
           <div class="pub-index-slash">/ 19</div>
@@ -689,7 +720,7 @@
       </article>
 
       <!-- 4 -->
-      <article class="pub-card gsj rv" data-journal="gsj">
+      <article class="pub-card gsj rv" data-journal="gsj" data-date="2026-04">
         <div class="pub-rail">
           <div class="pub-index">15</div>
           <div class="pub-index-slash">/ 19</div>
@@ -715,7 +746,7 @@
       </article>
 
       <!-- 5 -->
-      <article class="pub-card gsj rv d1" data-journal="gsj">
+      <article class="pub-card gsj rv d1" data-journal="gsj" data-date="2026-03">
         <div class="pub-rail">
           <div class="pub-index">16</div>
           <div class="pub-index-slash">/ 19</div>
@@ -741,7 +772,7 @@
       </article>
 
       <!-- 6 -->
-      <article class="pub-card wjr rv d2" data-journal="wjr">
+      <article class="pub-card wjr rv d2" data-journal="wjr" data-date="2026-03">
         <div class="pub-rail">
           <div class="pub-index">17</div>
           <div class="pub-index-slash">/ 19</div>
@@ -767,7 +798,7 @@
       </article>
 
       <!-- 7 -->
-      <article class="pub-card gsj rv" data-journal="gsj">
+      <article class="pub-card gsj rv" data-journal="gsj" data-date="2026-02">
         <div class="pub-rail">
           <div class="pub-index">18</div>
           <div class="pub-index-slash">/ 19</div>
@@ -793,7 +824,7 @@
       </article>
 
       <!-- 8 -->
-      <article class="pub-card gsj rv d1" data-journal="gsj">
+      <article class="pub-card gsj rv d1" data-journal="gsj" data-date="2026-02">
         <div class="pub-rail">
           <div class="pub-index">19</div>
           <div class="pub-index-slash">/ 19</div>
@@ -912,7 +943,7 @@
 
   /* COUNTER */
   const counters=document.querySelectorAll('.counter');
-  const cObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=parseFloat(el.dataset.to),dec=parseInt(el.dataset.dec||'0',10),step=to/(900/16);let cur=0;const t=setInterval(()=>{cur+=step;if(cur>=to){cur=to;clearInterval(t)}el.textContent=dec?cur.toFixed(dec):Math.floor(cur)},16);cObs.unobserve(el)})},{threshold:0.5});
+  const cObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=parseInt(el.dataset.to,10),step=to/(900/16);let cur=0;const t=setInterval(()=>{cur+=step;if(cur>=to){cur=to;clearInterval(t)}el.textContent=Math.floor(cur)},16);cObs.unobserve(el)})},{threshold:0.5});
   counters.forEach(el=>cObs.observe(el));
 
   /* FILTER + SORT */
@@ -945,6 +976,59 @@
     });
   });
   sortSel.addEventListener('change',()=>{state.sort=sortSel.value;apply()});
+
+  /* TIMELINE — one dot per paper, built from the cards' data-date */
+  (function(){
+    const plot=document.getElementById('tl-plot'),axis=document.getElementById('tl-axis'),tip=document.getElementById('tl-tip'),tl=plot.parentElement,title=document.getElementById('tl-title');
+    const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const key=d=>{const[y,m]=d.split('-').map(Number);return y*12+m-1};
+    const isPre=c=>c.dataset.journal==='rsq';
+    const dated=cards.filter(c=>c.dataset.date).reverse().sort((a,b)=>isPre(a)-isPre(b));
+    if(!dated.length)return;
+    const keys=dated.map(c=>key(c.dataset.date)),first=Math.min(...keys),last=Math.max(...keys);
+    const monthYear=k=>MON[k%12]+' '+Math.floor(k/12);
+
+    const peerKeys=dated.filter(c=>!isPre(c)).map(c=>key(c.dataset.date));
+    const strong=document.createElement('strong');
+    strong.textContent=peerKeys.length+' peer-reviewed papers in '+(Math.max(...peerKeys)-Math.min(...peerKeys)+1)+' months';
+    const range=Math.floor(first/12)===Math.floor(last/12)?MON[first%12]+' – '+monthYear(last):monthYear(first)+' – '+monthYear(last);
+    const rangeEl=document.createElement('span');
+    rangeEl.style.whiteSpace='nowrap';
+    rangeEl.textContent=range;
+    title.textContent='';
+    title.append(strong,' · ',rangeEl);
+
+    const cols=[];
+    for(let k=first;k<=last;k++){
+      const col=document.createElement('div');col.className='tl-col';plot.appendChild(col);cols.push(col);
+      const s=document.createElement('span');s.textContent=MON[k%12];axis.appendChild(s);
+    }
+    const tipT=tip.querySelector('strong'),tipM=tip.querySelector('span');
+    function show(b,t,m){
+      tipT.textContent=t;tipM.textContent=m;tip.classList.add('on');
+      const r=b.getBoundingClientRect(),p=tl.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+      const x=Math.max(8,Math.min(r.left-p.left+r.width/2-w/2,p.width-w-8));
+      tip.style.transform='translate('+x+'px,'+(r.top-p.top-h-8)+'px)';
+    }
+    function hide(){tip.classList.remove('on')}
+    function jump(c){
+      if(c.style.display==='none')document.querySelector('.f-tab[data-filter="all"]').click();
+      c.scrollIntoView({behavior:'smooth',block:'center'});
+      c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600);
+    }
+    dated.forEach(c=>{
+      const k=key(c.dataset.date),t=c.querySelector('.pub-title').textContent.trim(),meta=c.querySelector('.journal-badge').textContent.trim()+' · '+monthYear(k);
+      const b=document.createElement('button');
+      b.type='button';b.className='tl-dot'+(isPre(c)?' pre':'');
+      b.setAttribute('aria-label',t+' — '+meta);
+      b.addEventListener('pointerenter',()=>show(b,t,meta));
+      b.addEventListener('focus',()=>show(b,t,meta));
+      b.addEventListener('pointerleave',hide);
+      b.addEventListener('blur',hide);
+      b.addEventListener('click',()=>{hide();jump(c)});
+      cols[k-first].appendChild(b);
+    });
+  })();
 </script>
 </body>
 </html>
