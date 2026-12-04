@@ -268,20 +268,11 @@
     .role-line { display: flex; align-items: center; gap: 12px; }
     .role-line + .role-line { margin-top: 8px; }
 
-    /* institution logos (white-backed images, shown as small rounded badges) */
-    .inst-logo {
-      flex-shrink: 0;
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      background: #fff;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.12), 0 2px 8px rgba(0,0,0,0.25);
-    }
-    .inst-logo.sm { width: 22px; height: 22px; border-radius: 5px; box-shadow: 0 0 0 1px var(--border); }
-    .inst-logo.xs { width: 16px; height: 16px; border-radius: 4px; box-shadow: 0 0 0 1px var(--border); }
-    .s-inst { display: flex; align-items: center; gap: 9px; }
+    /* institution logos beside academic details (transparent images) */
+    .inst-logo { flex-shrink: 0; width: 30px; height: 30px; }
+    .inst-logo.xs { width: 18px; height: 18px; }
     .edu-detail { display: flex; align-items: flex-start; gap: 6px; }
-    .edu-detail .inst-logo { margin-top: -1px; }
+    .edu-detail .inst-logo { margin-top: -2px; }
 
     .hero-bio {
       font-size: 0.97rem;
@@ -1403,7 +1394,7 @@
       <div class="sidebar rv d2">
         <div class="sidebar-row">
           <div class="s-label">Current Position</div>
-          <div class="s-val s-inst"><img class="inst-logo sm" src="public/logo-gmc-karur.webp" alt="" width="22" height="22"><span>MBBS Intern (CRMI), Govt. Medical College, Karur</span></div>
+          <div class="s-val">MBBS Intern (CRMI), Govt. Medical College, Karur</div>
         </div>
         <div class="sidebar-row">
           <div class="s-label">Education</div>
@@ -1415,7 +1406,7 @@
               </div>
               <div class="edu-info">
                 <div class="edu-degree">BS., Data Science & Applications</div>
-                <div class="edu-detail"><img class="inst-logo xs" src="public/logo-iitm.webp" alt="" width="16" height="16">IIT Madras · Sep 2025</div>
+                <div class="edu-detail"><img class="inst-logo xs" src="public/logo-iitm.webp" alt="" width="18" height="18">IIT Madras · Sep 2025</div>
               </div>
             </div>
             <div class="edu-node">
@@ -1425,7 +1416,7 @@
               </div>
               <div class="edu-info">
                 <div class="edu-degree">Minor in Generative AI</div>
-                <div class="edu-detail"><img class="inst-logo xs" src="public/logo-iitm.webp" alt="" width="16" height="16">IIT Madras</div>
+                <div class="edu-detail"><img class="inst-logo xs" src="public/logo-iitm.webp" alt="" width="18" height="18">IIT Madras</div>
               </div>
             </div>
             <div class="edu-node active">
@@ -1435,7 +1426,7 @@
               </div>
               <div class="edu-info">
                 <div class="edu-degree">MBBS.,</div>
-                <div class="edu-detail"><img class="inst-logo xs" src="public/logo-gmc-karur.webp" alt="" width="16" height="16">Govt. Medical College, Karur · Class of 2027</div>
+                <div class="edu-detail"><img class="inst-logo xs" src="public/logo-gmc-karur.webp" alt="" width="18" height="18">Govt. Medical College, Karur · Class of 2027</div>
               </div>
             </div>
           </div>
