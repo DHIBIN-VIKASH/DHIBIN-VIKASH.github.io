@@ -88,6 +88,13 @@
     .sec{padding:var(--gap) 0}
     .sec-i{max-width:var(--max);margin:0 auto;padding:0 28px}
 
+    /* SEARCH */
+    .search-row{position:relative;margin-bottom:16px}
+    .search-row svg{position:absolute;left:16px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--t3);pointer-events:none}
+    .search-row input{width:100%;font-family:var(--fbody);font-size:0.9rem;color:var(--t1);background:var(--white);border:1px solid var(--border);border-radius:10px;padding:12px 16px 12px 42px;transition:border-color 0.2s,box-shadow 0.2s}
+    .search-row input::placeholder{color:var(--t3)}
+    .search-row input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,106,245,0.12)}
+
     /* FILTER */
     .filter-row{display:flex;align-items:center;gap:8px;margin-bottom:40px;flex-wrap:wrap}
     .filter-label{font-family:var(--fmono);font-size:0.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-right:4px}
@@ -311,6 +318,11 @@
 <!-- PUBLICATIONS -->
 <section id="publications" class="sec">
   <div class="sec-i">
+
+    <div class="search-row rv">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+      <input type="search" id="pub-search" placeholder="Search titles, journals, study types…" aria-label="Search publications" autocomplete="off">
+    </div>
 
     <div class="filter-row rv">
       <span class="filter-label">Filter:</span>
@@ -821,7 +833,7 @@
 
     </div>
     <div id="empty-state" style="display:none;text-align:center;padding:60px 0">
-      <div style="font-family:var(--fmono);font-size:0.8rem;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase">No publications in this filter</div>
+      <div style="font-family:var(--fmono);font-size:0.8rem;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase">No publications match</div>
     </div>
   </div>
 </section>
@@ -944,7 +956,8 @@
   const originalOrder=Array.from(pubList.children);
   const GROUPS={other:['joa','jocr','wjr']};
   const JOURNAL_ORDER=['gsj','esj','jbjs','ijo','joa','jocr','wjr','rsq'];
-  const state={filter:'all',sort:'newest'};
+  const state={filter:'all',sort:'newest',q:''};
+  const searchText=new Map(cards.map(c=>[c,c.textContent.replace(/\s+/g,' ').toLowerCase()]));
   function apply(){
     if(state.sort==='newest'){
       originalOrder.forEach(n=>pubList.appendChild(n));
@@ -954,11 +967,15 @@
         :cards.slice().sort((a,b)=>JOURNAL_ORDER.indexOf(a.dataset.journal)-JOURNAL_ORDER.indexOf(b.dataset.journal));
       sorted.forEach(c=>pubList.appendChild(c.parentElement));
     }
-    const f=state.filter,shown=[];
-    cards.forEach(c=>{const j=c.dataset.journal,m=f==='all'||j===f||(GROUPS[f]||[]).includes(j);c.parentElement.style.display=m?'':'none'});
+    const f=state.filter,words=state.q.split(/\s+/).filter(Boolean),shown=[];
+    cards.forEach(c=>{
+      const j=c.dataset.journal,t=searchText.get(c);
+      const m=(f==='all'||j===f||(GROUPS[f]||[]).includes(j))&&words.every(w=>t.includes(w));
+      c.parentElement.style.display=m?'':'none';
+    });
     pubList.querySelectorAll('.tl-row').forEach(r=>{r.classList.remove('first','last');if(r.style.display!=='none')shown.push(r)});
     if(shown.length){shown[0].classList.add('first');shown[shown.length-1].classList.add('last')}
-    dividers.forEach(d=>d.style.display=f==='all'&&state.sort==='newest'?'':'none');
+    dividers.forEach(d=>d.style.display=f==='all'&&state.sort==='newest'&&!words.length?'':'none');
     pubList.classList.toggle('no-tl',state.sort==='journal');
     empty.style.display=shown.length===0?'block':'none';
   }
@@ -972,6 +989,7 @@
     });
   });
   sortSel.addEventListener('change',()=>{state.sort=sortSel.value;apply()});
+  document.getElementById('pub-search').addEventListener('input',e=>{state.q=e.target.value.trim().toLowerCase();apply()});
 </script>
 </body>
 </html>

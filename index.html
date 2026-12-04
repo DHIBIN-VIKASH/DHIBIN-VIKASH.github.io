@@ -270,6 +270,8 @@
     /* institution logos beside the education entries */
     .inst-logo { flex-shrink: 0; width: 24px; height: 24px; }
     .edu-detail { display: flex; align-items: center; gap: 7px; margin-top: 2px; }
+    .s-link { color: var(--blue); border-bottom: 1px solid rgba(27,106,245,0.3); transition: border-color 0.2s; }
+    .s-link:hover { border-bottom-color: var(--blue); }
 
     .hero-bio {
       font-size: 0.97rem;
@@ -280,6 +282,11 @@
     }
 
     .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-links { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
+    .hero-links a { display: inline-flex; color: rgba(255,255,255,0.45); transition: color 0.2s, transform 0.2s; }
+    .hero-links a:hover, .hero-links a:focus-visible { color: var(--teal); transform: translateY(-2px); }
+    .hero-links svg { width: 19px; height: 19px; }
 
     .btn-p {
       display: inline-flex;
@@ -1019,6 +1026,7 @@
       .hero-eyebrow { justify-content: center; }
       .hero-bio { margin-inline: auto; }
       .hero-btns { justify-content: center; }
+      .hero-links { justify-content: center; }
       .hex-wrap { width: 240px; height: 270px; }
       .hex-pills { display: none; }
       .stats-i { grid-template-columns: repeat(2,1fr); }
@@ -1105,6 +1113,13 @@
       <div class="hero-btns rv d4">
         <a href="research.html" class="btn-p">View My Publications →</a>
         <a href="#contact" class="btn-g">Contact</a>
+      </div>
+      <div class="hero-links rv d4">
+        <a href="https://scholar.google.com/citations?hl=en&user=W9VsKk4AAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z"/></svg></a>
+        <a href="https://orcid.org/0000-0003-1071-0084" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 01-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 3.872-2.484 3.872-3.722 0-2.016-1.284-3.722-3.862-3.722h-2.307z"/></svg></a>
+        <a href="https://www.linkedin.com/in/dhibin-vikash/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://www.researchgate.net/profile/Dhibin-Vikash-K-P/" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 00-.112.437 8.365 8.365 0 00-.078.53 9 9 0 00-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 00.014 1.017 9 9 0 00.05.727 7.946 7.946 0 00.078.53c.03.18.078.32.112.437.244.743.65 1.303 1.213 1.68.565.375 1.255.565 2.073.565.818 0 1.508-.19 2.073-.565.564-.377.97-.937 1.214-1.68a3.222 3.222 0 00.112-.437c.03-.18.058-.35.077-.53.02-.18.037-.453.051-.727a31 31 0 00.014-1.017 31.121 31.121 0 00-.014-1.016 9.01 9.01 0 00-.051-.727 7.946 7.946 0 00-.077-.53 3.222 3.222 0 00-.112-.437c-.245-.744-.65-1.303-1.214-1.68C21.094.19 20.404 0 19.586 0zM8.217 2.952a7 7 0 100 14 7 7 0 000-14z"/></svg></a>
+        <a href="https://github.com/DHIBIN-VIKASH" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
       </div>
     </div>
 
@@ -1429,7 +1444,7 @@
         </div>
         <div class="sidebar-row">
           <div class="s-label">Research Mentor</div>
-          <div class="s-val">Dr. Sathish Muthu MBBS. MS(Ortho). DNB (Ortho). MNAMS. FISS. FESS. FIRM. FEIORA. PhD. </div>
+          <div class="s-val"><a href="https://drsathishmuthu.github.io/" target="_blank" rel="noopener" class="s-link">Dr. Sathish Muthu</a> MBBS. MS(Ortho). DNB (Ortho). MNAMS. FISS. FESS. FIRM. FEIORA. PhD. </div>
         </div>
         <div class="sidebar-row">
           <div class="s-label">Grants received so far</div>
