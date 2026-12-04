@@ -9,12 +9,17 @@ This is a personal GitHub Pages portfolio site (solo-owned, no collaborators/PR 
 
 - Always display the owner's name as **Dhibin Vikash K P**, everywhere on the site, including author lists. Never show the indexed form "Kolarpatti Ponnusamy DV" (or variants like "Ponnusamy DVK"), even when copying an author list from PubMed or a journal.
 
+# Metrics and profiles
+
+- Citation metrics come from ResearchGate only (Research Interest, citations, h-index). They appear in the band under the stats on both index.html and research.html; update both by hand from the user's ResearchGate profile.
+- Do not show Google Scholar anywhere on the site: no Scholar metrics, links or icons.
+
 # Adding publications (research.html)
 
 - Cards are grouped by month, newest month first, so the timeline's month labels never step backwards. Within a month the order is the user's choice (new papers go to the top of their month by default). Renumber every `pub-index` to match.
 - The vertical timeline beside the cards is built by script from the cards themselves: one point per card, in its journal colour, labelled with month and year only (e.g. "Nov 26"), never the day. The label comes from each card's `data-date="YYYY-MM"` (month of publication, or acceptance if not yet published); a card without it gets a point but no label.
 - Each card has `data-themes` (space-separated keys: `spine evidence methods ai knee global`); the theme tags and Theme filter counts are built from it. Add a key to the `THEMES` map in the page script before using a new one.
 - Each card shows a `<div class="pub-authors">` line (before `.pub-divider`) with the owner's name as `<strong>Dhibin Vikash K P</strong>` (see Name above). Take author lists from PubMed or the published paper; never guess them. Unpublished papers get no author line.
-- The "Featured Papers" spotlight shows the papers the user chose: currently Morbid Obesity (JBJS OA) and the Agentic AI framework (JBJS OA). Keep them until the user says otherwise; never add or swap papers there on your own, including new publications. Its "Key takeaways" come only from the article's own text (abstract or full text); if no article text is available yet, show the pending note instead of takeaways. The citation metrics table under the stats (ResearchGate: Research Interest, citations, h-index; Google Scholar: citations, h-index) is updated by hand from the user's profiles.
+- The "Featured Papers" spotlight shows the papers the user chose: currently Morbid Obesity (JBJS OA) and the Agentic AI framework (JBJS OA). Keep them until the user says otherwise; never add or swap papers there on your own, including new publications. Its "Key takeaways" come only from the article's own text (abstract or full text); if no article text is available yet, show the pending note instead of takeaways.
 - Preprints use `data-journal="rsq"`. Their timeline point is a hollow ring, and they are excluded from all peer-reviewed counts.
 - The "Peer-Reviewed Journals" stat counts distinct non-preprint journals; bump it by hand when a paper lands in a new journal.

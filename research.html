@@ -97,16 +97,10 @@
     .cite-text strong{font-family:var(--fdisplay);font-size:1.15rem;font-weight:600;color:var(--t1);letter-spacing:-0.015em}
     .cite-note{font-size:0.8rem;color:var(--t3)}
     .cite-note a{color:var(--blue)}
-    .cite-table{border-collapse:collapse;font-family:var(--fmono);font-size:0.66rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--t3)}
-    .cite-table th,.cite-table td{padding:7px 0 7px 28px;text-align:right;font-weight:500;border-bottom:1px solid var(--border)}
-    .cite-table th:first-child{padding-left:0;text-align:left}
-    .cite-table thead th{border-bottom-color:var(--border);padding-bottom:9px}
-    .cite-table thead a{color:var(--t2);transition:color 0.2s}
-    .cite-table thead a:hover{color:var(--blue)}
-    .cite-table tbody tr:last-child th,.cite-table tbody tr:last-child td{border-bottom:none}
-    .cite-table td .counter{font-family:var(--fdisplay);font-size:1.35rem;font-weight:700;color:var(--blue);letter-spacing:-0.03em;text-transform:none}
-    .cite-table td.na{color:var(--t3);font-size:0.9rem}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .cite-nums{display:flex;gap:40px}
+    .cite-nums div{display:flex;flex-direction:column;align-items:center}
+    .cite-nums .counter{font-family:var(--fdisplay);font-size:2rem;font-weight:700;color:var(--blue);letter-spacing:-0.04em;line-height:1}
+    .cite-nums small{font-family:var(--fmono);font-size:0.64rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-top:6px}
 
     /* JUST PUBLISHED */
     #spotlight{border-bottom:1px solid var(--border)}
@@ -309,7 +303,7 @@
       .stat-l{font-size:0.6rem;letter-spacing:0.06em}
       .tl-row{padding-left:24px}
       .cite{padding:0 16px 24px}
-      .cite-table{width:100%}
+      .cite-nums{gap:28px}
       .sp-card{padding:22px 20px}
       .tl-row::before{left:5px}
       .tl-node{left:0}
@@ -388,20 +382,15 @@
   </div>
   <div class="cite rv">
     <div class="cite-text">
-      <span class="cite-eyebrow">Citation metrics</span>
+      <span class="cite-eyebrow">ResearchGate · Citation metrics</span>
       <strong>In just the first year of research</strong>
-      <span class="cite-note">First paper published February 2026 · updated December 2026</span>
+      <span class="cite-note">First paper published February 2026 · updated December 2026 · <a href="https://www.researchgate.net/profile/Dhibin-Vikash-K-P/" target="_blank" rel="noopener">View profile →</a></span>
     </div>
-    <table class="cite-table">
-      <thead>
-        <tr><th scope="col"><span class="sr-only">Metric</span></th><th scope="col"><a href="https://www.researchgate.net/profile/Dhibin-Vikash-K-P/" target="_blank" rel="noopener">ResearchGate</a></th><th scope="col"><a href="https://scholar.google.com/citations?hl=en&amp;user=W9VsKk4AAAAJ" target="_blank" rel="noopener">Google Scholar</a></th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Research Interest</th><td><span class="counter" data-to="18.6" data-dec="1">0</span></td><td class="na">—</td></tr>
-        <tr><th scope="row">Citations</th><td><span class="counter" data-to="14">0</span></td><td><span class="counter" data-to="10">0</span></td></tr>
-        <tr><th scope="row">h-index</th><td><span class="counter" data-to="2">0</span></td><td><span class="counter" data-to="2">0</span></td></tr>
-      </tbody>
-    </table>
+    <div class="cite-nums">
+      <div><span class="counter" data-to="18.6" data-dec="1">0</span><small>Research Interest</small></div>
+      <div><span class="counter" data-to="14">0</span><small>Citations</small></div>
+      <div><span class="counter" data-to="2">0</span><small>h-index</small></div>
+    </div>
   </div>
 </section>
 
@@ -1046,8 +1035,6 @@
     <div class="c-links rv d2">
       <a href="mailto:dhibinvikash@outlook.com" class="c-link">
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>Email</a>
-      <a href="https://scholar.google.com/citations?hl=en&user=W9VsKk4AAAAJ" target="_blank" rel="noopener" class="c-link">
-        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z"/></svg>Google Scholar</a>
       <a href="https://www.researchgate.net/profile/Dhibin-Vikash-K-P/" target="_blank" rel="noopener" class="c-link">
         <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 00-.112.437 8.365 8.365 0 00-.078.53 9 9 0 00-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 00.014 1.017 9 9 0 00.05.727 7.946 7.946 0 00.078.53c.03.18.078.32.112.437.244.743.65 1.303 1.213 1.68.565.375 1.255.565 2.073.565.818 0 1.508-.19 2.073-.565.564-.377.97-.937 1.214-1.68a3.222 3.222 0 00.112-.437c.03-.18.058-.35.077-.53.02-.18.037-.453.051-.727a31 31 0 00.014-1.017 31.121 31.121 0 00-.014-1.016 9.01 9.01 0 00-.051-.727 7.946 7.946 0 00-.077-.53 3.222 3.222 0 00-.112-.437c-.245-.744-.65-1.303-1.214-1.68C21.094.19 20.404 0 19.586 0zM8.217 2.952a7 7 0 100 14 7 7 0 000-14z"/></svg>ResearchGate</a>
       <a href="https://github.com/DHIBIN-VIKASH" target="_blank" rel="noopener" class="c-link">
