@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem('theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark')</script>
   <title>Dhibin Vikash K P | Physician-Scientist & AI in Healthcare</title>
   <meta name="description" content="MBBS Intern and IIT Madras BS., Data Science & Applications + Minor in Generative AI graduate building clinically interpretable AI tools for surgical outcomes and evidence synthesis.">
   <meta name="author" content="Dhibin Vikash K P">
@@ -1067,6 +1068,19 @@
     @media (max-width: 400px) {
       .skills-grid { grid-template-columns: 1fr; }
     }
+    /* DARK MODE — light sections swap to dark tokens; nav, hero, contact and footer are dark in both */
+    :root{--tl-line:#D5DCE9}
+    html[data-theme="dark"]{--white:#0E1A2E;--off:#0A1424;--border:#22324D;--t1:#E8EEF8;--t2:#A9B6CC;--t3:#7486A3;--tl-line:#2A3B58;--purple:#A78BFA;--indigo:#8B93F8;--rose:#F07A93;--slate:#8A9AB5;color-scheme:dark}
+    html[data-theme="dark"] .pub-doi:not(.pub-doi--soon){background:#1C2C47}
+    html[data-theme="dark"] .t-tab.active{background:var(--blue);border-color:var(--blue)}
+    html[data-theme="dark"] .grant-inner{box-shadow:0 0 0 1px var(--border)}
+    html[data-theme="dark"] .journal-tag{filter:brightness(1.55)}
+    .nav-r{display:flex;align-items:center;gap:22px}
+    .theme-btn{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.75);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.2s,color 0.2s}
+    .theme-btn:hover,.theme-btn:focus-visible{border-color:var(--teal);color:var(--teal);outline:none}
+    .theme-btn svg{width:16px;height:16px}
+    .theme-btn .i-sun,html[data-theme="dark"] .theme-btn .i-moon{display:none}
+    html[data-theme="dark"] .theme-btn .i-sun{display:block}
   </style>
 </head>
 <body>
@@ -1075,16 +1089,22 @@
 <nav id="nav">
   <div class="nav-i">
     <a href="/" class="nav-logo">DV<em>.</em></a>
-    <button class="hamburger" id="hbg" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="nl">
-      <li><a href="https://dhibin-vikash.github.io/research.html">Research</a></li>
-      <li><a href="#trials">Trials</a></li>
-      <li><a href="#agents">AI Agents</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="mailto:dhibinvikash@outlook.com" class="cta">Get in Touch</a></li>
-    </ul>
+    <div class="nav-r">
+      <ul class="nav-links" id="nl">
+        <li><a href="https://dhibin-vikash.github.io/research.html">Research</a></li>
+        <li><a href="#trials">Trials</a></li>
+        <li><a href="#agents">AI Agents</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="mailto:dhibinvikash@outlook.com" class="cta">Get in Touch</a></li>
+      </ul>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode">
+        <svg class="i-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="i-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      </button>
+      <button class="hamburger" id="hbg" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -1136,16 +1156,16 @@
       </div>
       <div class="hex-pills">
         <div class="pill">
-          <div class="pill-n" style="color:var(--white)">17+</div>
+          <div class="pill-n" style="color:#fff">17+</div>
           <div class="pill-l">Publications</div>
         </div>
         <div class="pill">
-          <div class="pill-n" style="color:var(--white)">2</div>
+          <div class="pill-n" style="color:#fff">2</div>
           <div class="pill-l">Global Trials</div>
         </div>
         <div class="pill">
-          <div class="pill-n" style="color:var(--white)">IIT</div>
-          <div class="pill-l" style="color:var(--white)">Alumnus</div>
+          <div class="pill-n" style="color:#fff">IIT</div>
+          <div class="pill-l" style="color:#fff">Alumnus</div>
         </div>
       </div>
     </div>
@@ -1641,6 +1661,18 @@
 
     resize();
     window.addEventListener('resize', resize);
+  })();
+  /* THEME TOGGLE — the head script sets the initial theme */
+  (function(){
+    const btn=document.getElementById('theme-btn'),root=document.documentElement;
+    const sync=()=>{const d=root.getAttribute('data-theme')==='dark';btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');btn.setAttribute('aria-pressed',String(d))};
+    sync();
+    btn.addEventListener('click',()=>{
+      const d=root.getAttribute('data-theme')!=='dark';
+      if(d)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
+      try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}
+      sync();
+    });
   })();
 </script>
 </body>

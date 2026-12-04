@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var t=localStorage.getItem('theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark')</script>
   <title>Research & Publications | Dhibin Vikash K P</title>
   <meta name="description" content="Peer-reviewed publications in spine surgery outcomes, clinical AI evaluation, and evidence synthesis — Global Spine Journal, European Spine Journal, and more.">
   <meta name="author" content="Dhibin Vikash K P">
@@ -73,11 +74,11 @@
 
     /* VERTICAL TIMELINE beside the publication cards (rows are built by script around each card) */
     .tl-row{position:relative;padding-left:100px}
-    .tl-row::before{content:'';position:absolute;left:69px;top:0;bottom:-18px;width:2px;background:#D5DCE9}
+    .tl-row::before{content:'';position:absolute;left:69px;top:0;bottom:-18px;width:2px;background:var(--tl-line)}
     .tl-row.first::before{top:36px}
     .tl-row.last::before{bottom:auto;height:36px}
     .tl-row.first.last::before{display:none}
-    .tl-node{position:absolute;left:64px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--white);transition:transform 0.25s var(--ease);z-index:1}
+    .tl-node{position:absolute;left:64px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--accent,var(--blue));box-shadow:0 0 0 4px var(--white);transition:transform 0.25s var(--ease);z-index:1}
     .tl-node.pre{background:var(--white);box-shadow:inset 0 0 0 2px var(--slate),0 0 0 4px var(--white)}
     .tl-row:hover .tl-node{transform:scale(1.3)}
     .tl-when{position:absolute;left:0;width:50px;top:28px;text-align:right;font-family:var(--fmono);font-size:0.74rem;font-weight:500;color:var(--t2);white-space:nowrap}
@@ -147,14 +148,14 @@
       position:relative;overflow:hidden;display:flex;
       transition:box-shadow 0.3s var(--ease),transform 0.3s var(--ease),border-color 0.3s var(--ease);
     }
-    .pub-card.gsj{--accent:var(--blue);--accent-soft:rgba(27,106,245,0.09)}
-    .pub-card.esj{--accent:var(--purple);--accent-soft:rgba(124,58,237,0.09)}
-    .pub-card.ijo{--accent:var(--teal);--accent-soft:rgba(24,201,188,0.09)}
-    .pub-card.wjr{--accent:var(--amber);--accent-soft:rgba(232,168,66,0.10)}
-    .pub-card.jbjs{--accent:var(--green);--accent-soft:rgba(16,185,129,0.10)}
-    .pub-card.jocr{--accent:var(--rose);--accent-soft:rgba(229,72,106,0.09)}
-    .pub-card.joa{--accent:var(--indigo);--accent-soft:rgba(79,70,229,0.09)}
-    .pub-card.rsq{--accent:var(--slate);--accent-soft:rgba(100,116,139,0.10)}
+    .pub-card.gsj,.tl-row.gsj{--accent:var(--blue);--accent-soft:rgba(27,106,245,0.09)}
+    .pub-card.esj,.tl-row.esj{--accent:var(--purple);--accent-soft:rgba(124,58,237,0.09)}
+    .pub-card.ijo,.tl-row.ijo{--accent:var(--teal);--accent-soft:rgba(24,201,188,0.09)}
+    .pub-card.wjr,.tl-row.wjr{--accent:var(--amber);--accent-soft:rgba(232,168,66,0.10)}
+    .pub-card.jbjs,.tl-row.jbjs{--accent:var(--green);--accent-soft:rgba(16,185,129,0.10)}
+    .pub-card.jocr,.tl-row.jocr{--accent:var(--rose);--accent-soft:rgba(229,72,106,0.09)}
+    .pub-card.joa,.tl-row.joa{--accent:var(--indigo);--accent-soft:rgba(79,70,229,0.09)}
+    .pub-card.rsq,.tl-row.rsq{--accent:var(--slate);--accent-soft:rgba(100,116,139,0.10)}
     .pub-doi--soon{background:var(--off);color:var(--t3);border:1px solid var(--border);cursor:default}
     .pub-doi--soon:hover{background:var(--off);color:var(--t3);transform:none;box-shadow:none}
     /* gradient wash that fades in on hover */
@@ -304,6 +305,18 @@
       .tl-node{left:0}
       .tl-when{display:none}
     }
+    /* DARK MODE — light sections swap to dark tokens; nav, hero, contact and footer are dark in both */
+    :root{--tl-line:#D5DCE9}
+    html[data-theme="dark"]{--white:#0E1A2E;--off:#0A1424;--border:#22324D;--t1:#E8EEF8;--t2:#A9B6CC;--t3:#7486A3;--tl-line:#2A3B58;--purple:#A78BFA;--indigo:#8B93F8;--rose:#F07A93;--slate:#8A9AB5;color-scheme:dark}
+    html[data-theme="dark"] .pub-doi:not(.pub-doi--soon){background:#1C2C47}
+    html[data-theme="dark"] .t-tab.active{background:var(--blue);border-color:var(--blue)}
+    html[data-theme="dark"] .grant-inner{box-shadow:0 0 0 1px var(--border)}
+    .nav-r{display:flex;align-items:center;gap:22px}
+    .theme-btn{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.75);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.2s,color 0.2s}
+    .theme-btn:hover,.theme-btn:focus-visible{border-color:var(--teal);color:var(--teal);outline:none}
+    .theme-btn svg{width:16px;height:16px}
+    .theme-btn .i-sun,html[data-theme="dark"] .theme-btn .i-moon{display:none}
+    html[data-theme="dark"] .theme-btn .i-sun{display:block}
   </style>
 </head>
 <body>
@@ -312,16 +325,22 @@
 <nav id="nav">
   <div class="nav-i">
     <a href="index.html" class="nav-logo">DV<em>.</em></a>
-    <button class="hamburger" id="hbg" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="nl">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="research.html" class="active">Research</a></li>
-      <li><a href="index.html#agents">AI Agents</a></li>
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="mailto:dhibinvikash@outlook.com" class="cta">Get in Touch</a></li>
-    </ul>
+    <div class="nav-r">
+      <ul class="nav-links" id="nl">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html" class="active">Research</a></li>
+        <li><a href="index.html#agents">AI Agents</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="mailto:dhibinvikash@outlook.com" class="cta">Get in Touch</a></li>
+      </ul>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode">
+        <svg class="i-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="i-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      </button>
+      <button class="hamburger" id="hbg" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -380,7 +399,7 @@
       <article class="sp-card rv" style="--accent:var(--purple)">
         <div class="sp-meta">Nov 2026 · European Spine Journal · Systematic Review</div>
         <a class="sp-title" href="https://doi.org/10.1007/s00586-026-10534-x" target="_blank" rel="noopener">Proximal Junctional Odontoid Fracture After Cervical Fusion: A Distinct Failure Mechanism at the Craniovertebral Junction</a>
-        <div class="sp-authors">Viswanathan VK, Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Rajappan Chandra SK, Theiss S, Rajaram Manoharan SR</div>
+        <div class="sp-authors">Viswanathan VK, Muthu S, <strong>Dhibin Vikash K P</strong>, Rajappan Chandra SK, Theiss S, Rajaram Manoharan SR</div>
         <div class="sp-label">Key takeaways</div>
         <ul>
           <li>Six studies covering 19 patients showed these fractures mostly affect elderly, osteoporotic patients with long fusions, often anchored at C2 or running from C2 to the pelvis; type 2 odontoid fractures were the most common pattern.</li>
@@ -391,7 +410,7 @@
       <article class="sp-card rv d1" style="--accent:var(--indigo)">
         <div class="sp-meta">Oct 2026 · Journal of Arthroplasty · LLM Evaluation</div>
         <a class="sp-title" href="https://doi.org/10.1016/j.arth.2026.10.030" target="_blank" rel="noopener">Evaluating Large Language Models for Patient-Facing Total Knee Arthroplasty Information in Knee Osteoarthritis: Development and Application of the Composite Clinical Reliability Score (CCRS)</a>
-        <div class="sp-authors">Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Muthiah Rathinam M, Viswanathan VK, Rajappan Chandra SK, Sharun K</div>
+        <div class="sp-authors">Muthu S, <strong>Dhibin Vikash K P</strong>, Muthiah Rathinam M, Viswanathan VK, Rajappan Chandra SK, Sharun K</div>
         <div class="sp-label">Key takeaways</div>
         <ul>
           <li>Three large language models answered 90 patient questions about knee replacement; one scored highest on the Composite Clinical Reliability Score (median 84.0 vs 76.5 and 73.0), with better accuracy, guideline adherence, hallucination control and safety framing, and the most readable text.</li>
@@ -482,7 +501,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Accepted November 16, 2026</span>
           </div>
           <div class="pub-title">Proximal Junctional Odontoid Fracture After Cervical Fusion: A Distinct Failure Mechanism at the Craniovertebral Junction</div>
-          <div class="pub-authors">Viswanathan VK, Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Rajappan Chandra SK, Theiss S, Rajaram Manoharan SR</div>
+          <div class="pub-authors">Viswanathan VK, Muthu S, <strong>Dhibin Vikash K P</strong>, Rajappan Chandra SK, Theiss S, Rajaram Manoharan SR</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -509,7 +528,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>November 11, 2026</span>
           </div>
           <div class="pub-title">Intraoperative Neurophysiological Monitoring in Spine Surgery: An Evidence Map of 66 Systematic Reviews With Evidence-Graded Recommendations</div>
-          <div class="pub-authors">Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Subramanian S, El-Hawary R, Viswanathan VK</div>
+          <div class="pub-authors">Muthu S, <strong>Dhibin Vikash K P</strong>, Subramanian S, El-Hawary R, Viswanathan VK</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -536,7 +555,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>November 10, 2026</span>
           </div>
           <div class="pub-title">Diagnostic Accuracy of Intraoperative Neurophysiological Monitoring in Spine Surgery: An Umbrella Review and Study-Level Reanalysis</div>
-          <div class="pub-authors">Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Farhadi HF, Klion M, Viswanathan VK</div>
+          <div class="pub-authors">Muthu S, <strong>Dhibin Vikash K P</strong>, Farhadi HF, Klion M, Viswanathan VK</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -588,7 +607,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>October 22, 2026</span>
           </div>
           <div class="pub-title">Evaluating Large Language Models for Patient-Facing Total Knee Arthroplasty Information in Knee Osteoarthritis: Development and Application of the Composite Clinical Reliability Score (CCRS)</div>
-          <div class="pub-authors">Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Muthiah Rathinam M, Viswanathan VK, Rajappan Chandra SK, Sharun K</div>
+          <div class="pub-authors">Muthu S, <strong>Dhibin Vikash K P</strong>, Muthiah Rathinam M, Viswanathan VK, Rajappan Chandra SK, Sharun K</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -615,7 +634,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>September 27, 2026</span>
           </div>
           <div class="pub-title">Aggressive Lesions of the C2 Vertebra: A Systematic Review of Tumour Biology, Clinical Presentation and Management Strategies</div>
-          <div class="pub-authors">Viswanathan VK, Muthu S, <strong>Kolarpatti Ponnusamy DV</strong> et al.</div>
+          <div class="pub-authors">Viswanathan VK, Muthu S, <strong>Dhibin Vikash K P</strong> et al.</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -641,7 +660,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>August 2026</span>
           </div>
           <div class="pub-title">The Forgotten Joint and Forgotten Spine: Recalibrating Success Around the Patient's Experience</div>
-          <div class="pub-authors">Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Viswanathan VK et al.</div>
+          <div class="pub-authors">Muthu S, <strong>Dhibin Vikash K P</strong>, Viswanathan VK et al.</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -667,7 +686,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>August 2026</span>
           </div>
           <div class="pub-title">A Locally Executed Agentic AI Framework for Deduplication, Screening, and Structured Data Extraction in Spine Surgery Systematic Reviews: A PRISMA-trAIce Compliant Evaluation</div>
-          <div class="pub-authors">Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Viswanathan VK, Rajappan Chandra SK, Sharun K</div>
+          <div class="pub-authors">Muthu S, <strong>Dhibin Vikash K P</strong>, Viswanathan VK, Rajappan Chandra SK, Sharun K</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Author</div>
@@ -693,7 +712,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>July 23, 2026</span>
           </div>
           <div class="pub-title">Is survival in primary spinal osteosarcoma determined by surgical margins or tumour biology? A systematic review</div>
-          <div class="pub-authors">Viswanathan VK, Muthu S, <strong>Kolarpatti Ponnusamy DV</strong> et al.</div>
+          <div class="pub-authors">Viswanathan VK, Muthu S, <strong>Dhibin Vikash K P</strong> et al.</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -719,7 +738,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>July 18, 2026</span>
           </div>
           <div class="pub-title">Can Glucagon-Like Peptide-1 Receptor Agonists Affect Outcomes After Spine Surgery? A Systematic Review and Meta-Analysis</div>
-          <div class="pub-authors">Muthu S, Viswanathan VK, <strong>Kolarpatti Ponnusamy DV</strong>, Samuel MS, Rajappan Chandra SK, Sharun K, Hiatt L, Rajaram Manoharan SR, Theiss S</div>
+          <div class="pub-authors">Muthu S, Viswanathan VK, <strong>Dhibin Vikash K P</strong>, Samuel MS, Rajappan Chandra SK, Sharun K, Hiatt L, Rajaram Manoharan SR, Theiss S</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -745,7 +764,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>June 26, 2026</span>
           </div>
           <div class="pub-title">How Common Is Dysphagia After Anterior Cervical Spine Surgery, What Drives It, and Can It Be Prevented? An Umbrella Review of Systematic Evidence</div>
-          <div class="pub-authors">Muthu S, Viswanathan VK, Subramanian V, <strong>Kolarpatti Ponnusamy DV</strong>, Rajappan Chandra SK, Sharun K, Rajaram Manoharan SR, Theiss S</div>
+          <div class="pub-authors">Muthu S, Viswanathan VK, Subramanian V, <strong>Dhibin Vikash K P</strong>, Rajappan Chandra SK, Sharun K, Rajaram Manoharan SR, Theiss S</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -771,7 +790,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>June 9, 2026</span>
           </div>
           <div class="pub-title">The enigma of culture-negative spondylodiscitis: comparable outcomes despite diagnostic uncertainty — a systematic review and meta-analysis</div>
-          <div class="pub-authors">Muthu S, Viswanathan VK, Theiss S, Rajaram Manoharan SR, <strong>Kolarpatti Ponnusamy DV</strong>, Rajappan Chandra SK, Sharun K</div>
+          <div class="pub-authors">Muthu S, Viswanathan VK, Theiss S, Rajaram Manoharan SR, <strong>Dhibin Vikash K P</strong>, Rajappan Chandra SK, Sharun K</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -797,7 +816,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>May 26, 2026</span>
           </div>
           <div class="pub-title">Evaluating Large Language Models for Patient-Facing Platelet-Rich Plasma Information in Knee Osteoarthritis: Development and Application of the Composite Clinical Reliability Score (CCRS)</div>
-          <div class="pub-authors">Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Muthiah Rathinam M et al.</div>
+          <div class="pub-authors">Muthu S, <strong>Dhibin Vikash K P</strong>, Muthiah Rathinam M et al.</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -823,7 +842,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>April 21, 2026</span>
           </div>
           <div class="pub-title">Is motion preservation with three-level hybrid cervical surgery achieved without compromising clinical outcomes? A systematic review and meta-analysis</div>
-          <div class="pub-authors">Viswanathan VK, Muthu S, Sampathkumar V, <strong>Kolarpatti Ponnusamy DV</strong>, Rajappan Chandra SK, Sharun K, Rajaram Manoharan SR, Theiss S</div>
+          <div class="pub-authors">Viswanathan VK, Muthu S, Sampathkumar V, <strong>Dhibin Vikash K P</strong>, Rajappan Chandra SK, Sharun K, Rajaram Manoharan SR, Theiss S</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -849,7 +868,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>March 5, 2026</span>
           </div>
           <div class="pub-title">Is Implant Removal after Thoracolumbar Fracture Fixation Truly Necessary? A Systematic Review and Meta-analysis of Radiological, Functional and Safety Outcomes</div>
-          <div class="pub-authors">Viswanathan VK, Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Hiatt L, Rajappan Chandra SK, Sharun K, Theiss S</div>
+          <div class="pub-authors">Viswanathan VK, Muthu S, <strong>Dhibin Vikash K P</strong>, Hiatt L, Rajappan Chandra SK, Sharun K, Theiss S</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -875,7 +894,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>March 2026</span>
           </div>
           <div class="pub-title">Infrared thermography as adjunctive imaging in spine surgery: Evaluating thermal asymmetry for predicting symptomatic level and recovery</div>
-          <div class="pub-authors">Muthu S, Natarajan KP, Viswanathan VK, <strong>Kolarpatti Ponnusamy DV</strong>, Satish Kumar RC, Sharun K, Jang HJ</div>
+          <div class="pub-authors">Muthu S, Natarajan KP, Viswanathan VK, <strong>Dhibin Vikash K P</strong>, Satish Kumar RC, Sharun K, Jang HJ</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -901,7 +920,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>February 11, 2026</span>
           </div>
           <div class="pub-title">Role of Prophylactic Negative Pressure Wound Therapy in Reducing Surgical-Site Infections in Spine Surgery — A Systematic Review and Meta-Analysis</div>
-          <div class="pub-authors">Muthu S, Viswanathan VK, Munisamy S, <strong>Kolarpatti Ponnusamy DV</strong>, Theiss S, Rajappan Chandra SK, Sharun K, Rajaram Manoharan SR</div>
+          <div class="pub-authors">Muthu S, Viswanathan VK, Munisamy S, <strong>Dhibin Vikash K P</strong>, Theiss S, Rajappan Chandra SK, Sharun K, Rajaram Manoharan SR</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -927,7 +946,7 @@
             <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>February 10, 2026</span>
           </div>
           <div class="pub-title">Comparative CT-Based Bone Density of Traditional Pedicle Screw Trajectory, Cortical Bone Trajectory, and Modified Cortical Bone Trajectory — Radiographic Analysis of 3500 Simulated Pedicle-Screw Trajectories in 1750 Lumbar Vertebrae</div>
-          <div class="pub-authors">Muthu S, Natarajan KP, Viswanathan VK, <strong>Kolarpatti Ponnusamy DV</strong>, Rajappan Chandra SK, Sharun K</div>
+          <div class="pub-authors">Muthu S, Natarajan KP, Viswanathan VK, <strong>Dhibin Vikash K P</strong>, Rajappan Chandra SK, Sharun K</div>
           <div class="pub-divider"></div>
           <div class="pub-meta">
             <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
@@ -1059,7 +1078,7 @@
     node.className='tl-node';
     node.setAttribute('aria-hidden','true');
     if(c.dataset.journal==='rsq')node.classList.add('pre');
-    else node.style.background=getComputedStyle(c).getPropertyValue('--accent').trim();
+    row.classList.add(c.dataset.journal);
     c.replaceWith(row);
     row.append(node,c);
   });
@@ -1137,6 +1156,18 @@
   });
   sortSel.addEventListener('change',()=>{state.sort=sortSel.value;apply()});
   document.getElementById('pub-search').addEventListener('input',e=>{state.q=e.target.value.trim().toLowerCase();apply()});
+  /* THEME TOGGLE — the head script sets the initial theme */
+  (function(){
+    const btn=document.getElementById('theme-btn'),root=document.documentElement;
+    const sync=()=>{const d=root.getAttribute('data-theme')==='dark';btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');btn.setAttribute('aria-pressed',String(d))};
+    sync();
+    btn.addEventListener('click',()=>{
+      const d=root.getAttribute('data-theme')!=='dark';
+      if(d)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
+      try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}
+      sync();
+    });
+  })();
 </script>
 </body>
 </html>
