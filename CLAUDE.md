@@ -9,5 +9,8 @@ This is a personal GitHub Pages portfolio site (solo-owned, no collaborators/PR 
 
 - Cards are grouped by month, newest month first, so the timeline's month labels never step backwards. Within a month the order is the user's choice (new papers go to the top of their month by default). Renumber every `pub-index` to match.
 - The vertical timeline beside the cards is built by script from the cards themselves: one point per card, in its journal colour, labelled with month and year only (e.g. "Nov 26"), never the day. The label comes from each card's `data-date="YYYY-MM"` (month of publication, or acceptance if not yet published); a card without it gets a point but no label.
+- Each card has `data-themes` (space-separated keys: `spine evidence methods ai knee global`); the theme tags and Theme filter counts are built from it. Add a key to the `THEMES` map in the page script before using a new one.
+- Each card shows a `<div class="pub-authors">` line (before `.pub-divider`) with `<strong>Kolarpatti Ponnusamy DV</strong>`. Take author lists from PubMed or the published paper; never guess them. Unpublished papers get no author line.
+- The "Just Published" spotlight holds the newest papers that have a published abstract, two per row. Its "Key takeaways" must restate the abstract, nothing beyond it. The Google Scholar citation figures under the stats are updated by hand from the user's Scholar profile.
 - Preprints use `data-journal="rsq"`. Their timeline point is a hollow ring, and they are excluded from all peer-reviewed counts.
 - The "Peer-Reviewed Journals" stat counts distinct non-preprint journals; bump it by hand when a paper lands in a new journal.

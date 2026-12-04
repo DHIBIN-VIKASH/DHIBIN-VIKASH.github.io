@@ -88,6 +88,35 @@
     .sec{padding:var(--gap) 0}
     .sec-i{max-width:var(--max);margin:0 auto;padding:0 28px}
 
+    /* CITATION METRICS */
+    .cite{max-width:var(--max);margin:0 auto;padding:0 28px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px 40px;flex-wrap:wrap}
+    .cite::before{content:'';flex-basis:100%;height:1px;background:var(--border);order:-1}
+    .cite-text{display:flex;flex-direction:column;gap:4px}
+    .cite-eyebrow{font-family:var(--fmono);font-size:0.66rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em}
+    .cite-text strong{font-family:var(--fdisplay);font-size:1.15rem;font-weight:600;color:var(--t1);letter-spacing:-0.015em}
+    .cite-note{font-size:0.8rem;color:var(--t3)}
+    .cite-note a{color:var(--blue)}
+    .cite-nums{display:flex;gap:40px}
+    .cite-nums div{display:flex;flex-direction:column;align-items:center}
+    .cite-nums .counter{font-family:var(--fdisplay);font-size:2rem;font-weight:700;color:var(--blue);letter-spacing:-0.04em;line-height:1}
+    .cite-nums small{font-family:var(--fmono);font-size:0.64rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-top:6px}
+
+    /* JUST PUBLISHED */
+    #spotlight{border-bottom:1px solid var(--border)}
+    .sp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .sp-card{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:14px;padding:26px 28px;display:flex;flex-direction:column;transition:box-shadow 0.3s var(--ease),transform 0.3s var(--ease)}
+    .sp-card:hover{box-shadow:0 14px 44px rgba(10,20,40,0.1);transform:translateY(-3px)}
+    .sp-meta{font-family:var(--fmono);font-size:0.66rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px}
+    .sp-title{font-family:var(--fdisplay);font-size:1.04rem;font-weight:600;color:var(--t1);line-height:1.42;letter-spacing:-0.015em;margin-bottom:8px;transition:color 0.2s}
+    .sp-title:hover{color:var(--accent)}
+    .sp-authors{font-size:0.8rem;color:var(--t3);line-height:1.55}
+    .sp-authors strong{color:var(--t1);font-weight:600}
+    .sp-label{font-family:var(--fmono);font-size:0.64rem;color:var(--t2);text-transform:uppercase;letter-spacing:0.1em;margin:18px 0 8px;font-weight:500}
+    .sp-card ul{padding-left:18px;color:var(--t2);font-size:0.9rem;line-height:1.65}
+    .sp-card li+li{margin-top:8px}
+    .sp-card li::marker{color:var(--accent)}
+    .sp-link{margin-top:auto;padding-top:18px;font-size:0.85rem;font-weight:600;color:var(--accent)}
+
     /* SEARCH */
     .search-row{position:relative;margin-bottom:16px}
     .search-row svg{position:absolute;left:16px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--t3);pointer-events:none}
@@ -248,6 +277,7 @@
     @media(max-width:900px){
       :root{--gap:64px}
       .t-grid{grid-template-columns:1fr}
+      .sp-grid{grid-template-columns:1fr}
       .pub-top{gap:10px}
       .pub-meta{gap:12px}
       .nav-links{display:none}
@@ -267,6 +297,9 @@
       .stat-n{font-size:2rem}
       .stat-l{font-size:0.6rem;letter-spacing:0.06em}
       .tl-row{padding-left:24px}
+      .cite{padding:0 16px 24px}
+      .cite-nums{gap:32px}
+      .sp-card{padding:22px 20px}
       .tl-row::before{left:5px}
       .tl-node{left:0}
       .tl-when{display:none}
@@ -322,6 +355,50 @@
     <div class="stat rv d2">
       <div class="stat-n"><span class="counter" data-to="2">0</span></div>
       <div class="stat-l">Clinical Trials</div>
+    </div>
+  </div>
+  <div class="cite rv">
+    <div class="cite-text">
+      <span class="cite-eyebrow">Google Scholar · Cited by</span>
+      <strong>In just the first year of research</strong>
+      <span class="cite-note">First paper published February 2026 · updated December 2026 · <a href="https://scholar.google.com/citations?hl=en&amp;user=W9VsKk4AAAAJ" target="_blank" rel="noopener">View profile →</a></span>
+    </div>
+    <div class="cite-nums">
+      <div><span class="counter" data-to="10">0</span><small>Citations</small></div>
+      <div><span class="counter" data-to="2">0</span><small>h-index</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- JUST PUBLISHED — takeaways restate each paper's PubMed abstract -->
+<section id="spotlight" class="sec">
+  <div class="sec-i">
+    <div class="eyebrow rv">Research Spotlight</div>
+    <h2 class="s-title rv d1">Just Published</h2>
+    <p class="s-sub rv d2">The newest papers, with what each one found.</p>
+    <div class="sp-grid">
+      <article class="sp-card rv" style="--accent:var(--purple)">
+        <div class="sp-meta">Nov 2026 · European Spine Journal · Systematic Review</div>
+        <a class="sp-title" href="https://doi.org/10.1007/s00586-026-10534-x" target="_blank" rel="noopener">Proximal Junctional Odontoid Fracture After Cervical Fusion: A Distinct Failure Mechanism at the Craniovertebral Junction</a>
+        <div class="sp-authors">Viswanathan VK, Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Rajappan Chandra SK, Theiss S, Rajaram Manoharan SR</div>
+        <div class="sp-label">Key takeaways</div>
+        <ul>
+          <li>Six studies covering 19 patients showed these fractures mostly affect elderly, osteoporotic patients with long fusions, often anchored at C2 or running from C2 to the pelvis; type 2 odontoid fractures were the most common pattern.</li>
+          <li>Non-operative care often failed, especially with pars involvement or comminution, while surgical stabilisation, usually extending fixation to C1 or the occiput, achieved reliable union and neurological stability.</li>
+        </ul>
+        <a class="sp-link" href="https://doi.org/10.1007/s00586-026-10534-x" target="_blank" rel="noopener">Read the paper →</a>
+      </article>
+      <article class="sp-card rv d1" style="--accent:var(--indigo)">
+        <div class="sp-meta">Oct 2026 · Journal of Arthroplasty · LLM Evaluation</div>
+        <a class="sp-title" href="https://doi.org/10.1016/j.arth.2026.10.030" target="_blank" rel="noopener">Evaluating Large Language Models for Patient-Facing Total Knee Arthroplasty Information in Knee Osteoarthritis: Development and Application of the Composite Clinical Reliability Score (CCRS)</a>
+        <div class="sp-authors">Muthu S, <strong>Kolarpatti Ponnusamy DV</strong>, Muthiah Rathinam M, Viswanathan VK, Rajappan Chandra SK, Sharun K</div>
+        <div class="sp-label">Key takeaways</div>
+        <ul>
+          <li>Three large language models answered 90 patient questions about knee replacement; one scored highest on the Composite Clinical Reliability Score (median 84.0 vs 76.5 and 73.0), with better accuracy, guideline adherence, hallucination control and safety framing, and the most readable text.</li>
+          <li>Another model cited evidence more reliably but wrote the least readable answers. Because LLM outputs keep changing, the ranking is exploratory, and LLMs should only supplement professional consultation.</li>
+        </ul>
+        <a class="sp-link" href="https://doi.org/10.1016/j.arth.2026.10.030" target="_blank" rel="noopener">Read the paper →</a>
+      </article>
     </div>
   </div>
 </section>
