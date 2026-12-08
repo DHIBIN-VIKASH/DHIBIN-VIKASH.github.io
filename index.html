@@ -31,6 +31,7 @@
       --blue-lt:     #3D87FF;
       --teal:        #18C9BC;
       --amber:       #E8A842;
+      --green:       #10B981;
       --white:       #FFFFFF;
       --off:         #F6F8FC;
       --border:      #E4E8F2;
@@ -650,6 +651,43 @@
     }
     .scholar-link:hover { color: var(--blue); }
 
+    /* ─── RESEARCH SPOTLIGHT (featured papers + latest letter) ─── */
+    #spotlight { border-top: 1px solid var(--border); }
+    .sp-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; align-items: start; }
+    .sp-card { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 14px; padding: 26px 28px; display: flex; flex-direction: column; transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease); }
+    .sp-card:hover { box-shadow: 0 14px 44px rgba(10,20,40,0.1); transform: translateY(-3px); }
+    .sp-meta { font-family: var(--fmono); font-size: 0.66rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+    .sp-title { font-family: var(--fdisplay); font-size: 1.04rem; font-weight: 600; color: var(--t1); line-height: 1.42; letter-spacing: -0.015em; margin-bottom: 8px; transition: color 0.2s; }
+    a.sp-title:hover { color: var(--accent); }
+    .sp-authors { font-size: 0.8rem; color: var(--t3); line-height: 1.55; }
+    .sp-authors strong { color: var(--t1); font-weight: 600; }
+    .sp-label { font-family: var(--fmono); font-size: 0.64rem; color: var(--t2); text-transform: uppercase; letter-spacing: 0.1em; margin: 18px 0 8px; font-weight: 500; }
+    .sp-card ul { padding-left: 18px; color: var(--t2); font-size: 0.9rem; line-height: 1.65; }
+    .sp-card li + li { margin-top: 8px; }
+    .sp-card li::marker { color: var(--accent); }
+    .sp-pending { font-size: 0.9rem; color: var(--t3); line-height: 1.65; font-style: italic; }
+    .sp-link { margin-top: auto; padding-top: 18px; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+    .sp-link--soon { color: var(--t3); font-weight: 500; }
+
+    .lt-latest { margin-top: 36px; }
+    .lt-head { display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+    .lt-head-label { font-family: var(--fmono); font-size: 0.68rem; color: var(--t3); text-transform: uppercase; letter-spacing: 0.1em; }
+    .lt-count { font-size: 0.82rem; color: var(--t2); }
+    .lt-count b { font-family: var(--fdisplay); font-weight: 700; color: var(--t1); }
+    .lt-all { margin-left: auto; font-size: 0.84rem; font-weight: 600; color: var(--blue); }
+    .lt-all:hover { text-decoration: underline; }
+    .lt-card { display: flex; gap: 18px; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px 26px 20px 22px; transition: box-shadow 0.3s var(--ease), border-color 0.3s var(--ease); }
+    .lt-card:hover { box-shadow: 0 14px 44px rgba(10,20,40,0.1); border-color: rgba(232,168,66,0.55); }
+    .lt-mark { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: rgba(232,168,66,0.12); color: var(--amber); font-family: Georgia, 'Times New Roman', serif; font-size: 2.4rem; line-height: 1; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; }
+    .lt-body { min-width: 0; display: flex; flex-direction: column; }
+    .lt-type { font-family: var(--fmono); font-size: 0.64rem; color: var(--t2); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+    .lt-meta { font-family: var(--fmono); font-size: 0.64rem; color: var(--t3); text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.6; margin-bottom: 10px; }
+    .lt-title { font-family: var(--fdisplay); font-size: 1rem; font-weight: 600; color: var(--t1); line-height: 1.45; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .lt-authors { font-size: 0.8rem; color: var(--t3); margin-bottom: 4px; }
+    .lt-authors strong { color: var(--t1); font-weight: 600; }
+    .lt-link { margin-top: 10px; font-size: 0.84rem; font-weight: 600; color: var(--blue); align-self: flex-start; }
+    .lt-link:hover { text-decoration: underline; }
+
     /* ─── TRIALS ──────────────────────────────────── */
     #trials { background: var(--off); }
     .t-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px; }
@@ -1081,6 +1119,7 @@
       .stat:nth-child(3) { border-right: 1px solid var(--border); }
       .stat:nth-child(4) { border-right: none; }
       .t-grid { grid-template-columns: 1fr; }
+      .sp-grid { grid-template-columns: 1fr; }
       .a-grid { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
       .skills-grid { grid-template-columns: repeat(2,1fr); }
@@ -1110,6 +1149,10 @@
       .skills-grid { grid-template-columns: 1fr 1fr; }
       .grant-inner { padding: 28px 22px; }
       .cite { padding: 0 16px 24px; }
+      .sp-card { padding: 22px 20px; }
+      .lt-card { padding: 20px 18px; gap: 14px; }
+      .lt-mark { width: 34px; height: 34px; font-size: 2rem; }
+      .lt-all { margin-left: 0; }
       .cite-nums { gap: 28px; }
     }
 
@@ -1299,6 +1342,53 @@
           <span class="scholar-link">View All Publications →</span>
         </div>
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESEARCH SPOTLIGHT — same featured papers and latest letter as research.html; keep in sync ═══ -->
+<section id="spotlight" class="sec">
+  <div class="sec-i">
+    <div class="eyebrow rv">Research Spotlight</div>
+    <h2 class="s-title rv d1">Featured Papers</h2>
+    <p class="s-sub rv d2">Selected papers, with what each one found.</p>
+    <div class="sp-grid">
+      <article class="sp-card rv" style="--accent:var(--green)">
+        <div class="sp-meta">JBJS Open Access · SR / Meta-Analysis · Corresponding Author</div>
+        <span class="sp-title">Is Morbid Obesity a Risk Factor or Simply a Surgical Challenge? A Systematic Review and Meta-Analysis of Spine Surgery Outcomes</span>
+        <div class="sp-label">Key takeaways</div>
+        <p class="sp-pending">Accepted and in production. Takeaways will be added from the article once it is published.</p>
+        <span class="sp-link sp-link--soon">DOI coming soon</span>
+      </article>
+      <article class="sp-card rv d1" style="--accent:var(--green)">
+        <div class="sp-meta">Aug 2026 · JBJS Open Access · Agentic AI · SR Automation</div>
+        <a class="sp-title" href="https://doi.org/10.2106/jbjs.oa.26.00102" target="_blank" rel="noopener">A Locally Executed Agentic AI Framework for Deduplication, Screening, and Structured Data Extraction in Spine Surgery Systematic Reviews: A PRISMA-trAIce Compliant Evaluation</a>
+        <div class="sp-authors">Muthu S, <strong>Dhibin Vikash K P</strong>, Viswanathan VK, Rajappan Chandra SK, Sharun K</div>
+        <div class="sp-label">Key takeaways</div>
+        <ul>
+          <li>Across 6,214 records from three spine surgery systematic reviews, the locally run multi-agent pipeline agreed almost perfectly with human reviewers on deduplication (κ = 0.98), showed higher screening concordance than human screening (κ = 0.91) while cutting full-text review volume by 83%, and reached κ = 0.87 for structured data extraction.</li>
+          <li>It reduced reviewer time by 91.1%, a mean saving of 19.5 hours per review; clinically critical discrepancies were rare (under 1%) and traceable, with no fabricated or hallucinated data introduced.</li>
+        </ul>
+        <a class="sp-link" href="https://doi.org/10.2106/jbjs.oa.26.00102" target="_blank" rel="noopener">Read the paper →</a>
+      </article>
+    </div>
+
+    <div class="lt-latest rv">
+      <div class="lt-head">
+        <span class="lt-head-label">Latest correspondence</span>
+        <span class="lt-count"><b>2</b> letters &amp; commentaries</span>
+        <a href="research.html#letters" class="lt-all">View all →</a>
+      </div>
+      <article class="lt-card">
+        <div class="lt-mark" aria-hidden="true">&ldquo;</div>
+        <div class="lt-body">
+          <div class="lt-type">Critical Commentary</div>
+          <div class="lt-meta">Patient Safety in Surgery &middot; December 8, 2026</div>
+          <h3 class="lt-title">The ongoing controversy around low-dose olanzapine for postoperative nausea: a critical commentary</h3>
+          <div class="lt-authors">Muthu S, <strong>Dhibin Vikash K P</strong></div>
+          <a class="lt-link" href="https://doi.org/10.1186/s13037-026-00524-9" target="_blank" rel="noopener">Read the letter →</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
