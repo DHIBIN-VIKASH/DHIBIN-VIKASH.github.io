@@ -245,6 +245,23 @@
     .s-title{font-family:var(--fdisplay);font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;letter-spacing:-0.035em;line-height:1.12;margin-bottom:10px;color:var(--t1)}
     .s-sub{font-size:0.97rem;color:var(--t2);max-width:500px;line-height:1.7;margin-bottom:44px}
 
+    /* CORRESPONDENCE (letters & commentaries) */
+    #letters{border-top:1px solid var(--border)}
+    .lt-list{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
+    .lt-card{position:relative;display:flex;gap:18px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px 26px 22px 22px;transition:box-shadow 0.3s var(--ease),transform 0.3s var(--ease),border-color 0.3s var(--ease)}
+    .lt-card:hover{box-shadow:0 14px 44px rgba(10,20,40,0.1);transform:translateY(-3px);border-color:rgba(232,168,66,0.55)}
+    .lt-mark{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:rgba(232,168,66,0.12);color:var(--amber);font-family:Georgia,'Times New Roman',serif;font-size:2.4rem;line-height:1;display:flex;align-items:flex-start;justify-content:center;padding-top:6px}
+    .lt-body{min-width:0;display:flex;flex-direction:column}
+    .lt-type{font-family:var(--fmono);font-size:0.64rem;color:var(--t2);font-weight:500;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px}
+    .lt-meta{font-family:var(--fmono);font-size:0.64rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.06em;line-height:1.6;margin-bottom:10px}
+    .lt-title{font-family:var(--fdisplay);font-size:1rem;font-weight:600;color:var(--t1);line-height:1.45;letter-spacing:-0.01em;margin-bottom:8px}
+    .lt-authors{font-size:0.8rem;color:var(--t3);margin-bottom:4px}
+    .lt-authors strong{color:var(--t1);font-weight:600}
+    .lt-link{margin-top:10px;font-size:0.84rem;font-weight:600;color:var(--blue);align-self:flex-start}
+    .lt-link:hover{text-decoration:underline}
+    .lt-link--soon{color:var(--t3);font-weight:500}
+    .lt-link--soon:hover{text-decoration:none}
+
     /* TRIALS */
     #trials{background:var(--off)}
     .t-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -283,6 +300,7 @@
       :root{--gap:64px}
       .t-grid{grid-template-columns:1fr}
       .sp-grid{grid-template-columns:1fr}
+      .lt-list{grid-template-columns:1fr}
       .pub-top{gap:10px}
       .pub-meta{gap:12px}
       .nav-links{display:none}
@@ -305,6 +323,8 @@
       .cite{padding:0 16px 24px}
       .cite-nums{gap:28px}
       .sp-card{padding:22px 20px}
+      .lt-card{padding:20px 18px;gap:14px}
+      .lt-mark{width:34px;height:34px;font-size:2rem}
       .tl-row::before{left:5px}
       .tl-node{left:0}
       .tl-when{display:none}
@@ -1015,6 +1035,38 @@
     </div>
     <div id="empty-state" style="display:none;text-align:center;padding:60px 0">
       <div style="font-family:var(--fmono);font-size:0.8rem;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase">No publications match</div>
+    </div>
+  </div>
+</section>
+
+<!-- CORRESPONDENCE — letters to the editor and commentaries; newest first. Not peer-reviewed articles,
+     so they stay out of the publication list, timeline and peer-reviewed counts. -->
+<section id="letters" class="sec">
+  <div class="sec-i">
+    <div class="eyebrow rv">Correspondence</div>
+    <h2 class="s-title rv d1">Letters &amp; Commentaries</h2>
+    <p class="s-sub rv d2">Letters to the editor and critical commentaries engaging with published research.</p>
+    <div class="lt-list">
+      <article class="lt-card rv">
+        <div class="lt-mark" aria-hidden="true">&ldquo;</div>
+        <div class="lt-body">
+          <div class="lt-type">Critical Commentary</div>
+          <div class="lt-meta">Patient Safety in Surgery &middot; December 8, 2026</div>
+          <h3 class="lt-title">The ongoing controversy around low-dose olanzapine for postoperative nausea: a critical commentary</h3>
+          <div class="lt-authors">Muthu S, <strong>Dhibin Vikash K P</strong></div>
+          <a class="lt-link" href="https://doi.org/10.1186/s13037-026-00524-9" target="_blank" rel="noopener">Read the letter →</a>
+        </div>
+      </article>
+      <!-- Journal of Orthopaedic Trauma, accepted (awaiting publication), DOI pending -->
+      <article class="lt-card rv d1">
+        <div class="lt-mark" aria-hidden="true">&ldquo;</div>
+        <div class="lt-body">
+          <div class="lt-type">Letter to the Editor</div>
+          <div class="lt-meta">Journal of Orthopaedic Trauma &middot; Accepted, awaiting publication</div>
+          <h3 class="lt-title">Letter to the Editor Regarding &ldquo;Is the Use of Porous Threaded Titanium Implants Associated with Lower Rates of Implant Migration in Elderly Pelvic Ring Injuries?&rdquo;</h3>
+          <span class="lt-link lt-link--soon">DOI coming soon</span>
+        </div>
+      </article>
     </div>
   </div>
 </section>
