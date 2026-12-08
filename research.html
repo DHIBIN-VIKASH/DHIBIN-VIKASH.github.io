@@ -65,11 +65,13 @@
 
     /* STATS */
     #stats{background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-    .stats-i{max-width:var(--max);margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(3,1fr)}
+    .stats-i{max-width:var(--max);margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(4,1fr)}
     .stat{padding:34px 20px;text-align:center;border-right:1px solid var(--border)}
     .stat:last-child{border-right:none}
     .stat-n{font-family:var(--fdisplay);font-size:2.4rem;font-weight:700;color:var(--t1);letter-spacing:-0.05em;line-height:1;margin-bottom:7px}
     .stat-n .blue{color:var(--blue)}.stat-n .teal{color:var(--teal)}.stat-n .purple{color:var(--purple)}
+    .stat-n .amber{color:#B7791F}
+    html[data-theme="dark"] .stat-n .amber{color:var(--amber)}
     .stat-l{font-family:var(--fmono);font-size:0.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em}
 
     /* VERTICAL TIMELINE beside the publication cards (rows are built by script around each card) */
@@ -317,7 +319,9 @@
       .pub-top{flex-direction:column;align-items:flex-start;gap:10px}
       .pub-meta{flex-direction:column;align-items:flex-start}
       .pub-doi{width:100%;justify-content:center}
-      .stats-i{padding:0 16px}
+      .stats-i{padding:0 16px;grid-template-columns:repeat(2,1fr)}
+      .stat:nth-child(2n){border-right:none}
+      .stat:nth-child(-n+2){border-bottom:1px solid var(--border)}
       .stat{padding:26px 8px}
       .stat-n{font-size:2rem}
       .stat-l{font-size:0.6rem;letter-spacing:0.06em}
@@ -400,6 +404,10 @@
     <div class="stat rv d2">
       <div class="stat-n"><span class="counter" data-to="2">0</span></div>
       <div class="stat-l">Clinical Trials</div>
+    </div>
+    <div class="stat rv d3">
+      <div class="stat-n"><span class="counter amber" data-to="2">0</span></div>
+      <div class="stat-l">Letters &amp; Commentaries</div>
     </div>
   </div>
   <div class="cite rv">
