@@ -23,7 +23,7 @@
       --navy:#09172B;--navy-mid:#0F2040;--blue:#1B6AF5;--blue-lt:#3D87FF;
       --teal:#18C9BC;--amber:#E8A842;--purple:#7C3AED;--green:#10B981;--rose:#E5486A;--indigo:#4F46E5;
       --white:#FFFFFF;--off:#F6F8FC;--border:#E4E8F2;
-      --t1:#0C1525;--t2:#4A5878;--t3:#8A96B2;--slate:#64748B;--orange:#EA580C;
+      --t1:#0C1525;--t2:#4A5878;--t3:#8A96B2;--slate:#64748B;--orange:#EA580C;--fuchsia:#C026D3;
       --ease:cubic-bezier(0.16,1,0.3,1);
       --max:1120px;--nav:68px;--gap:88px;
       --fdisplay:'Space Grotesk',sans-serif;--fbody:'Inter',sans-serif;--fmono:'JetBrains Mono',monospace;
@@ -162,6 +162,7 @@
     .pub-card.joa,.tl-row.joa{--accent:var(--indigo);--accent-soft:rgba(79,70,229,0.09)}
     .pub-card.rsq,.tl-row.rsq{--accent:var(--slate);--accent-soft:rgba(100,116,139,0.10)}
     .pub-card.css,.tl-row.css{--accent:var(--orange);--accent-soft:rgba(234,88,12,0.09)}
+    .pub-card.jecp,.tl-row.jecp{--accent:var(--fuchsia);--accent-soft:rgba(192,38,211,0.09)}
     .pub-doi--soon{background:var(--off);color:var(--t3);border:1px solid var(--border);cursor:default}
     .pub-doi--soon:hover{background:var(--off);color:var(--t3);transform:none;box-shadow:none}
     /* gradient wash that fades in on hover */
@@ -337,7 +338,7 @@
     }
     /* DARK MODE — light sections swap to dark tokens; nav, hero, contact and footer are dark in both */
     :root{--tl-line:#D5DCE9}
-    html[data-theme="dark"]{--white:#0E1A2E;--off:#0A1424;--border:#22324D;--t1:#E8EEF8;--t2:#A9B6CC;--t3:#7486A3;--tl-line:#2A3B58;--purple:#A78BFA;--indigo:#8B93F8;--rose:#F07A93;--slate:#8A9AB5;--orange:#FB923C;color-scheme:dark}
+    html[data-theme="dark"]{--white:#0E1A2E;--off:#0A1424;--border:#22324D;--t1:#E8EEF8;--t2:#A9B6CC;--t3:#7486A3;--tl-line:#2A3B58;--purple:#A78BFA;--indigo:#8B93F8;--rose:#F07A93;--slate:#8A9AB5;--orange:#FB923C;--fuchsia:#E879F9;color-scheme:dark}
     html[data-theme="dark"] .pub-doi:not(.pub-doi--soon){background:#1C2C47}
     html[data-theme="dark"] .t-tab.active{background:var(--blue);border-color:var(--blue)}
     html[data-theme="dark"] .grant-inner{box-shadow:0 0 0 1px var(--border)}
@@ -394,11 +395,11 @@
 <section id="stats">
   <div class="stats-i">
     <div class="stat rv">
-      <div class="stat-n"><span class="counter blue" data-to="19">0</span></div>
+      <div class="stat-n"><span class="counter blue" data-to="20">0</span></div>
       <div class="stat-l">Peer-Reviewed Publications</div>
     </div>
     <div class="stat rv d1">
-      <div class="stat-n"><span class="counter teal" data-to="8">0</span></div>
+      <div class="stat-n"><span class="counter teal" data-to="9">0</span></div>
       <div class="stat-l">Peer-Reviewed Journals</div>
     </div>
     <div class="stat rv d2">
@@ -465,11 +466,11 @@
 
     <div class="filter-row journal-row rv">
       <span class="filter-label">Journal:</span>
-      <button class="f-tab active" data-filter="all">All (21)</button>
+      <button class="f-tab active" data-filter="all">All (22)</button>
       <button class="f-tab" data-filter="gsj">Global Spine Journal (6)</button>
       <button class="f-tab" data-filter="esj">European Spine (4)</button>
       <button class="f-tab" data-filter="jbjs">JBJS Open Access (3)</button>
-      <button class="f-tab" data-filter="other" title="Clinical Spine Surgery, Journal of Arthroplasty, J. Orthopaedic Case Reports, World Journal of Radiology">Other Journals (4)</button>
+      <button class="f-tab" data-filter="other" title="Clinical Spine Surgery, J. Evaluation in Clinical Practice, Journal of Arthroplasty, J. Orthopaedic Case Reports, World Journal of Radiology">Other Journals (5)</button>
       <button class="f-tab" data-filter="ijo">Indian J. Orthopaedics (2)</button>
       <button class="f-tab" data-filter="rsq">Preprints (2)</button>
       <div class="sort-wrap">
@@ -492,11 +493,37 @@
         <div class="year-line"></div>
       </div>
 
+      <!-- Bayesian APC forecasts of GBD estimates vs naive baselines (Journal of Evaluation in Clinical Practice, accepted 9 Dec 2026, DOI pending) -->
+      <article class="pub-card jecp rv" data-journal="jecp" data-themes="global methods" data-date="2026-12">
+        <div class="pub-rail">
+          <div class="pub-index">01</div>
+          <div class="pub-index-slash">/ 22</div>
+        </div>
+        <div class="pub-body">
+          <div class="pub-top">
+            <div class="pub-badges">
+              <span class="journal-badge jecp">J. Evaluation in Clinical Practice</span>
+              <span class="type-badge">Forecast Evaluation &middot; GBD</span>
+            </div>
+            <span class="pub-date"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Accepted December 9, 2026</span>
+          </div>
+          <div class="pub-title">When do Bayesian age&ndash;period&ndash;cohort forecasts of Global Burden of Disease estimates outperform na&iuml;ve baselines? An out-of-sample evaluation across four conditions, 31 Indian states and three forecast origins</div>
+          <div class="pub-divider"></div>
+          <div class="pub-meta">
+            <div class="pub-role"><span class="role-dot"></span>Co-Author</div>
+            <span class="pub-doi pub-doi--soon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              DOI &middot; Coming Soon
+            </span>
+          </div>
+        </div>
+      </article>
+
       <!-- Industry funding in CDA vs ACDF SR/MA (Global Spine Journal, in press Dec 2026, DOI pending: 10.1177/21925682261517220) -->
       <article class="pub-card gsj rv" data-journal="gsj" data-themes="spine evidence" data-date="2026-12">
         <div class="pub-rail">
-          <div class="pub-index">01</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">02</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -521,8 +548,8 @@
       <!-- Obesity and cervical spine surgery outcomes SR/MA (Clinical Spine Surgery, accepted 4 Dec 2026, DOI pending) -->
       <article class="pub-card css rv" data-journal="css" data-themes="spine evidence" data-date="2026-12">
         <div class="pub-rail">
-          <div class="pub-index">02</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">03</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -547,8 +574,8 @@
       <!-- Morbid Obesity Spine Surgery SR/MA (JBJSOA-D-26-00231R3, in production, DOI pending: 10.2106/JBJS.OA.26.00231) -->
       <article class="pub-card jbjs rv" data-journal="jbjs" data-themes="spine evidence" data-date="2026-11">
         <div class="pub-rail">
-          <div class="pub-index">03</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">04</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -573,8 +600,8 @@
       <!-- Proximal Junctional Odontoid Fracture (published 16 Nov 2026) -->
       <article class="pub-card esj rv" data-journal="esj" data-themes="spine evidence" data-date="2026-11">
         <div class="pub-rail">
-          <div class="pub-index">04</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">05</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -600,8 +627,8 @@
       <!-- INOM Evidence Map preprint (11 Nov 2026) -->
       <article class="pub-card rsq rv" data-journal="rsq" data-themes="spine evidence methods" data-date="2026-11">
         <div class="pub-rail">
-          <div class="pub-index">05</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">06</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -627,8 +654,8 @@
       <!-- INOM Diagnostic Accuracy preprint (10 Nov 2026) -->
       <article class="pub-card rsq rv" data-journal="rsq" data-themes="spine evidence methods" data-date="2026-11">
         <div class="pub-rail">
-          <div class="pub-index">06</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">07</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -654,8 +681,8 @@
       <!-- GBD 2023 low back pain India (Accepted JBJS Open Access, DOI pending) -->
       <article class="pub-card jbjs rv" data-journal="jbjs" data-themes="global spine" data-date="2026-10">
         <div class="pub-rail">
-          <div class="pub-index">07</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">08</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -679,8 +706,8 @@
 
       <article class="pub-card joa rv" data-journal="joa" data-themes="knee ai" data-date="2026-10">
         <div class="pub-rail">
-          <div class="pub-index">08</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">09</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -706,8 +733,8 @@
       <!-- Aggressive Lesions of C2 Vertebra (published 27 Sep 2026) -->
       <article class="pub-card ijo rv" data-journal="ijo" data-themes="spine evidence" data-date="2026-09">
         <div class="pub-rail">
-          <div class="pub-index">09</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">10</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -732,8 +759,8 @@
 
       <article class="pub-card jocr rv" data-journal="jocr" data-themes="spine" data-date="2026-08">
         <div class="pub-rail">
-          <div class="pub-index">10</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">11</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -758,8 +785,8 @@
 
       <article class="pub-card jbjs rv" data-journal="jbjs" data-themes="spine evidence methods ai" data-date="2026-08">
         <div class="pub-rail">
-          <div class="pub-index">11</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">12</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -784,8 +811,8 @@
 
       <article class="pub-card esj rv" data-journal="esj" data-themes="spine evidence" data-date="2026-07">
         <div class="pub-rail">
-          <div class="pub-index">12</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">13</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -810,8 +837,8 @@
 
       <article class="pub-card esj rv" data-journal="esj" data-themes="spine evidence" data-date="2026-07">
         <div class="pub-rail">
-          <div class="pub-index">13</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">14</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -836,8 +863,8 @@
 
       <article class="pub-card gsj rv" data-journal="gsj" data-themes="spine evidence" data-date="2026-06">
         <div class="pub-rail">
-          <div class="pub-index">14</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">15</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -862,8 +889,8 @@
 
       <article class="pub-card esj rv d1" data-journal="esj" data-themes="spine evidence" data-date="2026-06">
         <div class="pub-rail">
-          <div class="pub-index">15</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">16</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -888,8 +915,8 @@
 
       <article class="pub-card ijo rv d2" data-journal="ijo" data-themes="methods ai knee" data-date="2026-05">
         <div class="pub-rail">
-          <div class="pub-index">16</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">17</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -914,8 +941,8 @@
 
       <article class="pub-card gsj rv" data-journal="gsj" data-themes="spine evidence" data-date="2026-04">
         <div class="pub-rail">
-          <div class="pub-index">17</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">18</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -940,8 +967,8 @@
 
       <article class="pub-card gsj rv d1" data-journal="gsj" data-themes="spine evidence" data-date="2026-03">
         <div class="pub-rail">
-          <div class="pub-index">18</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">19</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -966,8 +993,8 @@
 
       <article class="pub-card wjr rv d2" data-journal="wjr" data-themes="spine" data-date="2026-03">
         <div class="pub-rail">
-          <div class="pub-index">19</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">20</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -992,8 +1019,8 @@
 
       <article class="pub-card gsj rv" data-journal="gsj" data-themes="spine evidence" data-date="2026-02">
         <div class="pub-rail">
-          <div class="pub-index">20</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">21</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -1018,8 +1045,8 @@
 
       <article class="pub-card gsj rv d1" data-journal="gsj" data-themes="spine" data-date="2026-02">
         <div class="pub-rail">
-          <div class="pub-index">21</div>
-          <div class="pub-index-slash">/ 21</div>
+          <div class="pub-index">22</div>
+          <div class="pub-index-slash">/ 22</div>
         </div>
         <div class="pub-body">
           <div class="pub-top">
@@ -1211,8 +1238,8 @@
   /* FILTER + SORT — rows (card + its timeline point) are what move and hide */
   const tabs=document.querySelectorAll('.f-tab'),empty=document.getElementById('empty-state'),dividers=pubList.querySelectorAll('.year-divider'),sortSel=document.getElementById('sort-sel');
   const originalOrder=Array.from(pubList.children);
-  const GROUPS={other:['css','joa','jocr','wjr']};
-  const JOURNAL_ORDER=['gsj','esj','jbjs','ijo','css','joa','jocr','wjr','rsq'];
+  const GROUPS={other:['css','jecp','joa','jocr','wjr']};
+  const JOURNAL_ORDER=['gsj','esj','jbjs','ijo','css','jecp','joa','jocr','wjr','rsq'];
   const state={filter:'all',theme:'all',sort:'newest',q:''};
   const themeRow=document.getElementById('theme-row');
   const themeTabs=['all',...Object.keys(THEMES)].map(k=>{
