@@ -19,7 +19,7 @@
     ['res','Lab research','index.html#trials',`<path d="M48 10h24M52 12v32L24 94a12 12 0 0011 18h50a12 12 0 0011-18L68 44V12" fill="#eef4ff" stroke="#8fa3c4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 74h40l12 23a7 7 0 01-6 10H34a7 7 0 01-6-10z" fill="#12a89d"/><g fill="#fff" opacity=".8"><circle cx="50" cy="90" r="5"/><circle cx="68" cy="97" r="3.500"/><circle cx="64" cy="82" r="3"/></g>`],
     ['code','Data pipelines','https://github.com/DHIBIN-VIKASH',`<g><path d="M20 28v64c0 9 18 16 40 16s40-7 40-16V28z" fill="#0f8f86"/><path d="M20 50c0 9 18 16 40 16s40-7 40-16M20 72c0 9 18 16 40 16s40-7 40-16" fill="none" stroke="#bff3ea" stroke-width="4"/><ellipse cx="60" cy="28" rx="40" ry="16" fill="#38c9bb"/></g>`]
   ];
-  const box=document.getElementById('orbit'),hero=document.getElementById('hero'),text=hero.querySelector('.wrap'),still=FX.still;
+  const box=document.getElementById('orbit'),hero=document.getElementById('hero'),face=hero.querySelector('.hero-face'),still=FX.still;
   const rnd=i=>{const x=Math.sin(i*127.1+3.3)*43758.5;return x-Math.floor(x)},n=OBJ.length;
   const els=OBJ.map(([g,label,href,svg],i)=>{
     const a=document.createElement('a');
@@ -61,6 +61,9 @@
     const slow=over>=0||mode?.15:1;
     if(!drag){turn+=dt*(.0000165*slow+vel);vel*=.955**(dt/16)}
     const fall=still?0:Math.max(0,scrollY-20)/(H*.8),born=now-t0;
+    /* the photo is off limits: its centre and radius (with room for hover) */
+    const hr=hero.getBoundingClientRect(),fr=face.getBoundingClientRect();
+    const fx=fr.left-hr.left+fr.width/2,fy=fr.top-hr.top+fr.height/2,fR=face.offsetWidth*.56;
     S.forEach((s,i)=>{
       const[ox,oy]=pos(i/n+turn),depth=(oy/B+1)/2;                 /* 0 at the back (top), 1 at the front */
       let x=cx+ox+mx*(8+depth*16),y=cy+oy+my*(5+depth*10),k=.7+depth*.36,o=.82+depth*.18,r=s.t+Math.sin(now*.0007+i)*(still?0:5);
@@ -74,8 +77,11 @@
       if(!s.on){s.x=x;s.y=y;s.on=1}
       s.x+=(x-s.x)*(still?1:Math.min(1,e*2.4*fast));s.y+=(y-s.y)*(still?1:Math.min(1,e*2.4*fast));
       s.s+=(k-s.s)*e;s.o+=(o-s.o)*e;s.r+=(r-s.r)*e;
+      let px=s.x,py=s.y;
+      const dx=px-fx,dy=py-fy,d=Math.hypot(dx,dy)||1,min=fR+size*s.s*.68+10;
+      if(d<min){px=fx+dx/d*min;py=fy+dy/d*min}
       const st=els[i].style;
-      st.transform=`translate(${s.x-size/2}px,${s.y-size/2}px) rotate(${s.r}deg) scale(${s.s})`;
+      st.transform=`translate(${px-size/2}px,${py-size/2}px) rotate(${s.r}deg) scale(${s.s})`;
       st.opacity=s.o;st.zIndex=i===over?50:Math.round(depth*20);st.pointerEvents=f>.05?'none':'';
     });
     run=seen&&!still;

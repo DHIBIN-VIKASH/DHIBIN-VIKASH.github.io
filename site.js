@@ -19,3 +19,6 @@
   /* data-to is the source of truth for every stat number */
   document.querySelectorAll('.counter').forEach(el=>{el.textContent=el.dataset.to+(el.dataset.sfx||'')});
 }
+
+/* footer copyright year follows the calendar, so it turns to 2027 on 1 January by itself */
+document.querySelectorAll('footer span').forEach(e=>{e.textContent=e.textContent.replace(/©\s*\d{4}/,'© '+Math.max(2026,new Date().getFullYear()))});

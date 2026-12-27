@@ -439,7 +439,12 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 .lt-type::before{width:26px;height:26px;margin-right:8px;vertical-align:-7px}
 
 /* hero photo */
-.hero-face{display:block;width:clamp(96px,17svh,148px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:50%;margin:0 auto 18px;padding:4px;background:linear-gradient(135deg,#1b56e0,#7431e0);box-shadow:var(--shadow);pointer-events:auto;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.hero-face{position:relative;display:block;width:clamp(96px,17svh,148px);aspect-ratio:1;border-radius:50%;margin:0 auto 18px;padding:5px;box-shadow:0 0 0 1px rgba(11,26,51,.22),var(--shadow);pointer-events:auto;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.hero-face::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#000,#fff,#000);animation:ring 4s linear infinite}
+.hero-face img{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%}
+html[data-theme="dark"] .hero-face{box-shadow:0 0 0 1px rgba(255,255,255,.3),var(--shadow)}
+@keyframes ring{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.hero-face::before{animation:none}}
 .hero-face:hover{transform:scale(1.08) rotate(-4deg)}
 /* room for the hero photo: keep the orbiting icons clear of the text and buttons */
 #hero{min-height:clamp(820px,calc(100svh + 40px),980px);padding:140px 0 110px}
