@@ -454,3 +454,4 @@ html[data-theme="dark"] .hero-face{box-shadow:0 0 0 1px rgba(255,255,255,.3),var
   #hero .lead{margin:12px auto 18px}
 }
 @media(max-width:600px){#hero{min-height:clamp(760px,100svh,900px);padding:150px 0 120px}.hero-face{width:112px}}
+.trial-logo{display:block;width:150px;max-width:100%;height:auto;margin:10px 0 2px;padding:6px 10px;background:#fff;border:1px solid rgba(11,26,51,.12);border-radius:12px}
