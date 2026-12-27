@@ -4,1363 +4,208 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>try{var t=localStorage.getItem('theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark')</script>
-  <title>Dhibin Vikash K P | Physician-Scientist & AI in Healthcare</title>
+  <title>Dr. Dhibin Vikash K P | Physician-Researcher & AI in Healthcare</title>
   <meta name="description" content="MBBS Intern and IIT Madras BS., Data Science & Applications + Minor in Generative AI graduate building clinically interpretable AI tools for surgical outcomes and evidence synthesis.">
-  <meta name="author" content="Dhibin Vikash K P">
-  <meta name="keywords" content="Physician-Scientist, AI in Healthcare, Clinical Research, Spine Surgery, Systematic Review, Meta-Analysis, Machine Learning, IIT Madras, MBBS">
-  <meta property="og:title" content="Dhibin Vikash K P | Physician-Scientist & AI in Healthcare">
+  <meta name="author" content="Dr. Dhibin Vikash K P">
+  <meta name="keywords" content="Physician-Researcher, AI in Healthcare, Clinical Research, Evidence Synthesis, Global Health, Systematic Review, Meta-Analysis, Machine Learning, IIT Madras, MBBS">
+  <meta property="og:title" content="Dr. Dhibin Vikash K P | Physician-Researcher & AI in Healthcare">
   <meta property="og:description" content="Bridging Clinical Medicine and Data Science at IIT Madras level.">
   <meta property="og:image" content="https://dhibin-vikash.github.io/public/profile.webp">
   <meta property="og:url" content="https://dhibin-vikash.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="index, follow">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    /* ─── RESET ─────────────────────────────────────── */
-    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-
-    /* ─── TOKENS ─────────────────────────────────────── */
-    :root {
-      --navy:        #09172B;
-      --navy-mid:    #0F2040;
-      --navy-card:   rgba(255,255,255,0.04);
-      --blue:        #1B6AF5;
-      --blue-lt:     #3D87FF;
-      --teal:        #18C9BC;
-      --amber:       #E8A842;
-      --green:       #10B981;
-      --white:       #FFFFFF;
-      --off:         #F6F8FC;
-      --border:      #E4E8F2;
-      --t1:          #0C1525;
-      --t2:          #4A5878;
-      --t3:          #8A96B2;
-      --ease:        cubic-bezier(0.16,1,0.3,1);
-      --max:         1120px;
-      --nav:         68px;
-      --gap:         96px;
-      --fdisplay:    'Space Grotesk', sans-serif;
-      --fbody:       'Inter', sans-serif;
-      --fmono:       'JetBrains Mono', monospace;
-    }
-
-    body {
-      font-family: var(--fbody);
-      background: var(--white);
-      color: var(--t1);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    a { text-decoration: none; }
-    img { display: block; max-width: 100%; }
-
-    /* ─── NAV ─────────────────────────────────────── */
-    #nav {
-      position: fixed;
-      inset: 0 0 auto 0;
-      height: var(--nav);
-      background: rgba(9,23,43,0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      z-index: 9000;
-    }
-
-    .nav-i {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 28px;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-logo {
-      font-family: var(--fdisplay);
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: #fff;
-      letter-spacing: -0.02em;
-    }
-    .nav-logo em { color: var(--teal); font-style: normal; }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: rgba(255,255,255,0.6);
-      transition: color 0.2s;
-      letter-spacing: 0.01em;
-    }
-    .nav-links a:hover { color: var(--teal); }
-    .nav-links .cta {
-      background: var(--blue);
-      color: #fff !important;
-      padding: 8px 18px;
-      border-radius: 6px;
-      font-weight: 600 !important;
-      box-shadow: 0 2px 12px rgba(27,106,245,0.35);
-      transition: background 0.2s, transform 0.2s, box-shadow 0.2s !important;
-    }
-    .nav-links .cta:hover {
-      background: var(--blue-lt) !important;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(27,106,245,0.45) !important;
-    }
-
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: #fff;
-      border-radius: 2px;
-      transition: all 0.3s;
-    }
-
-    /* ─── HERO ─────────────────────────────────────── */
-    #hero {
-      min-height: 100vh;
-      background: var(--navy);
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      padding-top: var(--nav);
-    }
-
-    /* subtle grid */
-    #hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(27,106,245,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(27,106,245,0.04) 1px, transparent 1px);
-      background-size: 56px 56px;
-      pointer-events: none;
-    }
-
-    /* blue glow top-right */
-    .hero-glow {
-      position: absolute;
-      top: -10%;
-      right: -5%;
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, rgba(27,106,245,0.10) 0%, transparent 68%);
-      pointer-events: none;
-    }
-    /* teal glow bottom-left */
-    .hero-glow2 {
-      position: absolute;
-      bottom: -15%;
-      left: -5%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(24,201,188,0.07) 0%, transparent 65%);
-      pointer-events: none;
-    }
-
-    /* cursor-following spotlight */
-    .hero-spot {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0;
-      background: radial-gradient(
-        520px circle at var(--mx, 50%) var(--my, 40%),
-        rgba(61,135,255,0.08) 0%,
-        rgba(24,201,188,0.04) 32%,
-        transparent 62%
-      );
-      transition: opacity 0.9s var(--ease);
-    }
-    #hero:hover .hero-spot { opacity: 1; }
-
-    #hero-canvas {
-      position: absolute;
-      inset: 0;
-      opacity: 0.22;
-      pointer-events: none;
-    }
-
-    .hero-i {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 80px 28px 80px;
-      display: grid;
-      grid-template-columns: 1fr 400px;
-      gap: 56px;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--fmono);
-      font-size: 0.72rem;
-      color: var(--teal);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-bottom: 22px;
-    }
-    .hero-eyebrow::before {
-      content: '';
-      display: block;
-      width: 26px;
-      height: 1px;
-      background: var(--teal);
-    }
-
-    .hero-name {
-      font-family: var(--fdisplay);
-      font-size: clamp(3.4rem, 7vw, 5.8rem);
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.02;
-      letter-spacing: -0.045em;
-      margin-bottom: 20px;
-    }
-    .hero-name .grad {
-      background: linear-gradient(135deg, var(--blue-lt) 20%, var(--teal) 80%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    /* accent period - drvibhu-style */
-    .hero-name .dot {
-      color: var(--teal);
-      font-weight: 700;
-    }
-
-    .hero-role {
-      font-family: var(--fdisplay);
-      font-size: 1.05rem;
-      color: rgba(255,255,255,0.45);
-      font-weight: 400;
-      margin-bottom: 26px;
-      letter-spacing: -0.01em;
-      line-height: 1.6;
-    }
-    .hero-role strong { color: rgba(255,255,255,0.8); font-weight: 600; }
-    .role-line { display: block; }
-
-    /* institution logos beside the education entries */
-    .inst-logo { flex-shrink: 0; width: 24px; height: 24px; }
-    .edu-detail { display: flex; align-items: center; gap: 7px; margin-top: 2px; }
-    .s-link { color: var(--blue); border-bottom: 1px solid rgba(27,106,245,0.3); transition: border-color 0.2s; }
-    .s-link:hover { border-bottom-color: var(--blue); }
-
-    .hero-bio {
-      font-size: 0.97rem;
-      color: rgba(255,255,255,0.42);
-      line-height: 1.78;
-      max-width: 490px;
-      margin-bottom: 40px;
-    }
-
-    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
-
-    .hero-links { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
-    .hero-links a { display: inline-flex; color: rgba(255,255,255,0.45); transition: color 0.2s, transform 0.2s; }
-    .hero-links a:hover, .hero-links a:focus-visible { color: var(--teal); transform: translateY(-2px); }
-    .hero-links svg { width: 19px; height: 19px; }
-
-    .btn-p {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--blue);
-      color: #fff;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 13px 26px;
-      border-radius: 8px;
-      box-shadow: 0 4px 22px rgba(27,106,245,0.38);
-      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-    }
-    .btn-p:hover {
-      background: var(--blue-lt);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(27,106,245,0.48);
-    }
-
-    .btn-g {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      color: rgba(255,255,255,0.7);
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 13px 26px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.14);
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-    }
-    .btn-g:hover {
-      border-color: var(--teal);
-      color: var(--teal);
-      background: rgba(24,201,188,0.06);
-    }
-
-    /* ── HEX PHOTO ── */
-    .hero-photo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .hex-wrap {
-      position: relative;
-      width: 300px;
-      height: 300px;
-    }
-
-    /* circular portrait frame: the ring stays still; its colours drift round it
-       while it gently brightens and dims */
-    @property --ring-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-    .hex-ring {
-      position: absolute;
-      inset: -6px;
-      background: conic-gradient(
-        from var(--ring-angle),
-        var(--teal) 0%,
-        var(--blue) 30%,
-        rgba(27,106,245,0.25) 50%,
-        var(--blue) 70%,
-        var(--teal) 100%
-      );
-      clip-path: circle(50%);
-      opacity: 0.8;
-      animation: ring-drift 24s linear infinite, ring-breathe 7s ease-in-out infinite;
-    }
-    @keyframes ring-drift { to { --ring-angle: 360deg; } }
-    @keyframes ring-breathe { 0%, 100% { opacity: 0.65; } 50% { opacity: 0.95; } }
-
-    /* soft light behind the portrait that slowly wanders */
-    .hex-wrap::before {
-      content: '';
-      position: absolute;
-      inset: -22%;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 50%, rgba(24,201,188,0.16), rgba(27,106,245,0.08) 40%, transparent 68%);
-      filter: blur(8px);
-      animation: glow-wander 11s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-    @keyframes glow-wander {
-      0%   { transform: translate(-4%, 3%);  opacity: 0.6; }
-      50%  { transform: translate(3%, -2%);  opacity: 0.9; }
-      100% { transform: translate(-2%, -4%); opacity: 0.7; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hex-ring, .hex-wrap::before { animation: none; }
-    }
-
-    .hex-bg {
-      position: absolute;
-      inset: 6px;
-      clip-path: circle(50%);
-      background: var(--navy-mid);
-    }
-
-    .hex-img {
-      position: absolute;
-      inset: 8px;
-      clip-path: circle(50%);
-      overflow: hidden;
-    }
-    .hex-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    /* floating stat pills */
-    .hex-pills {
-      position: absolute;
-      right: -44px;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .pill {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      border-radius: 10px;
-      padding: 10px 16px;
-      white-space: nowrap;
-    }
-    .pill-n {
-      font-family: var(--fdisplay);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--teal);
-      line-height: 1;
-    }
-    .pill-l {
-      font-family: var(--fmono);
-      font-size: 0.68rem;
-      color: rgba(255,255,255,0.45);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      margin-top: 3px;
-    }
-
-    /* ─── STATS STRIP ─────────────────────────────── */
-    #stats {
-      background: var(--off);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .stats-i {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 28px;
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-    }
-    .stat {
-      padding: 38px 20px;
-      text-align: center;
-      border-right: 1px solid var(--border);
-    }
-    .stat:last-child { border-right: none; }
-    .stat-n {
-      font-family: var(--fdisplay);
-      font-size: 2.6rem;
-      font-weight: 700;
-      color: var(--t1);
-      letter-spacing: -0.05em;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-    .stat-n .blue { color: var(--blue); }
-    .stat-l {
-      font-family: var(--fmono);
-      font-size: 0.7rem;
-      color: var(--t3);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    /* ResearchGate metrics band under the stats strip */
-    .cite {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 28px 30px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px 40px;
-      flex-wrap: wrap;
-    }
-    .cite::before { content: ''; flex-basis: 100%; height: 1px; background: var(--border); order: -1; }
-    .cite-text { display: flex; flex-direction: column; gap: 4px; }
-    .cite-eyebrow { font-family: var(--fmono); font-size: 0.66rem; color: var(--t3); text-transform: uppercase; letter-spacing: 0.1em; }
-    .cite-text strong { font-family: var(--fdisplay); font-size: 1.15rem; font-weight: 600; color: var(--t1); letter-spacing: -0.015em; }
-    .cite-note { font-size: 0.8rem; color: var(--t3); }
-    .cite-note a { color: var(--blue); }
-    .cite-nums { display: flex; gap: 40px; }
-    .cite-nums div { display: flex; flex-direction: column; align-items: center; }
-    .cite-nums .counter { font-family: var(--fdisplay); font-size: 2rem; font-weight: 700; color: var(--blue); letter-spacing: -0.04em; line-height: 1; }
-    .cite-nums small { font-family: var(--fmono); font-size: 0.64rem; color: var(--t3); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
-
-    /* ─── SECTION COMMON ──────────────────────────── */
-    .sec { padding: var(--gap) 0; }
-    .sec-i {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--fmono);
-      font-size: 0.72rem;
-      color: var(--blue);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 10px;
-    }
-    .eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 18px;
-      height: 1px;
-      background: var(--blue);
-    }
-    .eyebrow.t { color: var(--teal); }
-    .eyebrow.t::before { background: var(--teal); }
-
-    .s-title {
-      font-family: var(--fdisplay);
-      font-size: clamp(2rem,3.8vw,2.9rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.12;
-      margin-bottom: 12px;
-      color: var(--t1);
-    }
-    .s-title.w { color: #fff; }
-
-    .s-sub {
-      font-size: 0.97rem;
-      color: var(--t2);
-      max-width: 500px;
-      line-height: 1.7;
-      margin-bottom: 52px;
-    }
-    .s-sub.w { color: rgba(255,255,255,0.45); }
-
-    /* ─── RESEARCH ────────────────────────────────── */
-    #research { background: var(--white); }
-    .r-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px,1fr));
-      gap: 18px;
-    }
-    .r-card {
-      display: block;
-      color: inherit;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px;
-      background: var(--white);
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
-    }
-    .r-card::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--blue), var(--teal));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.35s var(--ease);
-    }
-    .r-card:hover {
-      border-color: rgba(27,106,245,0.22);
-      box-shadow: 0 8px 36px rgba(10,20,40,0.08);
-      transform: translateY(-3px);
-    }
-    .r-card:hover::after { transform: scaleX(1); }
-    .r-card.special {
-      background: linear-gradient(135deg, rgba(27,106,245,0.04), rgba(24,201,188,0.04));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 180px;
-      text-align: center;
-    }
-    .journal-tag {
-      display: inline-block;
-      font-family: var(--fmono);
-      font-size: 0.68rem;
-      color: var(--blue);
-      background: rgba(27,106,245,0.07);
-      padding: 4px 10px;
-      border-radius: 4px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    .r-title {
-      font-family: var(--fdisplay);
-      font-size: 0.93rem;
-      font-weight: 600;
-      color: var(--t1);
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
-    .r-meta { font-size: 0.8rem; color: var(--t3); line-height: 1.55; }
-    .r-type {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 18px;
-      font-family: var(--fmono);
-      font-size: 0.7rem;
-      color: var(--t2);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-    }
-    .dot-teal {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--teal);
-      flex-shrink: 0;
-    }
-    .scholar-num {
-      font-family: var(--fdisplay);
-      font-size: 3.2rem;
-      font-weight: 700;
-      color: var(--blue);
-      line-height: 1;
-      letter-spacing: -0.06em;
-    }
-    .scholar-num span { color: var(--teal); }
-    .scholar-lbl {
-      font-family: var(--fmono);
-      font-size: 0.7rem;
-      color: var(--t3);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 8px;
-    }
-    .scholar-link {
-      font-size: 0.8rem;
-      color: var(--t3);
-      margin-top: 10px;
-      display: block;
-      transition: color 0.2s;
-    }
-    .scholar-link:hover { color: var(--blue); }
-
-    /* ─── RESEARCH SPOTLIGHT (featured papers + latest letter) ─── */
-    #spotlight { border-top: 1px solid var(--border); }
-    .sp-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; align-items: start; }
-    .sp-card { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 14px; padding: 26px 28px; display: flex; flex-direction: column; transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease); }
-    .sp-card:hover { box-shadow: 0 14px 44px rgba(10,20,40,0.1); transform: translateY(-3px); }
-    .sp-meta { font-family: var(--fmono); font-size: 0.66rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
-    .sp-title { font-family: var(--fdisplay); font-size: 1.04rem; font-weight: 600; color: var(--t1); line-height: 1.42; letter-spacing: -0.015em; margin-bottom: 8px; transition: color 0.2s; }
-    a.sp-title:hover { color: var(--accent); }
-    .sp-authors { font-size: 0.8rem; color: var(--t3); line-height: 1.55; }
-    .sp-authors strong { color: var(--t1); font-weight: 600; }
-    .sp-label { font-family: var(--fmono); font-size: 0.64rem; color: var(--t2); text-transform: uppercase; letter-spacing: 0.1em; margin: 18px 0 8px; font-weight: 500; }
-    .sp-card ul { padding-left: 18px; color: var(--t2); font-size: 0.9rem; line-height: 1.65; }
-    .sp-card li + li { margin-top: 8px; }
-    .sp-card li::marker { color: var(--accent); }
-    .sp-pending { font-size: 0.9rem; color: var(--t3); line-height: 1.65; font-style: italic; }
-    .sp-link { margin-top: auto; padding-top: 18px; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
-    .sp-link--soon { color: var(--t3); font-weight: 500; }
-
-    .lt-latest { margin-top: 36px; }
-    .lt-head { display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 14px; }
-    .lt-head-label { font-family: var(--fmono); font-size: 0.68rem; color: var(--t3); text-transform: uppercase; letter-spacing: 0.1em; }
-    .lt-count { font-size: 0.82rem; color: var(--t2); }
-    .lt-count b { font-family: var(--fdisplay); font-weight: 700; color: var(--t1); }
-    .lt-all { margin-left: auto; font-size: 0.84rem; font-weight: 600; color: var(--blue); }
-    .lt-all:hover { text-decoration: underline; }
-    .lt-card { display: flex; gap: 18px; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px 26px 20px 22px; transition: box-shadow 0.3s var(--ease), border-color 0.3s var(--ease); }
-    .lt-card:hover { box-shadow: 0 14px 44px rgba(10,20,40,0.1); border-color: rgba(232,168,66,0.55); }
-    .lt-mark { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: rgba(232,168,66,0.12); color: var(--amber); font-family: Georgia, 'Times New Roman', serif; font-size: 2.4rem; line-height: 1; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; }
-    .lt-body { min-width: 0; display: flex; flex-direction: column; }
-    .lt-type { font-family: var(--fmono); font-size: 0.64rem; color: var(--t2); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
-    .lt-meta { font-family: var(--fmono); font-size: 0.64rem; color: var(--t3); text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.6; margin-bottom: 10px; }
-    .lt-title { font-family: var(--fdisplay); font-size: 1rem; font-weight: 600; color: var(--t1); line-height: 1.45; letter-spacing: -0.01em; margin-bottom: 8px; }
-    .lt-authors { font-size: 0.8rem; color: var(--t3); margin-bottom: 4px; }
-    .lt-authors strong { color: var(--t1); font-weight: 600; }
-    .lt-link { margin-top: 10px; font-size: 0.84rem; font-weight: 600; color: var(--blue); align-self: flex-start; }
-    .lt-link:hover { text-decoration: underline; }
-
-    /* ─── TRIALS ──────────────────────────────────── */
-    #trials { background: var(--off); }
-    .t-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px; }
-    .t-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 34px;
-      position: relative;
-      overflow: hidden;
-      transition: box-shadow 0.25s, transform 0.25s;
-    }
-    .t-card::before {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--teal), var(--blue));
-    }
-    .t-card:hover {
-      box-shadow: 0 12px 44px rgba(10,20,40,0.1);
-      transform: translateY(-4px);
-    }
-    .t-status {
-      font-family: var(--fmono);
-      font-size: 0.68rem;
-      color: var(--teal);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .t-status .blink {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--teal);
-      animation: pulse 2s ease infinite;
-    }
-    @keyframes pulse {
-      0%,100% { opacity:1; transform:scale(1); }
-      50% { opacity:0.4; transform:scale(0.8); }
-    }
-    .t-acronym {
-      font-family: var(--fdisplay);
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--t1);
-      letter-spacing: -0.04em;
-      margin-bottom: 6px;
-    }
-    .t-full {
-      font-size: 0.85rem;
-      color: var(--t2);
-      line-height: 1.55;
-      margin-bottom: 26px;
-      font-style: italic;
-    }
-    .t-rows { display: flex; flex-direction: column; gap: 12px; }
-    .t-row { display: flex; gap: 14px; align-items: baseline; }
-    .t-key {
-      font-family: var(--fmono);
-      font-size: 0.68rem;
-      color: var(--t3);
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      width: 76px;
-      flex-shrink: 0;
-    }
-    .t-val { font-size: 0.875rem; color: var(--t1); font-weight: 500; line-height: 1.45; }
-
-    /* ─── GRANT ────────────────────────────────────── */
-    #grant { background: var(--white); padding: 0 0 var(--gap); }
-    .grant-card {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-    .grant-inner {
-      background: linear-gradient(135deg, var(--navy) 0%, #0D2448 100%);
-      border-radius: 20px;
-      padding: 48px 52px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 48px;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .grant-inner::before {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(24,201,188,0.10) 0%, transparent 65%);
-      pointer-events: none;
-    }
-    .grant-tag {
-      font-family: var(--fmono);
-      font-size: 0.7rem;
-      color: var(--amber);
-      background: rgba(232,168,66,0.12);
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .grant-title {
-      font-family: var(--fdisplay);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.35;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    .grant-funder {
-      font-size: 0.88rem;
-      color: rgba(255,255,255,0.5);
-    }
-    .grant-funder strong { color: rgba(255,255,255,0.8); }
-    .grant-badge {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 22px 32px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .grant-badge-n {
-      font-family: var(--fdisplay);
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--amber);
-      line-height: 1;
-    }
-    .grant-badge-l {
-      font-family: var(--fmono);
-      font-size: 0.68rem;
-      color: rgba(255,255,255,0.4);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-top: 6px;
-    }
-
-    /* ─── AGENTS ──────────────────────────────────── */
-    #agents { background: var(--navy); }
-    .a-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
-    .a-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 14px;
-      padding: 32px;
-      transition: background 0.25s, border-color 0.25s, transform 0.25s;
-    }
-    .a-card:hover {
-      background: rgba(255,255,255,0.07);
-      border-color: rgba(24,201,188,0.28);
-      transform: translateY(-4px);
-    }
-    .a-num {
-      font-family: var(--fmono);
-      font-size: 0.72rem;
-      color: rgba(255,255,255,0.18);
-      margin-bottom: 18px;
-    }
-    .a-icon {
-      width: 46px; height: 46px;
-      background: rgba(24,201,188,0.10);
-      border: 1px solid rgba(24,201,188,0.15);
-      border-radius: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 20px;
-    }
-    .a-name {
-      font-family: var(--fdisplay);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-    .a-desc {
-      font-size: 0.855rem;
-      color: rgba(255,255,255,0.45);
-      line-height: 1.65;
-      margin-bottom: 26px;
-    }
-    .a-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--fmono);
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--teal);
-      letter-spacing: 0.02em;
-      transition: gap 0.2s;
-    }
-    .a-link:hover { gap: 12px; }
-
-    /* ─── SKILLS ──────────────────────────────────── */
-    #skills { background: var(--off); }
-    .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
-    .skill-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px 22px;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-    }
-    .skill-card:hover {
-      border-color: rgba(27,106,245,0.25);
-      box-shadow: 0 6px 24px rgba(10,20,40,0.07);
-      transform: translateY(-2px);
-    }
-    .skill-head {
-      font-family: var(--fdisplay);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--t1);
-      margin-bottom: 10px;
-    }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .skill-tag {
-      font-family: var(--fmono);
-      font-size: 0.68rem;
-      color: var(--t2);
-      background: var(--off);
-      border: 1px solid var(--border);
-      padding: 4px 9px;
-      border-radius: 4px;
-    }
-
-    /* ─── ABOUT ───────────────────────────────────── */
-    #about { background: var(--white); }
-    .about-grid { display: grid; grid-template-columns: 1fr 360px; gap: 72px; align-items: start; }
-    .about-p {
-      font-size: 0.97rem;
-      color: var(--t2);
-      line-height: 1.82;
-      margin-bottom: 24px;
-    }
-    .interest-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-    .int-tag {
-      font-family: var(--fmono);
-      font-size: 0.73rem;
-      color: var(--t2);
-      background: var(--off);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 6px;
-      cursor: default;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-    }
-    .int-tag:hover {
-      border-color: var(--blue);
-      color: var(--blue);
-      background: rgba(27,106,245,0.05);
-    }
-    .sidebar {
-      background: var(--off);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .sidebar-row {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-    }
-    .sidebar-row:last-child { border-bottom: none; }
-    .s-label {
-      font-family: var(--fmono);
-      font-size: 0.68rem;
-      color: var(--t3);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 5px;
-    }
-    .s-val { font-size: 0.875rem; color: var(--t1); font-weight: 500; line-height: 1.45; }
-
-    /* ─── EDUCATION TIMELINE ─────────────────────── */
-    .edu-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin-top: 8px;
-      position: relative;
-    }
-    .edu-node {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      position: relative;
-      padding-bottom: 18px;
-    }
-    .edu-node:last-child { padding-bottom: 0; }
-    .edu-node:last-child .edu-line { display: none; }
-    .edu-track {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-      flex-shrink: 0;
-      width: 14px;
-      padding-top: 3px;
-    }
-    .edu-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--blue);
-      border: 2px solid rgba(27,106,245,0.25);
-      box-shadow: 0 0 8px rgba(27,106,245,0.3);
-      position: relative;
-      z-index: 2;
-      flex-shrink: 0;
-    }
-    .edu-node.active .edu-dot {
-      background: var(--teal, #18C9BC);
-      border-color: rgba(24,201,188,0.3);
-      box-shadow: 0 0 10px rgba(24,201,188,0.45);
-      animation: edu-pulse 2s ease-in-out infinite;
-    }
-    @keyframes edu-pulse {
-      0%, 100% { box-shadow: 0 0 8px rgba(24,201,188,0.35); }
-      50% { box-shadow: 0 0 16px rgba(24,201,188,0.6); }
-    }
-    .edu-line {
-      width: 2px;
-      flex: 1;
-      min-height: 14px;
-      background: linear-gradient(to bottom, rgba(27,106,245,0.25), rgba(27,106,245,0.08));
-      margin-top: 4px;
-    }
-    .edu-node.active .edu-line {
-      background: linear-gradient(to bottom, rgba(24,201,188,0.3), rgba(27,106,245,0.15));
-    }
-    .edu-info {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      padding-top: 0;
-    }
-    .edu-degree {
-      font-family: var(--fdisplay);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--t1);
-      line-height: 1.3;
-    }
-    .edu-detail {
-      font-family: var(--fmono);
-      font-size: 0.65rem;
-      color: var(--t3);
-      letter-spacing: 0.02em;
-      line-height: 1.4;
-    }
-    .edu-node.active .edu-degree { color: var(--blue); }
-
-    /* ─── CONTACT ─────────────────────────────────── */
-    #contact { background: var(--navy); }
-    .c-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
-    .c-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 10px;
-      padding: 13px 20px;
-      color: rgba(255,255,255,0.7);
-      font-size: 0.855rem;
-      font-weight: 500;
-      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
-    }
-    .c-link:hover {
-      background: rgba(255,255,255,0.09);
-      border-color: var(--teal);
-      color: var(--teal);
-      transform: translateY(-2px);
-    }
-    .c-link svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.7; }
-
-    /* ─── FOOTER ──────────────────────────────────── */
-    footer {
-      background: #050E1B;
-      padding: 26px 28px;
-      text-align: center;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
-    .ft {
-      font-family: var(--fmono);
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.25);
-    }
-    .ft a { color: var(--teal); }
-
-    /* ─── REVEAL ──────────────────────────────────── */
-    .rv {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
-    }
-    .rv.on { opacity: 1; transform: translateY(0); }
-    .d1 { transition-delay: 0.08s; }
-    .d2 { transition-delay: 0.16s; }
-    .d3 { transition-delay: 0.24s; }
-    .d4 { transition-delay: 0.32s; }
-
-    /* ─── RESPONSIVE ──────────────────────────────── */
-    @media (max-width: 960px) {
-      :root { --gap: 72px; }
-      .hero-i { grid-template-columns: 1fr; text-align: center; gap: 48px; padding: 60px 24px; }
-      .hero-photo { order: -1; }
-      .hero-eyebrow { justify-content: center; }
-      .hero-bio { margin-inline: auto; }
-      .hero-btns { justify-content: center; }
-      .hero-links { justify-content: center; }
-      .hex-wrap { width: 240px; height: 240px; }
-      .hex-pills { display: none; }
-      .stats-i { grid-template-columns: repeat(2,1fr); }
-      .stat:nth-child(2) { border-right: none; }
-      .stat:nth-child(3) { border-right: 1px solid var(--border); }
-      .stat:nth-child(4) { border-right: none; }
-      .t-grid { grid-template-columns: 1fr; }
-      .sp-grid { grid-template-columns: 1fr; }
-      .a-grid { grid-template-columns: 1fr; }
-      .about-grid { grid-template-columns: 1fr; gap: 40px; }
-      .skills-grid { grid-template-columns: repeat(2,1fr); }
-      .grant-inner { grid-template-columns: 1fr; padding: 36px 28px; }
-      .grant-badge { text-align: left; display: flex; gap: 20px; align-items: center; }
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: var(--nav);
-        left: 0; right: 0;
-        background: #09172B;
-        padding: 24px 28px 32px;
-        gap: 20px;
-        border-bottom: 1px solid rgba(255,255,255,0.08);
-        z-index: 8999;
-      }
-      .nav-links.open .cta { width: fit-content; }
-    }
-
-    @media (max-width: 600px) {
-      .stats-i { grid-template-columns: repeat(2,1fr); }
-      .stat:nth-child(3) { border-right: none; }
-      .r-grid { grid-template-columns: 1fr; }
-      .skills-grid { grid-template-columns: 1fr 1fr; }
-      .grant-inner { padding: 28px 22px; }
-      .cite { padding: 0 16px 24px; }
-      .sp-card { padding: 22px 20px; }
-      .lt-card { padding: 20px 18px; gap: 14px; }
-      .lt-mark { width: 34px; height: 34px; font-size: 2rem; }
-      .lt-all { margin-left: 0; }
-      .cite-nums { gap: 28px; }
-    }
-
-    @media (max-width: 400px) {
-      .skills-grid { grid-template-columns: 1fr; }
-    }
-    /* DARK MODE — light sections swap to dark tokens; nav, hero, contact and footer are dark in both */
-    :root{--tl-line:#D5DCE9}
-    html[data-theme="dark"]{--white:#0E1A2E;--off:#0A1424;--border:#22324D;--t1:#E8EEF8;--t2:#A9B6CC;--t3:#7486A3;--tl-line:#2A3B58;--purple:#A78BFA;--indigo:#8B93F8;--rose:#F07A93;--slate:#8A9AB5;color-scheme:dark}
-    html[data-theme="dark"] .pub-doi:not(.pub-doi--soon){background:#1C2C47}
-    html[data-theme="dark"] .t-tab.active{background:var(--blue);border-color:var(--blue)}
-    html[data-theme="dark"] .grant-inner{box-shadow:0 0 0 1px var(--border)}
-    html[data-theme="dark"] .journal-tag{filter:brightness(1.55)}
-    .nav-r{display:flex;align-items:center;gap:22px}
-    .theme-btn{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.75);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.2s,color 0.2s}
-    .theme-btn:hover,.theme-btn:focus-visible{border-color:var(--teal);color:var(--teal);outline:none}
-    .theme-btn svg{width:16px;height:16px}
-    .theme-btn .i-sun,html[data-theme="dark"] .theme-btn .i-moon{display:none}
-    html[data-theme="dark"] .theme-btn .i-sun{display:block}
-  </style>
+  <link rel="icon" href="public/favicon.png" type="image/png" sizes="512x512">
+  <link rel="icon" href="public/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="preload" href="public/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<!-- ═══ NAV ═══════════════════════════════════════════ -->
-<nav id="nav">
-  <div class="nav-i">
-    <a href="/" class="nav-logo">DV<em>.</em></a>
-    <div class="nav-r">
-      <ul class="nav-links" id="nl">
-        <li><a href="https://dhibin-vikash.github.io/research.html">Research</a></li>
-        <li><a href="#trials">Trials</a></li>
-        <li><a href="#agents">AI Agents</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="mailto:dhibinvikash@outlook.com" class="cta">Get in Touch</a></li>
-      </ul>
-      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav">
+  <a class="me" href="index.html" aria-label="Dr. Dhibin Vikash K P, home"><img src="public/avatar.webp" alt="" width="224" height="224"><span>Dr. Dhibin Vikash K P</span></a>
+  <nav class="pill" aria-label="Main">
+    <ul class="nav-links" id="nl">
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#agents">AI agents</a></li>
+      <li><a href="#trials">Trials</a></li>
+    </ul>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode">
         <svg class="i-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
         <svg class="i-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-      </button>
-      <button class="hamburger" id="hbg" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</nav>
-
-<!-- ═══ HERO ════════════════════════════════════════════ -->
+    </button>
+    <button class="hamburger" id="hbg" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nl"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </nav>
+  <a class="btn hello" href="mailto:dhibinvikash@outlook.com"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg><span>Email me</span><i class="hand" aria-hidden="true">👋</i></a>
+</header>
+<main id="main">
+<!-- HERO: the objects circling the headline are drawn and moved by orbit.js -->
 <section id="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-  <div class="hero-spot" id="heroSpot"></div>
-  <div class="hero-i">
-
-    <!-- Left: text -->
-    <div>
-      <div class="hero-eyebrow rv">Physician · Scientist · AI Engineer</div>
-      <h1 class="hero-name rv d1">
-        Dr<span class="dot">.</span> Dhibin<br>Vikash<br><span class="grad">K P</span>
-      </h1>
-      <div class="hero-role rv d2">
-        <span class="role-line"><strong>MBBS.,</strong> Govt. Medical College, Karur</span>
-        <span class="role-line"><strong>BS., (Data Science & Applications)</strong> · IIT Madras</span>
-      </div>
-      <p class="hero-bio rv d3">
-        Building clinically interpretable AI for surgical outcomes and evidence synthesis.
-        Bridging rigorous clinical research with intelligent systems at scale.
-      </p>
-      <div class="hero-btns rv d4">
-        <a href="research.html" class="btn-p">Explore Research →</a>
-        <a href="#contact" class="btn-g">Collaborate</a>
-      </div>
-      <div class="hero-links rv d4">
-        <a href="https://orcid.org/0000-0003-1071-0084" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 01-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 3.872-2.484 3.872-3.722 0-2.016-1.284-3.722-3.862-3.722h-2.307z"/></svg></a>
-        <a href="https://www.linkedin.com/in/dhibin-vikash/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-        <a href="https://www.researchgate.net/profile/Dhibin-Vikash-K-P/" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 00-.112.437 8.365 8.365 0 00-.078.53 9 9 0 00-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 00.014 1.017 9 9 0 00.05.727 7.946 7.946 0 00.078.53c.03.18.078.32.112.437.244.743.65 1.303 1.213 1.68.565.375 1.255.565 2.073.565.818 0 1.508-.19 2.073-.565.564-.377.97-.937 1.214-1.68a3.222 3.222 0 00.112-.437c.03-.18.058-.35.077-.53.02-.18.037-.453.051-.727a31 31 0 00.014-1.017 31.121 31.121 0 00-.014-1.016 9.01 9.01 0 00-.051-.727 7.946 7.946 0 00-.077-.53 3.222 3.222 0 00-.112-.437c-.245-.744-.65-1.303-1.214-1.68C21.094.19 20.404 0 19.586 0zM8.217 2.952a7 7 0 100 14 7 7 0 000-14z"/></svg></a>
-        <a href="https://github.com/DHIBIN-VIKASH" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-      </div>
-    </div>
-
-    <!-- Right: hex photo -->
-    <div class="hero-photo rv d2">
-      <div class="hex-wrap">
-        <div class="hex-ring"></div>
-        <div class="hex-bg"></div>
-        <div class="hex-img">
-          <img src="https://dhibin-vikash.github.io/public/profile.jpg"
-               alt="Dhibin Vikash K P"
-               loading="eager">
-        </div>
-      </div>
-      <div class="hex-pills">
-        <div class="pill">
-          <div class="pill-n" style="color:#fff">20+</div>
-          <div class="pill-l">Publications</div>
-        </div>
-        <div class="pill">
-          <div class="pill-n" style="color:#fff">2</div>
-          <div class="pill-l">Global Trials</div>
-        </div>
-        <div class="pill">
-          <div class="pill-n" style="color:#fff">IIT</div>
-          <div class="pill-l" style="color:#fff">Alumnus</div>
-        </div>
-      </div>
-    </div>
-
+  <div id="orbit" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 id="say"><span class="ln"><span class="w">I'm</span> <span class="w">Dr.</span> <span class="w">Dhibin</span> <span class="w">Vikash</span> <span class="w">K</span> <span class="w">P,</span></span> <span class="ln"><span class="w">a</span> <span class="w" data-show="med">physician-</span><span class="w" data-show="res">researcher</span></span> <span class="ln"><span class="w">who</span> <span class="w" data-show="ai">builds</span> <span class="w" data-show="ai">AI</span></span></h1>
+    <p class="lead">I turn clinical questions into <span class="hint" tabindex="0" data-show="evidence">published evidence</span>, and I build <span class="hint" tabindex="0" data-show="ai">AI agents</span> that make the research behind it faster.</p>
+    <div class="cta-row"><a class="btn" href="research.html">Read my research</a><a class="btn alt" href="#agents">See the AI agents</a></div>
   </div>
 </section>
 
-<!-- ═══ STATS STRIP ══════════════════════════════════════ -->
+<!-- STATS -->
 <section id="stats">
   <div class="stats-i">
-    <div class="stat rv">
-      <div class="stat-n"><span class="counter blue" data-to="20" data-sfx="+">0</span></div>
+    <div class="stat">
+      <div class="stat-n"><span class="counter blue" data-to="20" data-sfx="+">20+</span></div>
       <div class="stat-l">Peer-Reviewed Publications</div>
     </div>
-    <div class="stat rv d1">
-      <div class="stat-n"><span class="counter" data-to="2">0</span></div>
+    <div class="stat">
+      <div class="stat-n"><span class="counter" data-to="2">2</span></div>
       <div class="stat-l">Multicentric Clinical Trials</div>
     </div>
-    <div class="stat rv d2">
-      <div class="stat-n"><span class="counter" data-to="3">0</span></div>
+    <div class="stat">
+      <div class="stat-n"><span class="counter" data-to="3">3</span></div>
       <div class="stat-l">AI Research Agents Built</div>
     </div>
-    <div class="stat rv d3">
-      <div class="stat-n"><span class="counter" data-to="1">0</span></div>
+    <div class="stat">
+      <div class="stat-n"><span class="counter" data-to="1">1</span></div>
       <div class="stat-l">CSR Research Grant</div>
     </div>
   </div>
-  <div class="cite rv">
+  <div class="cite">
     <div class="cite-text">
       <span class="cite-eyebrow">ResearchGate · Citation metrics</span>
       <strong>1 year into research</strong>
       <span class="cite-note">First paper published February 2026 · updated December 2026 · <a href="https://www.researchgate.net/profile/Dhibin-Vikash-K-P/" target="_blank" rel="noopener">View profile →</a></span>
     </div>
     <div class="cite-nums">
-      <div><span class="counter" data-to="20.3" data-dec="1">0</span><small>Research Interest</small></div>
-      <div><span class="counter" data-to="17">0</span><small>Citations</small></div>
-      <div><span class="counter" data-to="3">0</span><small>h-index</small></div>
+      <div><span class="counter" data-to="20.3" data-dec="1">20.3</span><small>Research Interest</small></div>
+      <div><span class="counter" data-to="17">17</span><small>Citations</small></div>
+      <div><span class="counter" data-to="3">3</span><small>h-index</small></div>
     </div>
   </div>
 </section>
 
-<!-- ═══ RESEARCH ═════════════════════════════════════════ -->
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="wrap about">
+    <div class="album" id="album">
+      <figure class="photo"><img src="public/portrait.webp" alt="Portrait of Dr. Dhibin Vikash K P in a dark suit" width="1216" height="1294" loading="lazy"></figure>
+      <button type="button" class="pr iitm"><img src="public/photo-iitm.webp" alt="Holding a certificate in front of the IIT Madras emblem" width="480" height="600" loading="lazy"></button>
+      <button type="button" class="pr coat"><img src="public/photo-coat-cut.webp" alt="In a white coat at the hospital" width="480" height="600" loading="lazy"></button>
+    </div>
+    <div>
+      <h2 class="s-title">About me</h2>
+      <p>I'm finishing my <span class="hint" tabindex="0" data-img="public/logo-gmc-karur.webp" data-pics="coat" data-t="Govt. Medical College, Karur" data-s="Class of 2027, now a CRMI intern">MBBS internship</span> at Government Karur Medical College and Hospital. Alongside it I completed a <span class="hint" tabindex="0" data-img="public/logo-iitm.webp" data-pics="iitm" data-t="IIT Madras" data-s="Completed September 2025">BS in Data Science and Applications at IIT Madras</span>, with a minor in Generative AI.</p>
+      <p>That lets me ask a clinical question, run the <span class="hint" tabindex="0" data-show="evidence">evidence synthesis</span>, and build the software that makes the next review faster. The long-term aim is AI that clinicians can interpret, and that measurably improves patient outcomes.</p>
+      <dl class="facts">
+        <div><dt>Now</dt><dd>MBBS Intern (CRMI), Govt. Medical College, Karur</dd></div>
+        <div><dt>Research mentor</dt><dd><a href="https://drsathishmuthu.github.io/" target="_blank" rel="noopener">Dr. Sathish Muthu</a></dd></div>
+        <div><dt>Focus</dt><dd><span class="core"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3l2.200 6.300L19.500 11.500l-6.300 2.200L11 20l-2.200-6.300L2.500 11.500l6.300-2.200zM19 2l.9 2.600L22.500 5.500l-2.600.9L19 9l-.9-2.600L15.500 5.500l2.600-.9z"/></svg>AI in healthcare</span> Evidence synthesis, global health data, surgical outcomes</dd></div>
+        <div><dt>Open to</dt><dd>Research collaborations, clinical AI projects, fellowships</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- AI AGENTS: scrolling drives the picture (agents.js); the three steps are a real sequence -->
+<section id="agents">
+  <div class="pin">
+    <div class="wrap scene">
+      <div>
+        <h2 class="s-title">Three agents that run a systematic review</h2>
+        <ol class="steps" id="steps">
+        <li><button type="button" aria-expanded="false">Remove duplicates</button><div class="bd"><div><p>Matches records by meaning across bibliographic databases, so the same study is only read once.</p><p class="k">κ 0.98 agreement with human reviewers</p><a class="more" href="https://github.com/DHIBIN-VIKASH/Systematic_review_DeDuplication_agent" target="_blank" rel="noopener">Deduplication agent on GitHub</a></div></div></li>
+        <li><button type="button" aria-expanded="false">Screen the studies</button><div class="bd"><div><p>Reads titles and abstracts against the review's criteria and decides what goes to full text.</p><p class="k">κ 0.91, with 83% less full text to review by hand</p><a class="more" href="https://github.com/DHIBIN-VIKASH/Systematic_review_screening_agent" target="_blank" rel="noopener">Screening agent on GitHub</a></div></div></li>
+        <li><button type="button" aria-expanded="false">Extract the data</button><div class="bd"><div><p>Pulls structured clinical data and outcomes out of full-text articles, ready for analysis.</p><p class="k">κ 0.87 for structured extraction</p><a class="more" href="https://github.com/DHIBIN-VIKASH/Systematic_review_extraction_agent" target="_blank" rel="noopener">Extraction agent on GitHub</a></div></div></li>
+        </ol>
+        <p class="note">Results from <a href="https://doi.org/10.2106/jbjs.oa.26.00102" target="_blank" rel="noopener">our JBJS Open Access evaluation</a> of 6,214 records. The picture is an illustration.</p>
+      </div>
+      <canvas id="stage" role="img" aria-label="Illustration: a scatter of paper records loses its duplicates, then the ineligible ones fall away, and the rest line up as rows of data"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLKIT: the rows slide as the page scrolls -->
+<section id="toolkit" class="sec">
+  <div class="wrap"><h2 class="s-title">What I work with</h2></div>
+  <ul class="tick"><li>LLM development</li><li>AI agents</li><li>Multi-agent systems</li><li>Claude</li><li>Claude Code</li><li>RAG</li><li>Generative AI</li><li>Deep learning</li></ul>
+  <ul class="tick"><li>Python</li><li>GitHub</li><li>Notion</li><li>Evidence synthesis</li><li>Meta-analysis</li><li>GBD data</li><li>Statistics</li><li>Model evaluation</li></ul>
+</section>
+
+<!-- TRAINING, TRIALS, GRANT -->
+<section id="trials" class="sec night">
+  <div class="wrap">
+    <h2 class="s-title">Training, trials and funding</h2>
+    <p class="s-sub">Where I learned the work, and the studies I help run.</p>
+    <div class="trains">
+      <article class="tr">
+        <div><img class="crest" src="public/logo-gmc-karur.webp" alt="" width="160" height="160" loading="lazy"><h3>Govt. Medical College, Karur</h3><p class="when">Class of 2027</p><p>MBBS, now in internship</p></div>
+      </article>
+      <article class="tr">
+        <div><img class="crest" src="public/logo-iitm.webp" alt="" width="160" height="160" loading="lazy"><h3>IIT Madras</h3><p class="when">Completed September 2025</p><p>BS, Data Science and Applications<br>Minor in Generative AI</p></div>
+      </article>
+    </div>
+    <ul class="roles">
+      <li><span class="logo t"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><h3>SCOPE trial</h3><p>Active, 2026</p></div><div><p>Study Coordinator, global multicentric, data collection phase</p><p>Surgeons' Learning Curve Over Proficiency in Endoscopic Spine Surgery. Defines proficiency benchmarks for the procedure.</p></div></li>
+      <li><span class="logo t"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.500-8 9-4.500-1.500-8-4-8-9V6z"/></svg></span><div><h3>DRAGON trial</h3><p>Completed, June to August 2025</p></div><div><p>Co-Investigator, multicentric clinical trial</p><p>Surgical Drapes: Resistance Against infection and cost-effectiveness in Orthopedic operatioNs.</p></div></li>
+      <li><span class="logo t"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.500 15h9"/></svg></span><div><h3>HA–PRP mixing study</h3><p>January 2026 to present</p></div><div><p>CSR research grant from Metropolis Healthcare Limited</p><p>Biophysical and Functional Consequences of HA–PRP Mixing.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- LATEST FIVE PAPERS: newest first; drop the oldest when one is added -->
 <section id="research" class="sec">
-  <div class="sec-i">
-    <div class="eyebrow rv">Published Work</div>
-    <h2 class="s-title rv d1">Research Portfolio</h2>
-    <p class="s-sub rv d2">Peer-reviewed contributions in spine surgery outcomes, systematic reviews, and clinical meta-analyses - published in leading international journals.</p>
-
-    <div class="r-grid">
-      <a href="https://doi.org/10.1111/jep.70824" target="_blank" rel="noopener" class="r-card rv">
-        <span class="journal-tag" style="background:rgba(192,38,211,0.1);color:#C026D3;">J. Evaluation in Clinical Practice</span>
-        <div class="r-title">When Do Bayesian Age&ndash;Period&ndash;Cohort Forecasts of GBD Estimates Outperform Na&iuml;ve Baselines? An Out-of-Sample Evaluation Across 31 Indian States</div>
-        <div class="r-meta">Forecast Evaluation &middot; Accepted Dec 2026</div>
-        <div class="r-type"><span class="dot-teal"></span>Forecast Evaluation</div>
+  <div class="wrap">
+    <h2 class="s-title">Latest papers</h2>
+    <p class="s-sub">All my papers are in the ribbon below, newest on the left. The five most recent are listed under it.</p>
+  </div>
+  <!-- the ribbon is built by spine.js from the cards in research.html -->
+  <div class="spine-wrap"><div class="spine" id="spine"></div></div>
+  <div class="cap" id="cap" aria-live="polite"><span>Choose a paper to see its title</span></div>
+  <div class="wrap">
+    <div class="r-list">
+      <a class="r-card jecp" href="https://doi.org/10.1111/jep.70824" target="_blank" rel="noopener">
+        <span class="r-dot"></span>
+        <span class="r-journal">J. Evaluation in Clinical Practice</span>
+        <span class="r-title">When Do Bayesian Age–Period–Cohort Forecasts of GBD Estimates Outperform Naïve Baselines? An Out-of-Sample Evaluation Across 31 Indian States</span>
+        <span class="r-type">Accepted Dec 2026</span>
       </a>
-      <a href="https://doi.org/10.1177/21925682261517220" target="_blank" rel="noopener" class="r-card rv d1">
-        <span class="journal-tag" style="background:rgba(27,106,245,0.1);color:#1B6AF5;">Global Spine Journal</span>
-        <div class="r-title">Industry Funding and Outcome Reporting in Single-Level Cervical Disc Arthroplasty versus ACDF: A Systematic Review and Meta-Analysis of RCTs</div>
-        <div class="r-meta">SR &amp; Meta-Analysis &middot; In Press, Dec 2026</div>
-        <div class="r-type"><span class="dot-teal"></span>SR &amp; Meta-Analysis</div>
+      <a class="r-card gsj" href="https://doi.org/10.1177/21925682261517220" target="_blank" rel="noopener">
+        <span class="r-dot"></span>
+        <span class="r-journal">Global Spine Journal</span>
+        <span class="r-title">Industry Funding and Outcome Reporting in Single-Level Cervical Disc Arthroplasty versus ACDF: A Systematic Review and Meta-Analysis of RCTs</span>
+        <span class="r-type">In Press, Dec 2026</span>
       </a>
-      <a href="research.html" class="r-card rv d2">
-        <span class="journal-tag" style="background:rgba(234,88,12,0.1);color:#EA580C;">Clinical Spine Surgery</span>
-        <div class="r-title">Obesity and Perioperative and Long-term Outcomes after Cervical Spine Surgery: A Systematic Review and Meta-analysis</div>
-        <div class="r-meta">SR &amp; Meta-Analysis &middot; Accepted Dec 2026</div>
-        <div class="r-type"><span class="dot-teal"></span>SR &amp; Meta-Analysis · DOI Soon</div>
+      <a class="r-card css" href="research.html">
+        <span class="r-dot"></span>
+        <span class="r-journal">Clinical Spine Surgery</span>
+        <span class="r-title">Obesity and Perioperative and Long-term Outcomes after Cervical Spine Surgery: A Systematic Review and Meta-analysis</span>
+        <span class="r-type">Accepted Dec 2026 · DOI Soon</span>
       </a>
-      <a href="research.html" class="r-card rv">
-        <span class="journal-tag" style="background:rgba(16,185,129,0.1);color:#10B981;">JBJS Open Access</span>
-        <div class="r-title">Is Morbid Obesity a Risk Factor or Simply a Surgical Challenge? A Systematic Review and Meta-Analysis of Spine Surgery Outcomes</div>
-        <div class="r-meta">SR &amp; Meta-Analysis &middot; In Production</div>
-        <div class="r-type"><span class="dot-teal"></span>SR &amp; Meta-Analysis · DOI Soon</div>
+      <a class="r-card jbjs" href="research.html">
+        <span class="r-dot"></span>
+        <span class="r-journal">JBJS Open Access</span>
+        <span class="r-title">Is Morbid Obesity a Risk Factor or Simply a Surgical Challenge? A Systematic Review and Meta-Analysis of Spine Surgery Outcomes</span>
+        <span class="r-type">In Production · DOI Soon</span>
       </a>
-      <a href="https://doi.org/10.1007/s00586-026-10534-x" target="_blank" rel="noopener" class="r-card rv d1">
-        <span class="journal-tag" style="background:rgba(124,58,237,0.1);color:#7C3AED;">European Spine Journal</span>
-        <div class="r-title">Proximal Junctional Odontoid Fracture After Cervical Fusion: A Distinct Failure Mechanism at the Craniovertebral Junction</div>
-        <div class="r-meta">Systematic Review &middot; November 2026</div>
-        <div class="r-type"><span class="dot-teal"></span>Systematic Review</div>
-      </a>
-      <a href="research.html" class="r-card special rv d2">
-        <div>
-          <div class="scholar-lbl">Total Indexed Publications</div>
-          <div class="scholar-num">20<span>+</span></div>
-          <span class="scholar-link">View All Publications →</span>
-        </div>
+      <a class="r-card esj" href="https://doi.org/10.1007/s00586-026-10534-x" target="_blank" rel="noopener">
+        <span class="r-dot"></span>
+        <span class="r-journal">European Spine Journal</span>
+        <span class="r-title">Proximal Junctional Odontoid Fracture After Cervical Fusion: A Distinct Failure Mechanism at the Craniovertebral Junction</span>
+        <span class="r-type">November 2026</span>
       </a>
     </div>
+    <a class="more" href="research.html">See all publications</a>
   </div>
 </section>
 
-<!-- ═══ RESEARCH SPOTLIGHT — same featured papers and latest letter as research.html; keep in sync ═══ -->
+<!-- FEATURED PAPERS + LATEST LETTER: keep the cards identical to research.html -->
 <section id="spotlight" class="sec">
   <div class="sec-i">
-    <div class="eyebrow rv">Research Spotlight</div>
-    <h2 class="s-title rv d1">Featured Papers</h2>
-    <p class="s-sub rv d2">Selected papers, with what each one found.</p>
+    <h2 class="s-title">Featured Papers</h2>
+    <p class="s-sub">Selected papers, with what each one found.</p>
     <div class="sp-grid">
-      <article class="sp-card rv" style="--accent:var(--green)">
-        <div class="sp-meta">JBJS Open Access · SR / Meta-Analysis · Corresponding Author</div>
-        <span class="sp-title">Is Morbid Obesity a Risk Factor or Simply a Surgical Challenge? A Systematic Review and Meta-Analysis of Spine Surgery Outcomes</span>
-        <div class="sp-label">Key takeaways</div>
-        <p class="sp-pending">Accepted and in production. Takeaways will be added from the article once it is published.</p>
-        <span class="sp-link sp-link--soon">DOI coming soon</span>
-      </article>
-      <article class="sp-card rv d1" style="--accent:var(--green)">
+      <article class="sp-card" style="--accent:var(--green)">
         <div class="sp-meta">Aug 2026 · JBJS Open Access · Agentic AI · SR Automation</div>
         <a class="sp-title" href="https://doi.org/10.2106/jbjs.oa.26.00102" target="_blank" rel="noopener">A Locally Executed Agentic AI Framework for Deduplication, Screening, and Structured Data Extraction in Spine Surgery Systematic Reviews: A PRISMA-trAIce Compliant Evaluation</a>
         <div class="sp-authors">Muthu S, <strong>Dhibin Vikash K P</strong>, Viswanathan VK, Rajappan Chandra SK, Sharun K</div>
@@ -1371,9 +216,16 @@
         </ul>
         <a class="sp-link" href="https://doi.org/10.2106/jbjs.oa.26.00102" target="_blank" rel="noopener">Read the paper →</a>
       </article>
+      <article class="sp-card" style="--accent:var(--green)">
+        <div class="sp-meta">JBJS Open Access · SR / Meta-Analysis · Corresponding Author</div>
+        <span class="sp-title">Is Morbid Obesity a Risk Factor or Simply a Surgical Challenge? A Systematic Review and Meta-Analysis of Spine Surgery Outcomes</span>
+        <div class="sp-label">Key takeaways</div>
+        <p class="sp-pending">Accepted and in production. Takeaways will be added from the article once it is published.</p>
+        <span class="sp-link sp-link--soon">DOI coming soon</span>
+      </article>
     </div>
 
-    <div class="lt-latest rv">
+    <div class="lt-latest">
       <div class="lt-head">
         <span class="lt-head-label">Latest correspondence</span>
         <span class="lt-count"><b>3</b> letters &amp; commentaries</span>
@@ -1393,430 +245,35 @@
   </div>
 </section>
 
-<!-- ═══ CLINICAL TRIALS ══════════════════════════════════ -->
-<section id="trials" class="sec">
+<!-- CONTACT -->
+<section id="contact">
   <div class="sec-i">
-    <div class="eyebrow t rv">Active Involvement</div>
-    <h2 class="s-title rv d1">Clinical Trials</h2>
-    <p class="s-sub rv d2">Serving as investigator and study coordinator in global multicentric trials advancing surgical evidence standards.</p>
-
-    <div class="t-grid">
-      <div class="t-card rv">
-        <div class="t-status"><span class="blink"></span>Active · 2026</div>
-        <div class="t-acronym">SCOPE</div>
-        <div class="t-full">Surgeons' Learning Curve Over Proficiency in Endoscopic Spine Surgery</div>
-        <div class="t-rows">
-          <div class="t-row">
-            <div class="t-key">Role</div>
-            <div class="t-val">Study Coordinator</div>
-          </div>
-          <div class="t-row">
-            <div class="t-key">Scope</div>
-            <div class="t-val">Global Multicentric - Data Collection Phase</div>
-          </div>
-          <div class="t-row">
-            <div class="t-key">Objective</div>
-            <div class="t-val">Define proficiency benchmarks in endoscopic spine surgery</div>
-          </div>
-        </div>
-      </div>
-      <div class="t-card rv d1">
-        <div class="t-status" style="color:var(--t3);">
-          <span style="width:6px;height:6px;border-radius:50%;background:var(--t3);display:inline-block;"></span>
-          Completed · Jun–Aug 2025
-        </div>
-        <div class="t-acronym">DRAGON</div>
-        <div class="t-full">Surgical Drapes: Resistance Against infection and cost-effectiveness in Orthopedic operatioNs</div>
-        <div class="t-rows">
-          <div class="t-row">
-            <div class="t-key">Role</div>
-            <div class="t-val">Co-Investigator</div>
-          </div>
-          <div class="t-row">
-            <div class="t-key">Scope</div>
-            <div class="t-val">Multicentric Clinical Trial</div>
-          </div>
-          <div class="t-row">
-            <div class="t-key">Objective</div>
-            <div class="t-val">Evaluate infection prevention and economic value of surgical draping</div>
-          </div>
-        </div>
-      </div>
+    <h2 class="s-title">Let's work together</h2>
+    <p class="s-sub">I'm open to research collaborations, clinical AI projects and fellowships, anywhere in the world.</p>
+    <a class="btn" href="mailto:dhibinvikash@outlook.com">dhibinvikash@outlook.com</a>
+    <div class="c-links">
+      <a href="https://www.researchgate.net/profile/Dhibin-Vikash-K-P/" target="_blank" rel="noopener" class="c-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 00-.112.437 8.365 8.365 0 00-.078.53 9 9 0 00-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 00.014 1.017 9 9 0 00.05.727 7.946 7.946 0 00.078.53c.03.18.078.32.112.437.244.743.65 1.303 1.213 1.68.565.375 1.255.565 2.073.565.818 0 1.508-.19 2.073-.565.564-.377.97-.937 1.214-1.68a3.222 3.222 0 00.112-.437c.03-.18.058-.35.077-.53.02-.18.037-.453.051-.727a31 31 0 00.014-1.017 31.121 31.121 0 00-.014-1.016 9.01 9.01 0 00-.051-.727 7.946 7.946 0 00-.077-.53 3.222 3.222 0 00-.112-.437c-.245-.744-.65-1.303-1.214-1.68C21.094.19 20.404 0 19.586 0zM8.217 2.952a7 7 0 100 14 7 7 0 000-14z"/></svg>ResearchGate</a>
+      <a href="https://github.com/DHIBIN-VIKASH" target="_blank" rel="noopener" class="c-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/dhibin-vikash/" target="_blank" rel="noopener" class="c-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <a href="https://orcid.org/0000-0003-1071-0084" target="_blank" rel="noopener" class="c-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 01-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 3.872-2.484 3.872-3.722 0-2.016-1.284-3.722-3.862-3.722h-2.307z"/></svg>ORCID</a>
+      <a href="https://www.instagram.com/dhibin_vikash/" target="_blank" rel="noopener" class="c-link ig" aria-label="Instagram: @dhibin_vikash"">Instagram</a>
     </div>
   </div>
+  <div id="pile" aria-hidden="true"></div>
 </section>
+</main>
 
-<!-- ═══ GRANT ═════════════════════════════════════════════ -->
-<section id="grant">
-  <div class="grant-card">
-    <div class="grant-inner rv">
-      <div>
-        <div class="grant-tag">CSR Research Grant · Active</div>
-        <div class="grant-title">Biophysical and Functional Consequences of HA–PRP Mixing</div>
-        <div class="grant-funder">Funded by <strong>Metropolis Healthcare Limited</strong> · Jan 2026 – Present</div>
-      </div>
-      <div class="grant-badge rv d1">
-        <div class="grant-badge-n">₹ Funded</div>
-        <div class="grant-badge-l">CSR Grant<br>Active Research</div>
-      </div>
-    </div>
-  </div>
-</section>
+<footer><span>© 2026 Dr. Dhibin Vikash K P</span><a href="index.html">Home</a><a href="research.html">Research</a><a href="research.html#letters">Letters</a></footer>
 
-<!-- ═══ AI AGENTS ════════════════════════════════════════ -->
-<section id="agents" class="sec">
-  <div class="sec-i">
-    <div class="eyebrow t rv">Open Source · SMR Pipeline</div>
-    <h2 class="s-title w rv d1">AI Agent Suite</h2>
-    <p class="s-sub w rv d2">LLM-powered agents automating the Systematic Review & Meta-Analysis pipeline - from semantic deduplication to zero-shot clinical data extraction.</p>
-
-    <div class="a-grid">
-      <div class="a-card rv">
-        <div class="a-num">01 / 03</div>
-        <div class="a-icon">🔍</div>
-        <div class="a-name">DeDuplication Agent</div>
-        <div class="a-desc">Semantic deduplication of research records across bibliographic databases. Eliminates manual screening overhead with precision embedding-based matching.</div>
-        <a href="https://github.com/DHIBIN-VIKASH/Systematic_review_DeDuplication_agent"
-           target="_blank" rel="noopener" class="a-link">View on GitHub →</a>
-      </div>
-      <div class="a-card rv d1">
-        <div class="a-num">02 / 03</div>
-        <div class="a-icon">📋</div>
-        <div class="a-name">Screening Agent</div>
-        <div class="a-desc">Intelligent title and abstract screening with high-precision classification. Reduces manual workload by 10× in early-stage evidence synthesis pipelines.</div>
-        <a href="https://github.com/DHIBIN-VIKASH/Systematic_review_screening_agent"
-           target="_blank" rel="noopener" class="a-link">View on GitHub →</a>
-      </div>
-      <div class="a-card rv d2">
-        <div class="a-num">03 / 03</div>
-        <div class="a-icon">⚗️</div>
-        <div class="a-name">Extraction Agent</div>
-        <div class="a-desc">Zero-shot LLM-powered extraction of structured clinical data and outcomes from full-text research articles - production-grade and field-validated.</div>
-        <a href="https://github.com/DHIBIN-VIKASH/Systematic_review_extraction_agent"
-           target="_blank" rel="noopener" class="a-link">View on GitHub →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ TECHNICAL SKILLS ══════════════════════════════════ -->
-<section id="skills" class="sec">
-  <div class="sec-i">
-    <div class="eyebrow rv">Technical Foundation</div>
-    <h2 class="s-title rv d1">Data Science & Engineering</h2>
-    <p class="s-sub rv d2">BS., Data Science & Applications + Minor in Generative AI from IIT Madras - trained across the full ML/AI stack with hands-on deployment experience.</p>
-    <div class="skills-grid">
-      <div class="skill-card rv">
-        <div class="skill-head">Generative AI</div>
-        <div class="skill-tags">
-          <span class="skill-tag">LLMs</span>
-          <span class="skill-tag">Deep Learning</span>
-          <span class="skill-tag">Math of GenAI</span>
-          <span class="skill-tag">RAG</span>
-        </div>
-      </div>
-      <div class="skill-card rv d1">
-        <div class="skill-head">Machine Learning</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Gradient Boost</span>
-          <span class="skill-tag">SVM</span>
-          <span class="skill-tag">MLP</span>
-          <span class="skill-tag">Model Evaluation</span>
-        </div>
-      </div>
-      <div class="skill-card rv d2">
-        <div class="skill-head">Full-Stack Dev</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Vue.js</span>
-          <span class="skill-tag">Flask</span>
-          <span class="skill-tag">SQLAlchemy</span>
-          <span class="skill-tag">HTML/CSS</span>
-        </div>
-      </div>
-      <div class="skill-card rv d3">
-        <div class="skill-head">Data Science</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Statistics</span>
-          <span class="skill-tag">Analytics</span>
-          <span class="skill-tag">Dashboards</span>
-          <span class="skill-tag">Python</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ ABOUT ═════════════════════════════════════════════ -->
-<section id="about" class="sec">
-  <div class="sec-i">
-    <div class="eyebrow rv">Background</div>
-    <h2 class="s-title rv d1">About</h2>
-    <div class="about-grid">
-      <div>
-        <p class="about-p rv d2">
-          I am a physician-scientist at the intersection of clinical medicine and computational intelligence. Currently completing my MBBS internship at Government Karur Medical College and Hospital, while actively publishing and building AI tools for clinical research.
-        </p>
-        <p class="about-p rv d3">
-          My technical foundation from IIT Madras - spanning machine learning, deep learning, large language models, and full-stack application development - enables me to build tools that close the gap between raw research evidence and actionable clinical insights. I specialize in evidence synthesis automation, surgical outcomes research, and clinical AI engineering.
-        </p>
-        <p class="about-p rv">
-          My long-term mission: develop clinically interpretable AI systems that enhance research quality, accelerate evidence synthesis, and measurably improve patient outcomes globally.
-        </p>
-        <div class="interest-wrap rv d1">
-          <span class="int-tag">Clinical AI & Predictive Modeling</span>
-          <span class="int-tag">Systematic Review Automation</span>
-          <span class="int-tag">Spine Surgery Research</span>
-          <span class="int-tag">Evidence Synthesis</span>
-          <span class="int-tag">LLM Engineering</span>
-          <span class="int-tag">Healthcare Full-Stack</span>
-        </div>
-      </div>
-      <div class="sidebar rv d2">
-        <div class="sidebar-row">
-          <div class="s-label">Current Position</div>
-          <div class="s-val">MBBS Intern (CRMI), Govt. Medical College, Karur</div>
-        </div>
-        <div class="sidebar-row">
-          <div class="s-label">Education</div>
-          <div class="edu-timeline">
-            <div class="edu-node">
-              <div class="edu-track">
-                <div class="edu-dot"></div>
-                <div class="edu-line"></div>
-              </div>
-              <div class="edu-info">
-                <div class="edu-degree">BS., Data Science & Applications</div>
-                <div class="edu-detail"><img class="inst-logo" src="public/logo-iitm.webp" alt="" width="24" height="24">IIT Madras · Sep 2025</div>
-              </div>
-            </div>
-            <div class="edu-node">
-              <div class="edu-track">
-                <div class="edu-dot"></div>
-                <div class="edu-line"></div>
-              </div>
-              <div class="edu-info">
-                <div class="edu-degree">Minor in Generative AI</div>
-                <div class="edu-detail"><img class="inst-logo" src="public/logo-iitm.webp" alt="" width="24" height="24">IIT Madras</div>
-              </div>
-            </div>
-            <div class="edu-node active">
-              <div class="edu-track">
-                <div class="edu-dot"></div>
-                <div class="edu-line"></div>
-              </div>
-              <div class="edu-info">
-                <div class="edu-degree">MBBS.,</div>
-                <div class="edu-detail"><img class="inst-logo" src="public/logo-gmc-karur.webp" alt="" width="24" height="24">Govt. Medical College, Karur · Class of 2027</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="sidebar-row">
-          <div class="s-label">Research Mentor</div>
-          <div class="s-val"><a href="https://drsathishmuthu.github.io/" target="_blank" rel="noopener" class="s-link">Dr. Sathish Muthu</a> MBBS. MS(Ortho). DNB (Ortho). MNAMS. FISS. FESS. FIRM. FEIORA. PhD. </div>
-        </div>
-        <div class="sidebar-row">
-          <div class="s-label">Grants received so far</div>
-          <div class="s-val">CSR Grant - Metropolis Healthcare Limited</div>
-        </div>
-        <div class="sidebar-row">
-          <div class="s-label">Technical Stack</div>
-          <div class="s-val">Full stack Web developer · ML/DL · LLMs · Agentic AI </div>
-        </div>
-        <div class="sidebar-row">
-          <div class="s-label">Open to</div>
-          <div class="s-val">Research Collaborations · Clinical AI Projects · Fellowships</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ CONTACT ═══════════════════════════════════════════ -->
-<section id="contact" class="sec">
-  <div class="sec-i">
-    <div class="eyebrow t rv">Let's Connect</div>
-    <h2 class="s-title w rv d1">Get in Touch</h2>
-    <p class="s-sub w rv d2">Open to research collaborations, clinical AI projects, and academic opportunities worldwide.</p>
-    <div class="c-links rv d3">
-      <a href="mailto:dhibinvikash@outlook.com" class="c-link">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-        </svg>
-        Email
-      </a>
-      <a href="https://www.researchgate.net/profile/Dhibin-Vikash-K-P/"
-         target="_blank" rel="noopener" class="c-link">
-        <svg fill="currentColor" viewBox="0 0 24 24">
-          <path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 00-.112.437 8.365 8.365 0 00-.078.53 9 9 0 00-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 00.014 1.017 9 9 0 00.05.727 7.946 7.946 0 00.078.53c.03.18.078.32.112.437.244.743.65 1.303 1.213 1.68.565.375 1.255.565 2.073.565.818 0 1.508-.19 2.073-.565.564-.377.97-.937 1.214-1.68a3.222 3.222 0 00.112-.437c.03-.18.058-.35.077-.53.02-.18.037-.453.051-.727a31 31 0 00.014-1.017 31.121 31.121 0 00-.014-1.016 9.01 9.01 0 00-.051-.727 7.946 7.946 0 00-.077-.53 3.222 3.222 0 00-.112-.437c-.245-.744-.65-1.303-1.214-1.68C21.094.19 20.404 0 19.586 0zM8.217 2.952a7 7 0 100 14 7 7 0 000-14z"/>
-        </svg>
-        ResearchGate
-      </a>
-      <a href="https://github.com/DHIBIN-VIKASH"
-         target="_blank" rel="noopener" class="c-link">
-        <svg fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-        </svg>
-        GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/dhibin-vikash/"
-         target="_blank" rel="noopener" class="c-link">
-        <svg fill="currentColor" viewBox="0 0 24 24">
-          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-        </svg>
-        LinkedIn
-      </a>
-      <a href="https://orcid.org/0000-0003-1071-0084"
-         target="_blank" rel="noopener" class="c-link">
-        <svg fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 01-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 3.872-2.484 3.872-3.722 0-2.016-1.284-3.722-3.862-3.722h-2.307z"/>
-        </svg>
-        ORCID
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FOOTER ═══════════════════════════════════════════ -->
-<footer>
-  <p class="ft">
-    © 2026 <a href="/">Dhibin Vikash K P</a>
-    &nbsp;·&nbsp; Physician-Scientist · AI in Healthcare
-    &nbsp;·&nbsp; <a href="mailto:dhibinvikash@outlook.com">dhibinvikash@outlook.com</a>
-  </p>
-</footer>
-
-<script>
-  /* ── MOBILE NAV ── */
-  const hbg = document.getElementById('hbg');
-  const nl  = document.getElementById('nl');
-  hbg.addEventListener('click', () => nl.classList.toggle('open'));
-  nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nl.classList.remove('open')));
-
-  /* ── SCROLL REVEAL ── */
-  const revEls = document.querySelectorAll('.rv');
-  const revObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('on'); revObs.unobserve(e.target); }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
-  revEls.forEach(el => revObs.observe(el));
-
-  /* ── HERO IMMEDIATE REVEAL ── */
-  document.querySelectorAll('#hero .rv').forEach((el, i) =>
-    setTimeout(() => el.classList.add('on'), 80 + i * 110));
-
-  /* ── COUNTER ── */
-  const counters = document.querySelectorAll('.counter');
-  const cntObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el  = e.target;
-      const to  = parseFloat(el.dataset.to);
-      const dec = parseInt(el.dataset.dec || '0', 10);
-      const sfx = el.dataset.sfx || '';
-      const dur = 1100;
-      const step = to / (dur / 16);
-      let cur = 0;
-      const t = setInterval(() => {
-        cur += step;
-        if (cur >= to) { cur = to; clearInterval(t); }
-        el.textContent = (dec ? cur.toFixed(dec) : Math.floor(cur)) + sfx;
-      }, 16);
-      cntObs.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-  counters.forEach(el => cntObs.observe(el));
-
-  /* ── CURSOR SPOTLIGHT ── */
-  (function() {
-    const hero = document.getElementById('hero');
-    const spot = document.getElementById('heroSpot');
-    if (!hero || !spot) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return;
-    let raf;
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * 100;
-      const y = ((e.clientY - r.top) / r.height) * 100;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        spot.style.setProperty('--mx', x + '%');
-        spot.style.setProperty('--my', y + '%');
-      });
-    });
-  })();
-
-  /* ── HERO CANVAS NODE NETWORK ── */
-  (function() {
-    const canvas = document.getElementById('hero-canvas');
-    const ctx    = canvas.getContext('2d');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let W, H, nodes, raf;
-    const MAX_DIST = 110;
-
-    function resize() {
-      cancelAnimationFrame(raf);
-      W = canvas.width  = canvas.offsetWidth;
-      H = canvas.height = canvas.offsetHeight;
-      const n = Math.floor((W * H) / 16000);
-      nodes = Array.from({ length: Math.min(n, 40) }, () => ({
-        x:  Math.random() * W,
-        y:  Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.2,
-        vy: (Math.random() - 0.5) * 0.2,
-        r:  Math.random() * 1.8 + 0.8
-      }));
-      loop();
-    }
-
-    function loop() {
-      ctx.clearRect(0, 0, W, H);
-      nodes.forEach(n => {
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > W) n.vx *= -1;
-        if (n.y < 0 || n.y > H) n.vy *= -1;
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(27,106,245,0.55)';
-        ctx.fill();
-      });
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const d  = Math.hypot(dx, dy);
-          if (d < MAX_DIST) {
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            const alpha = (1 - d / MAX_DIST) * 0.12;
-            ctx.strokeStyle = `rgba(24,201,188,${alpha})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-      }
-      raf = requestAnimationFrame(loop);
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-  })();
-  /* THEME TOGGLE — the head script sets the initial theme */
-  (function(){
-    const btn=document.getElementById('theme-btn'),root=document.documentElement;
-    const sync=()=>{const d=root.getAttribute('data-theme')==='dark';btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');btn.setAttribute('aria-pressed',String(d))};
-    sync();
-    btn.addEventListener('click',()=>{
-      const d=root.getAttribute('data-theme')!=='dark';
-      if(d)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
-      try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}
-      sync();
-    });
-  })();
-</script>
+<script src="site.js"></script>
+<script src="fx.js"></script>
+<script src="orbit.js"></script>
+<script src="spine.js"></script>
+<script src="agents.js"></script>
+<script src="pile.js"></script>
 </body>
 </html>

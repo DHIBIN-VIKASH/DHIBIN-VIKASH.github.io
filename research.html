@@ -4,423 +4,79 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>try{var t=localStorage.getItem('theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark')</script>
-  <title>Research & Publications | Dhibin Vikash K P</title>
-  <meta name="description" content="Peer-reviewed publications in spine surgery outcomes, clinical AI evaluation, and evidence synthesis — Global Spine Journal, European Spine Journal, and more.">
-  <meta name="author" content="Dhibin Vikash K P">
+  <title>Research & Publications | Dr. Dhibin Vikash K P</title>
+  <meta name="description" content="Peer-reviewed publications in AI in healthcare, evidence synthesis, global health and surgical outcomes by Dr. Dhibin Vikash K P.">
+  <meta name="author" content="Dr. Dhibin Vikash K P">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://dhibin-vikash.github.io/research.html">
-  <meta property="og:title" content="Research & Publications — Dhibin Vikash K P">
+  <meta property="og:title" content="Research & Publications — Dr. Dhibin Vikash K P">
   <meta property="og:image" content="https://dhibin-vikash.github.io/public/profile.webp">
   <meta property="og:url" content="https://dhibin-vikash.github.io/research.html">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    :root{
-      --navy:#09172B;--navy-mid:#0F2040;--blue:#1B6AF5;--blue-lt:#3D87FF;
-      --teal:#18C9BC;--amber:#E8A842;--purple:#7C3AED;--green:#10B981;--rose:#E5486A;--indigo:#4F46E5;
-      --white:#FFFFFF;--off:#F6F8FC;--border:#E4E8F2;
-      --t1:#0C1525;--t2:#4A5878;--t3:#8A96B2;--slate:#64748B;--orange:#EA580C;--fuchsia:#C026D3;
-      --ease:cubic-bezier(0.16,1,0.3,1);
-      --max:1120px;--nav:68px;--gap:88px;
-      --fdisplay:'Space Grotesk',sans-serif;--fbody:'Inter',sans-serif;--fmono:'JetBrains Mono',monospace;
-    }
-    body{font-family:var(--fbody);background:var(--white);color:var(--t1);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-    a{text-decoration:none}
-
-    /* NAV */
-    #nav{position:fixed;inset:0 0 auto 0;height:var(--nav);background:rgba(9,23,43,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);z-index:9000}
-    .nav-i{max-width:var(--max);margin:0 auto;padding:0 28px;height:100%;display:flex;align-items:center;justify-content:space-between}
-    .nav-logo{font-family:var(--fdisplay);font-weight:700;font-size:1.05rem;color:#fff;letter-spacing:-0.02em}
-    .nav-logo em{color:var(--teal);font-style:normal}
-    .nav-links{display:flex;align-items:center;gap:30px;list-style:none}
-    .nav-links a{font-size:0.85rem;font-weight:500;color:rgba(255,255,255,0.6);transition:color 0.2s}
-    .nav-links a:hover{color:var(--teal)}
-    .nav-links a.active{color:var(--teal)}
-    .nav-links .cta{background:var(--blue);color:#fff!important;padding:8px 18px;border-radius:6px;font-weight:600!important;box-shadow:0 2px 12px rgba(27,106,245,0.35);transition:background 0.2s,transform 0.2s!important}
-    .nav-links .cta:hover{background:var(--blue-lt)!important;transform:translateY(-1px)}
-    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
-    .hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px}
-
-    /* PAGE HERO */
-    #page-hero{background:var(--navy);padding-top:var(--nav);position:relative;overflow:hidden}
-    #page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(27,106,245,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(27,106,245,0.04) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
-    .hero-glow{position:absolute;top:-20%;right:-5%;width:600px;height:600px;background:radial-gradient(circle,rgba(27,106,245,0.10) 0%,transparent 68%);pointer-events:none}
-    .hero-spot{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),rgba(61,135,255,0.16) 0%,rgba(24,201,188,0.08) 32%,transparent 62%);transition:opacity 0.5s var(--ease)}
-    #page-hero:hover .hero-spot{opacity:1}
-    .hero-inner{max-width:var(--max);margin:0 auto;padding:64px 28px 72px;position:relative;z-index:2}
-    .breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:28px}
-    .bc-link{font-family:var(--fmono);font-size:0.72rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.1em;transition:color 0.2s}
-    .bc-link:hover{color:var(--teal)}
-    .bc-sep{font-size:0.72rem;color:rgba(255,255,255,0.2)}
-    .bc-cur{font-family:var(--fmono);font-size:0.72rem;color:var(--teal);text-transform:uppercase;letter-spacing:0.1em}
-    .page-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--fmono);font-size:0.72rem;color:var(--teal);text-transform:uppercase;letter-spacing:0.14em;margin-bottom:16px}
-    .page-eyebrow::before{content:'';display:block;width:26px;height:1px;background:var(--teal)}
-    .page-title{font-family:var(--fdisplay);font-size:clamp(2.6rem,5.2vw,4rem);font-weight:700;color:#fff;letter-spacing:-0.045em;line-height:1.05;margin-bottom:16px}
-    .page-title .grad{background:linear-gradient(135deg,var(--blue-lt) 20%,var(--teal) 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .page-sub{font-size:1rem;color:rgba(255,255,255,0.42);max-width:520px;line-height:1.75}
-
-    /* STATS */
-    #stats{background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-    .stats-i{max-width:var(--max);margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(4,1fr)}
-    .stat{padding:34px 20px;text-align:center;border-right:1px solid var(--border)}
-    .stat:last-child{border-right:none}
-    .stat-n{font-family:var(--fdisplay);font-size:2.4rem;font-weight:700;color:var(--t1);letter-spacing:-0.05em;line-height:1;margin-bottom:7px}
-    .stat-n .blue{color:var(--blue)}.stat-n .teal{color:var(--teal)}.stat-n .purple{color:var(--purple)}
-    .stat-n .amber{color:#B7791F}
-    html[data-theme="dark"] .stat-n .amber{color:var(--amber)}
-    .stat-l{font-family:var(--fmono);font-size:0.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em}
-
-    /* VERTICAL TIMELINE beside the publication cards (rows are built by script around each card) */
-    .tl-row{position:relative;padding-left:100px}
-    .tl-row::before{content:'';position:absolute;left:69px;top:0;bottom:-18px;width:2px;background:var(--tl-line)}
-    .tl-row.first::before{top:36px}
-    .tl-row.last::before{bottom:auto;height:36px}
-    .tl-row.first.last::before{display:none}
-    .tl-node{position:absolute;left:64px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--accent,var(--blue));box-shadow:0 0 0 4px var(--white);transition:transform 0.25s var(--ease);z-index:1}
-    .tl-node.pre{background:var(--white);box-shadow:inset 0 0 0 2px var(--slate),0 0 0 4px var(--white)}
-    .tl-row:hover .tl-node{transform:scale(1.3)}
-    .tl-when{position:absolute;left:0;width:50px;top:28px;text-align:right;font-family:var(--fmono);font-size:0.74rem;font-weight:500;color:var(--t2);white-space:nowrap}
-    .pub-list.no-tl .tl-row{padding-left:0}
-    .pub-list.no-tl .tl-row::before,.pub-list.no-tl .tl-node,.pub-list.no-tl .tl-when{display:none}
-
-    /* SECTION */
-    .sec{padding:var(--gap) 0}
-    .sec-i{max-width:var(--max);margin:0 auto;padding:0 28px}
-
-    /* CITATION METRICS */
-    .cite{max-width:var(--max);margin:0 auto;padding:0 28px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px 40px;flex-wrap:wrap}
-    .cite::before{content:'';flex-basis:100%;height:1px;background:var(--border);order:-1}
-    .cite-text{display:flex;flex-direction:column;gap:4px}
-    .cite-eyebrow{font-family:var(--fmono);font-size:0.66rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em}
-    .cite-text strong{font-family:var(--fdisplay);font-size:1.15rem;font-weight:600;color:var(--t1);letter-spacing:-0.015em}
-    .cite-note{font-size:0.8rem;color:var(--t3)}
-    .cite-note a{color:var(--blue)}
-    .cite-nums{display:flex;gap:40px}
-    .cite-nums div{display:flex;flex-direction:column;align-items:center}
-    .cite-nums .counter{font-family:var(--fdisplay);font-size:2rem;font-weight:700;color:var(--blue);letter-spacing:-0.04em;line-height:1}
-    .cite-nums small{font-family:var(--fmono);font-size:0.64rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-top:6px}
-
-    /* JUST PUBLISHED */
-    #spotlight{border-bottom:1px solid var(--border)}
-    .sp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
-    .sp-card{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:14px;padding:26px 28px;display:flex;flex-direction:column;transition:box-shadow 0.3s var(--ease),transform 0.3s var(--ease)}
-    .sp-card:hover{box-shadow:0 14px 44px rgba(10,20,40,0.1);transform:translateY(-3px)}
-    .sp-meta{font-family:var(--fmono);font-size:0.66rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px}
-    .sp-title{font-family:var(--fdisplay);font-size:1.04rem;font-weight:600;color:var(--t1);line-height:1.42;letter-spacing:-0.015em;margin-bottom:8px;transition:color 0.2s}
-    .sp-title:hover{color:var(--accent)}
-    .sp-authors{font-size:0.8rem;color:var(--t3);line-height:1.55}
-    .sp-authors strong{color:var(--t1);font-weight:600}
-    .sp-label{font-family:var(--fmono);font-size:0.64rem;color:var(--t2);text-transform:uppercase;letter-spacing:0.1em;margin:18px 0 8px;font-weight:500}
-    .sp-card ul{padding-left:18px;color:var(--t2);font-size:0.9rem;line-height:1.65}
-    .sp-card li+li{margin-top:8px}
-    .sp-card li::marker{color:var(--accent)}
-    .sp-link{margin-top:auto;padding-top:18px;font-size:0.85rem;font-weight:600;color:var(--accent)}
-    .sp-link--soon{color:var(--t3);font-weight:500}
-    .sp-pending{font-size:0.9rem;color:var(--t3);line-height:1.65;font-style:italic}
-    span.sp-title:hover{color:var(--t1)}
-
-    /* SEARCH */
-    .search-row{position:relative;margin-bottom:16px}
-    .search-row svg{position:absolute;left:16px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--t3);pointer-events:none}
-    .search-row input{width:100%;font-family:var(--fbody);font-size:0.9rem;color:var(--t1);background:var(--white);border:1px solid var(--border);border-radius:10px;padding:12px 16px 12px 42px;transition:border-color 0.2s,box-shadow 0.2s}
-    .search-row input::placeholder{color:var(--t3)}
-    .search-row input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,106,245,0.12)}
-
-    /* FILTER */
-    .filter-row{display:flex;align-items:center;gap:8px;margin-bottom:40px;flex-wrap:wrap}
-    .filter-label{font-family:var(--fmono);font-size:0.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-right:4px}
-    .f-tab{font-family:var(--fmono);font-size:0.72rem;padding:7px 16px;border-radius:6px;border:1px solid var(--border);background:var(--white);color:var(--t2);cursor:pointer;transition:border-color 0.2s,background 0.2s,color 0.2s;letter-spacing:0.04em;user-select:none}
-    .f-tab:hover{border-color:rgba(27,106,245,0.3);color:var(--blue)}
-    .f-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
-    .filter-row.journal-row{margin-bottom:12px}
-    .t-tab{font-family:var(--fmono);font-size:0.72rem;padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:var(--white);color:var(--t2);cursor:pointer;transition:border-color 0.2s,background 0.2s,color 0.2s;letter-spacing:0.04em}
-    .t-tab:hover{border-color:rgba(27,106,245,0.3);color:var(--blue)}
-    .t-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
-    .t-tab .n{opacity:0.55;margin-left:4px}
-    .sort-wrap{margin-left:auto;display:flex;align-items:center;gap:8px}
-    .sort-sel{font-family:var(--fmono);font-size:0.72rem;padding:7px 12px;border-radius:6px;border:1px solid var(--border);background:var(--white);color:var(--t2);cursor:pointer;letter-spacing:0.04em}
-    .sort-sel:hover,.sort-sel:focus{border-color:rgba(27,106,245,0.3);color:var(--blue);outline:none}
-
-    /* PUB CARDS */
-    .pub-list{display:flex;flex-direction:column;gap:18px}
-    .pub-card{
-      --accent:var(--blue);--accent-soft:rgba(27,106,245,0.09);
-      background:var(--white);border:1px solid var(--border);border-radius:16px;
-      position:relative;overflow:hidden;display:flex;
-      transition:box-shadow 0.3s var(--ease),transform 0.3s var(--ease),border-color 0.3s var(--ease);
-    }
-    .pub-card.gsj,.tl-row.gsj{--accent:var(--blue);--accent-soft:rgba(27,106,245,0.09)}
-    .pub-card.esj,.tl-row.esj{--accent:var(--purple);--accent-soft:rgba(124,58,237,0.09)}
-    .pub-card.ijo,.tl-row.ijo{--accent:var(--teal);--accent-soft:rgba(24,201,188,0.09)}
-    .pub-card.wjr,.tl-row.wjr{--accent:var(--amber);--accent-soft:rgba(232,168,66,0.10)}
-    .pub-card.jbjs,.tl-row.jbjs{--accent:var(--green);--accent-soft:rgba(16,185,129,0.10)}
-    .pub-card.jocr,.tl-row.jocr{--accent:var(--rose);--accent-soft:rgba(229,72,106,0.09)}
-    .pub-card.joa,.tl-row.joa{--accent:var(--indigo);--accent-soft:rgba(79,70,229,0.09)}
-    .pub-card.rsq,.tl-row.rsq{--accent:var(--slate);--accent-soft:rgba(100,116,139,0.10)}
-    .pub-card.css,.tl-row.css{--accent:var(--orange);--accent-soft:rgba(234,88,12,0.09)}
-    .pub-card.jecp,.tl-row.jecp{--accent:var(--fuchsia);--accent-soft:rgba(192,38,211,0.09)}
-    .pub-doi--soon{background:var(--off);color:var(--t3);border:1px solid var(--border);cursor:default}
-    .pub-doi--soon:hover{background:var(--off);color:var(--t3);transform:none;box-shadow:none}
-    /* gradient wash that fades in on hover */
-    .pub-card::before{
-      content:'';position:absolute;inset:0;pointer-events:none;
-      background:linear-gradient(105deg,var(--accent-soft) 0%,transparent 42%);
-      opacity:0;transition:opacity 0.35s var(--ease);
-    }
-    .pub-card:hover{
-      box-shadow:0 16px 50px rgba(10,20,40,0.11);
-      transform:translateY(-3px);
-      border-color:var(--accent);
-    }
-    .pub-card:hover::before{opacity:1}
-
-    /* left rail: accent stripe + index number */
-    .pub-rail{
-      width:64px;flex-shrink:0;position:relative;
-      display:flex;flex-direction:column;align-items:center;
-      padding-top:28px;
-      border-right:1px solid var(--border);
-      background:linear-gradient(180deg,var(--accent-soft) 0%,transparent 60%);
-      transition:border-color 0.3s;
-    }
-    .pub-card:hover .pub-rail{border-right-color:var(--accent)}
-    .pub-rail::before{
-      content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
-      background:var(--accent);
-    }
-    .pub-index{
-      font-family:var(--fdisplay);font-size:1.5rem;font-weight:700;
-      color:var(--accent);line-height:1;letter-spacing:-0.04em;
-    }
-    .pub-index-slash{
-      font-family:var(--fmono);font-size:0.6rem;color:var(--t3);
-      margin-top:6px;letter-spacing:0.05em;opacity:0.6;
-    }
-
-    .pub-body{padding:24px 28px 22px;flex:1;display:flex;flex-direction:column;position:relative;z-index:1;min-width:0}
-    .pub-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px;flex-wrap:wrap}
-    .pub-badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-    .journal-badge{
-      font-family:var(--fmono);font-size:0.68rem;padding:5px 11px;border-radius:6px;
-      text-transform:uppercase;letter-spacing:0.05em;font-weight:500;
-      background:var(--accent-soft);color:var(--accent);
-      display:inline-flex;align-items:center;gap:6px;
-    }
-    .journal-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent)}
-    .type-badge{font-family:var(--fmono);font-size:0.65rem;padding:5px 10px;border-radius:6px;background:var(--off);color:var(--t3);border:1px solid var(--border);text-transform:uppercase;letter-spacing:0.04em}
-    .pub-date{font-family:var(--fmono);font-size:0.7rem;color:var(--t3);white-space:nowrap;display:flex;align-items:center;gap:6px}
-    .pub-date svg{width:12px;height:12px;opacity:0.55}
-    .pub-title{font-family:var(--fdisplay);font-size:1.08rem;font-weight:600;color:var(--t1);line-height:1.42;margin-bottom:18px;letter-spacing:-0.015em;flex:1;transition:color 0.25s}
-    .pub-card:hover .pub-title{color:var(--accent)}
-    .pub-title:has(+ .pub-authors){margin-bottom:8px}
-    .pub-authors{font-size:0.82rem;color:var(--t3);line-height:1.55;margin-bottom:12px}
-    .pub-authors strong{color:var(--t1);font-weight:600}
-    .pub-themes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-    .pub-theme{font-family:var(--fmono);font-size:0.62rem;letter-spacing:0.04em;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:var(--off);color:var(--t2);cursor:pointer;transition:border-color 0.2s,color 0.2s}
-    .pub-theme:hover,.pub-theme:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
-    .pub-divider{height:1px;background:var(--border);margin-bottom:16px;transition:background 0.3s}
-    .pub-card:hover .pub-divider{background:var(--accent-soft)}
-    .pub-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    .pub-role{display:flex;align-items:center;gap:7px;font-family:var(--fmono);font-size:0.7rem;color:var(--t2);text-transform:uppercase;letter-spacing:0.08em;font-weight:500}
-    .role-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
-    .pub-doi{
-      display:inline-flex;align-items:center;gap:8px;
-      background:var(--navy);color:#fff;font-family:var(--fbody);font-size:0.8rem;font-weight:500;letter-spacing:0.01em;
-      padding:10px 20px;border-radius:8px;transition:background 0.25s,transform 0.25s,box-shadow 0.25s;white-space:nowrap;
-    }
-    .pub-doi:hover{background:var(--accent);transform:translateY(-1px);box-shadow:0 6px 18px var(--accent-soft)}
-    .pub-doi svg{width:13px;height:13px;opacity:0.75}
-
-    /* YEAR DIVIDER */
-    .year-divider{display:flex;align-items:center;gap:14px;margin:36px 0 20px}
-    .year-divider:first-of-type{margin-top:0}
-    .year-label{font-family:var(--fdisplay);font-size:0.85rem;font-weight:700;color:var(--t3);letter-spacing:-0.01em;white-space:nowrap}
-    .year-line{flex:1;height:1px;background:var(--border)}
-
-    /* EYEBROW / TITLES */
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--fmono);font-size:0.72rem;color:var(--blue);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:10px}
-    .eyebrow::before{content:'';display:inline-block;width:18px;height:1px;background:var(--blue)}
-    .eyebrow.t{color:var(--teal)}.eyebrow.t::before{background:var(--teal)}
-    .s-title{font-family:var(--fdisplay);font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;letter-spacing:-0.035em;line-height:1.12;margin-bottom:10px;color:var(--t1)}
-    .s-sub{font-size:0.97rem;color:var(--t2);max-width:500px;line-height:1.7;margin-bottom:44px}
-
-    /* CORRESPONDENCE (letters & commentaries) */
-    #letters{border-top:1px solid var(--border)}
-    .s-count{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;padding:0 0.45em;margin-left:6px;vertical-align:middle;border-radius:999px;background:rgba(232,168,66,0.14);color:#B7791F;font-family:var(--fmono);font-size:0.42em;font-weight:600;letter-spacing:0}
-    html[data-theme="dark"] .s-count{color:var(--amber)}
-    .lt-list{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
-    .lt-card{position:relative;display:flex;gap:18px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px 26px 22px 22px;transition:box-shadow 0.3s var(--ease),transform 0.3s var(--ease),border-color 0.3s var(--ease)}
-    .lt-card:hover{box-shadow:0 14px 44px rgba(10,20,40,0.1);transform:translateY(-3px);border-color:rgba(232,168,66,0.55)}
-    .lt-mark{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:rgba(232,168,66,0.12);color:var(--amber);font-family:Georgia,'Times New Roman',serif;font-size:2.4rem;line-height:1;display:flex;align-items:flex-start;justify-content:center;padding-top:6px}
-    .lt-body{min-width:0;display:flex;flex-direction:column}
-    .lt-type{font-family:var(--fmono);font-size:0.64rem;color:var(--t2);font-weight:500;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px}
-    .lt-meta{font-family:var(--fmono);font-size:0.64rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.06em;line-height:1.6;margin-bottom:10px}
-    .lt-title{font-family:var(--fdisplay);font-size:1rem;font-weight:600;color:var(--t1);line-height:1.45;letter-spacing:-0.01em;margin-bottom:8px}
-    .lt-authors{font-size:0.8rem;color:var(--t3);margin-bottom:4px}
-    .lt-authors strong{color:var(--t1);font-weight:600}
-    .lt-link{margin-top:10px;font-size:0.84rem;font-weight:600;color:var(--blue);align-self:flex-start}
-    .lt-link:hover{text-decoration:underline}
-    .lt-link--soon{color:var(--t3);font-weight:500}
-    .lt-link--soon:hover{text-decoration:none}
-
-    /* TRIALS */
-    #trials{background:var(--off)}
-    .t-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-    .t-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:34px;position:relative;overflow:hidden;transition:box-shadow 0.25s,transform 0.25s}
-    .t-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--blue))}
-    .t-card:hover{box-shadow:0 12px 44px rgba(10,20,40,0.1);transform:translateY(-3px)}
-    .t-status{font-family:var(--fmono);font-size:0.68rem;color:var(--teal);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;display:flex;align-items:center;gap:6px}
-    .t-status .blink{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s ease infinite;flex-shrink:0}
-    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
-    .t-acronym{font-family:var(--fdisplay);font-size:2rem;font-weight:700;color:var(--t1);letter-spacing:-0.04em;margin-bottom:6px}
-    .t-full{font-size:0.85rem;color:var(--t2);line-height:1.55;margin-bottom:24px;font-style:italic}
-    .t-rows{display:flex;flex-direction:column;gap:11px}
-    .t-row{display:flex;gap:14px;align-items:baseline}
-    .t-key{font-family:var(--fmono);font-size:0.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.09em;width:76px;flex-shrink:0}
-    .t-val{font-size:0.875rem;color:var(--t1);font-weight:500;line-height:1.45}
-
-    /* CONTACT */
-    #contact{background:var(--navy);padding:var(--gap) 0}
-    #contact .eyebrow{color:var(--teal)}#contact .eyebrow::before{background:var(--teal)}
-    #contact .s-title{color:#fff}#contact .s-sub{color:rgba(255,255,255,0.45)}
-    .c-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-    .c-link{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:10px;padding:13px 20px;color:rgba(255,255,255,0.7);font-size:0.855rem;font-weight:500;transition:background 0.2s,border-color 0.2s,color 0.2s,transform 0.2s}
-    .c-link:hover{background:rgba(255,255,255,0.09);border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
-    .c-link svg{width:17px;height:17px;flex-shrink:0;opacity:0.7}
-    footer{background:#050E1B;padding:26px 28px;text-align:center;border-top:1px solid rgba(255,255,255,0.05)}
-    .ft{font-family:var(--fmono);font-size:0.75rem;color:rgba(255,255,255,0.5)}
-    .ft a{color:var(--teal)}
-
-    /* REVEAL */
-    .rv{opacity:0;transform:translateY(20px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
-    .rv.on{opacity:1;transform:translateY(0)}
-    .d1{transition-delay:0.07s}.d2{transition-delay:0.14s}.d3{transition-delay:0.21s}
-
-    /* RESPONSIVE */
-    @media(max-width:900px){
-      :root{--gap:64px}
-      .t-grid{grid-template-columns:1fr}
-      .sp-grid{grid-template-columns:1fr}
-      .lt-list{grid-template-columns:1fr}
-      .pub-top{gap:10px}
-      .pub-meta{gap:12px}
-      .nav-links{display:none}
-      .hamburger{display:flex}
-      .nav-links.open{display:flex;flex-direction:column;position:fixed;top:var(--nav);left:0;right:0;background:#09172B;padding:24px 28px 32px;gap:20px;border-bottom:1px solid rgba(255,255,255,0.08);z-index:8999}
-    }
-    @media(max-width:600px){
-      .pub-rail{width:44px;padding-top:22px}
-      .pub-index{font-size:1.2rem}
-      .pub-index-slash{display:none}
-      .pub-body{padding:20px 18px}
-      .pub-top{flex-direction:column;align-items:flex-start;gap:10px}
-      .pub-meta{flex-direction:column;align-items:flex-start}
-      .pub-doi{width:100%;justify-content:center}
-      .stats-i{padding:0 16px;grid-template-columns:repeat(2,1fr)}
-      .stat:nth-child(2n){border-right:none}
-      .stat:nth-child(-n+2){border-bottom:1px solid var(--border)}
-      .stat{padding:26px 8px}
-      .stat-n{font-size:2rem}
-      .stat-l{font-size:0.6rem;letter-spacing:0.06em}
-      .tl-row{padding-left:24px}
-      .cite{padding:0 16px 24px}
-      .cite-nums{gap:28px}
-      .sp-card{padding:22px 20px}
-      .lt-card{padding:20px 18px;gap:14px}
-      .lt-mark{width:34px;height:34px;font-size:2rem}
-      .tl-row::before{left:5px}
-      .tl-node{left:0}
-      .tl-when{display:none}
-    }
-    /* DARK MODE — light sections swap to dark tokens; nav, hero, contact and footer are dark in both */
-    :root{--tl-line:#D5DCE9}
-    html[data-theme="dark"]{--white:#0E1A2E;--off:#0A1424;--border:#22324D;--t1:#E8EEF8;--t2:#A9B6CC;--t3:#7486A3;--tl-line:#2A3B58;--purple:#A78BFA;--indigo:#8B93F8;--rose:#F07A93;--slate:#8A9AB5;--orange:#FB923C;--fuchsia:#E879F9;color-scheme:dark}
-    html[data-theme="dark"] .pub-doi:not(.pub-doi--soon){background:#1C2C47}
-    html[data-theme="dark"] .t-tab.active{background:var(--blue);border-color:var(--blue)}
-    html[data-theme="dark"] .grant-inner{box-shadow:0 0 0 1px var(--border)}
-    .nav-r{display:flex;align-items:center;gap:22px}
-    .theme-btn{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.75);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.2s,color 0.2s}
-    .theme-btn:hover,.theme-btn:focus-visible{border-color:var(--teal);color:var(--teal);outline:none}
-    .theme-btn svg{width:16px;height:16px}
-    .theme-btn .i-sun,html[data-theme="dark"] .theme-btn .i-moon{display:none}
-    html[data-theme="dark"] .theme-btn .i-sun{display:block}
-  </style>
+  <link rel="icon" href="public/favicon.png" type="image/png" sizes="512x512">
+  <link rel="icon" href="public/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="preload" href="public/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="nav">
-  <div class="nav-i">
-    <a href="index.html" class="nav-logo">DV<em>.</em></a>
-    <div class="nav-r">
-      <ul class="nav-links" id="nl">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="research.html" class="active">Research</a></li>
-        <li><a href="index.html#agents">AI Agents</a></li>
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="mailto:dhibinvikash@outlook.com" class="cta">Get in Touch</a></li>
-      </ul>
-      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav">
+  <a class="me" href="index.html" aria-label="Dr. Dhibin Vikash K P, home"><img src="public/avatar.webp" alt="" width="224" height="224"><span>Dr. Dhibin Vikash K P</span></a>
+  <nav class="pill" aria-label="Main">
+    <ul class="nav-links" id="nl">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="research.html" class="active" aria-current="page">Research</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#agents">AI agents</a></li>
+      <li><a href="index.html#trials">Trials</a></li>
+    </ul>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode">
         <svg class="i-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
         <svg class="i-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-      </button>
-      <button class="hamburger" id="hbg" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</nav>
-
-<!-- PAGE HERO -->
+    </button>
+    <button class="hamburger" id="hbg" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nl"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </nav>
+  <a class="btn hello" href="mailto:dhibinvikash@outlook.com"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg><span>Email me</span><i class="hand" aria-hidden="true">👋</i></a>
+</header>
+<main id="main">
 <section id="page-hero">
-  <div class="hero-glow"></div>
-  <div class="hero-spot" id="heroSpot"></div>
-  <div class="hero-inner">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="index.html" class="bc-link">Home</a>
-      <span class="bc-sep">→</span>
-      <span class="bc-cur">Research & Publications</span>
-    </nav>
-    <div class="page-eyebrow rv">Scientific Output</div>
-    <h1 class="page-title rv d1">Research &<br><span class="grad">Publications</span></h1>
-    <p class="page-sub rv d2">Peer-reviewed manuscripts across spine surgery, clinical AI evaluation, and evidence synthesis — published in Q1/Q2 international journals.</p>
+  <div class="wrap">
+    <h1>Research and publications</h1>
+    <p>AI in healthcare first, then evidence synthesis, global health and surgical outcomes, with my letters and trials alongside.</p>
   </div>
 </section>
 
 <!-- STATS -->
 <section id="stats">
   <div class="stats-i">
-    <div class="stat rv">
-      <div class="stat-n"><span class="counter blue" data-to="20">0</span></div>
+    <div class="stat">
+      <div class="stat-n"><span class="counter blue" data-to="20">20</span></div>
       <div class="stat-l">Peer-Reviewed Publications</div>
     </div>
-    <div class="stat rv d1">
-      <div class="stat-n"><span class="counter teal" data-to="9">0</span></div>
+    <div class="stat">
+      <div class="stat-n"><span class="counter teal" data-to="9">9</span></div>
       <div class="stat-l">Peer-Reviewed Journals</div>
     </div>
-    <div class="stat rv d2">
-      <div class="stat-n"><span class="counter" data-to="2">0</span></div>
+    <div class="stat">
+      <div class="stat-n"><span class="counter" data-to="2">2</span></div>
       <div class="stat-l">Clinical Trials</div>
     </div>
-    <div class="stat rv d3">
-      <div class="stat-n"><span class="counter amber" data-to="3">0</span></div>
+    <div class="stat">
+      <div class="stat-n"><span class="counter amber" data-to="3">3</span></div>
       <div class="stat-l">Letters &amp; Commentaries</div>
     </div>
   </div>
-  <div class="cite rv">
+  <div class="cite">
     <div class="cite-text">
       <span class="cite-eyebrow">ResearchGate · Citation metrics</span>
       <strong>1 year into research</strong>
       <span class="cite-note">First paper published February 2026 · updated December 2026 · <a href="https://www.researchgate.net/profile/Dhibin-Vikash-K-P/" target="_blank" rel="noopener">View profile →</a></span>
     </div>
     <div class="cite-nums">
-      <div><span class="counter" data-to="20.3" data-dec="1">0</span><small>Research Interest</small></div>
-      <div><span class="counter" data-to="17">0</span><small>Citations</small></div>
-      <div><span class="counter" data-to="3">0</span><small>h-index</small></div>
+      <div><span class="counter" data-to="20.3" data-dec="1">20.3</span><small>Research Interest</small></div>
+      <div><span class="counter" data-to="17">17</span><small>Citations</small></div>
+      <div><span class="counter" data-to="3">3</span><small>h-index</small></div>
     </div>
   </div>
 </section>
@@ -429,18 +85,10 @@
      Key takeaways come only from each article's own text (abstract or full text), never from elsewhere. -->
 <section id="spotlight" class="sec">
   <div class="sec-i">
-    <div class="eyebrow rv">Research Spotlight</div>
-    <h2 class="s-title rv d1">Featured Papers</h2>
-    <p class="s-sub rv d2">Selected papers, with what each one found.</p>
+    <h2 class="s-title">Featured Papers</h2>
+    <p class="s-sub">Selected papers, with what each one found.</p>
     <div class="sp-grid">
-      <article class="sp-card rv" style="--accent:var(--green)">
-        <div class="sp-meta">JBJS Open Access · SR / Meta-Analysis · Corresponding Author</div>
-        <span class="sp-title">Is Morbid Obesity a Risk Factor or Simply a Surgical Challenge? A Systematic Review and Meta-Analysis of Spine Surgery Outcomes</span>
-        <div class="sp-label">Key takeaways</div>
-        <p class="sp-pending">Accepted and in production. Takeaways will be added from the article once it is published.</p>
-        <span class="sp-link sp-link--soon">DOI coming soon</span>
-      </article>
-      <article class="sp-card rv d1" style="--accent:var(--green)">
+      <article class="sp-card" style="--accent:var(--green)">
         <div class="sp-meta">Aug 2026 · JBJS Open Access · Agentic AI · SR Automation</div>
         <a class="sp-title" href="https://doi.org/10.2106/jbjs.oa.26.00102" target="_blank" rel="noopener">A Locally Executed Agentic AI Framework for Deduplication, Screening, and Structured Data Extraction in Spine Surgery Systematic Reviews: A PRISMA-trAIce Compliant Evaluation</a>
         <div class="sp-authors">Muthu S, <strong>Dhibin Vikash K P</strong>, Viswanathan VK, Rajappan Chandra SK, Sharun K</div>
@@ -451,6 +99,13 @@
         </ul>
         <a class="sp-link" href="https://doi.org/10.2106/jbjs.oa.26.00102" target="_blank" rel="noopener">Read the paper →</a>
       </article>
+      <article class="sp-card" style="--accent:var(--green)">
+        <div class="sp-meta">JBJS Open Access · SR / Meta-Analysis · Corresponding Author</div>
+        <span class="sp-title">Is Morbid Obesity a Risk Factor or Simply a Surgical Challenge? A Systematic Review and Meta-Analysis of Spine Surgery Outcomes</span>
+        <div class="sp-label">Key takeaways</div>
+        <p class="sp-pending">Accepted and in production. Takeaways will be added from the article once it is published.</p>
+        <span class="sp-link sp-link--soon">DOI coming soon</span>
+      </article>
     </div>
   </div>
 </section>
@@ -459,12 +114,15 @@
 <section id="publications" class="sec">
   <div class="sec-i">
 
-    <div class="search-row rv">
+    <div class="search-row">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
       <input type="search" id="pub-search" placeholder="Search titles, journals, study types…" aria-label="Search publications" autocomplete="off">
     </div>
 
-    <div class="filter-row journal-row rv">
+    <div class="filter-row theme-row" id="theme-row">
+      <span class="filter-label">Theme:</span>
+    </div>
+    <div class="filter-row journal-row">
       <span class="filter-label">Journal:</span>
       <button class="f-tab active" data-filter="all">All (22)</button>
       <button class="f-tab" data-filter="gsj">Global Spine Journal (6)</button>
@@ -482,9 +140,6 @@
         </select>
       </div>
     </div>
-    <div class="filter-row theme-row rv" id="theme-row">
-      <span class="filter-label">Theme:</span>
-    </div>
 
     <div class="pub-list" id="pub-list">
 
@@ -494,7 +149,7 @@
       </div>
 
       <!-- Bayesian APC forecasts of GBD estimates vs naive baselines (Journal of Evaluation in Clinical Practice, accepted 9 Dec 2026, DOI pending) -->
-      <article class="pub-card jecp rv" data-journal="jecp" data-themes="global methods" data-date="2026-12">
+      <article class="pub-card jecp" data-journal="jecp" data-themes="global methods" data-date="2026-12">
         <div class="pub-rail">
           <div class="pub-index">01</div>
           <div class="pub-index-slash">/ 22</div>
@@ -520,7 +175,7 @@
       </article>
 
       <!-- Industry funding in CDA vs ACDF SR/MA (Global Spine Journal, published online 9 Dec 2026, DOI 10.1177/21925682261517220) -->
-      <article class="pub-card gsj rv" data-journal="gsj" data-themes="spine evidence" data-date="2026-12">
+      <article class="pub-card gsj" data-journal="gsj" data-themes="spine evidence" data-date="2026-12">
         <div class="pub-rail">
           <div class="pub-index">02</div>
           <div class="pub-index-slash">/ 22</div>
@@ -546,7 +201,7 @@
       </article>
 
       <!-- Obesity and cervical spine surgery outcomes SR/MA (Clinical Spine Surgery, accepted 4 Dec 2026, DOI pending) -->
-      <article class="pub-card css rv" data-journal="css" data-themes="spine evidence" data-date="2026-12">
+      <article class="pub-card css" data-journal="css" data-themes="spine evidence" data-date="2026-12">
         <div class="pub-rail">
           <div class="pub-index">03</div>
           <div class="pub-index-slash">/ 22</div>
@@ -572,7 +227,7 @@
       </article>
 
       <!-- Morbid Obesity Spine Surgery SR/MA (JBJSOA-D-26-00231R3, in production, DOI pending: 10.2106/JBJS.OA.26.00231) -->
-      <article class="pub-card jbjs rv" data-journal="jbjs" data-themes="spine evidence" data-date="2026-11">
+      <article class="pub-card jbjs" data-journal="jbjs" data-themes="spine evidence" data-date="2026-11">
         <div class="pub-rail">
           <div class="pub-index">04</div>
           <div class="pub-index-slash">/ 22</div>
@@ -598,7 +253,7 @@
       </article>
 
       <!-- Proximal Junctional Odontoid Fracture (published 16 Nov 2026) -->
-      <article class="pub-card esj rv" data-journal="esj" data-themes="spine evidence" data-date="2026-11">
+      <article class="pub-card esj" data-journal="esj" data-themes="spine evidence" data-date="2026-11">
         <div class="pub-rail">
           <div class="pub-index">05</div>
           <div class="pub-index-slash">/ 22</div>
@@ -625,7 +280,7 @@
       </article>
 
       <!-- INOM Evidence Map preprint (11 Nov 2026) -->
-      <article class="pub-card rsq rv" data-journal="rsq" data-themes="spine evidence methods" data-date="2026-11">
+      <article class="pub-card rsq" data-journal="rsq" data-themes="spine evidence methods" data-date="2026-11">
         <div class="pub-rail">
           <div class="pub-index">06</div>
           <div class="pub-index-slash">/ 22</div>
@@ -652,7 +307,7 @@
       </article>
 
       <!-- INOM Diagnostic Accuracy preprint (10 Nov 2026) -->
-      <article class="pub-card rsq rv" data-journal="rsq" data-themes="spine evidence methods" data-date="2026-11">
+      <article class="pub-card rsq" data-journal="rsq" data-themes="spine evidence methods" data-date="2026-11">
         <div class="pub-rail">
           <div class="pub-index">07</div>
           <div class="pub-index-slash">/ 22</div>
@@ -679,7 +334,7 @@
       </article>
 
       <!-- GBD 2023 low back pain India (Accepted JBJS Open Access, DOI pending) -->
-      <article class="pub-card jbjs rv" data-journal="jbjs" data-themes="global spine" data-date="2026-10">
+      <article class="pub-card jbjs" data-journal="jbjs" data-themes="global spine" data-date="2026-10">
         <div class="pub-rail">
           <div class="pub-index">08</div>
           <div class="pub-index-slash">/ 22</div>
@@ -704,7 +359,7 @@
         </div>
       </article>
 
-      <article class="pub-card joa rv" data-journal="joa" data-themes="knee ai" data-date="2026-10">
+      <article class="pub-card joa" data-journal="joa" data-themes="knee ai" data-date="2026-10">
         <div class="pub-rail">
           <div class="pub-index">09</div>
           <div class="pub-index-slash">/ 22</div>
@@ -731,7 +386,7 @@
       </article>
 
       <!-- Aggressive Lesions of C2 Vertebra (published 27 Sep 2026) -->
-      <article class="pub-card ijo rv" data-journal="ijo" data-themes="spine evidence" data-date="2026-09">
+      <article class="pub-card ijo" data-journal="ijo" data-themes="spine evidence" data-date="2026-09">
         <div class="pub-rail">
           <div class="pub-index">10</div>
           <div class="pub-index-slash">/ 22</div>
@@ -757,7 +412,7 @@
         </div>
       </article>
 
-      <article class="pub-card jocr rv" data-journal="jocr" data-themes="spine" data-date="2026-08">
+      <article class="pub-card jocr" data-journal="jocr" data-themes="spine" data-date="2026-08">
         <div class="pub-rail">
           <div class="pub-index">11</div>
           <div class="pub-index-slash">/ 22</div>
@@ -783,7 +438,7 @@
         </div>
       </article>
 
-      <article class="pub-card jbjs rv" data-journal="jbjs" data-themes="spine evidence methods ai" data-date="2026-08">
+      <article class="pub-card jbjs" data-journal="jbjs" data-themes="spine evidence methods ai" data-date="2026-08">
         <div class="pub-rail">
           <div class="pub-index">12</div>
           <div class="pub-index-slash">/ 22</div>
@@ -809,7 +464,7 @@
         </div>
       </article>
 
-      <article class="pub-card esj rv" data-journal="esj" data-themes="spine evidence" data-date="2026-07">
+      <article class="pub-card esj" data-journal="esj" data-themes="spine evidence" data-date="2026-07">
         <div class="pub-rail">
           <div class="pub-index">13</div>
           <div class="pub-index-slash">/ 22</div>
@@ -835,7 +490,7 @@
         </div>
       </article>
 
-      <article class="pub-card esj rv" data-journal="esj" data-themes="spine evidence" data-date="2026-07">
+      <article class="pub-card esj" data-journal="esj" data-themes="spine evidence" data-date="2026-07">
         <div class="pub-rail">
           <div class="pub-index">14</div>
           <div class="pub-index-slash">/ 22</div>
@@ -861,7 +516,7 @@
         </div>
       </article>
 
-      <article class="pub-card gsj rv" data-journal="gsj" data-themes="spine evidence" data-date="2026-06">
+      <article class="pub-card gsj" data-journal="gsj" data-themes="spine evidence" data-date="2026-06">
         <div class="pub-rail">
           <div class="pub-index">15</div>
           <div class="pub-index-slash">/ 22</div>
@@ -887,7 +542,7 @@
         </div>
       </article>
 
-      <article class="pub-card esj rv d1" data-journal="esj" data-themes="spine evidence" data-date="2026-06">
+      <article class="pub-card esj" data-journal="esj" data-themes="spine evidence" data-date="2026-06">
         <div class="pub-rail">
           <div class="pub-index">16</div>
           <div class="pub-index-slash">/ 22</div>
@@ -913,7 +568,7 @@
         </div>
       </article>
 
-      <article class="pub-card ijo rv d2" data-journal="ijo" data-themes="methods ai knee" data-date="2026-05">
+      <article class="pub-card ijo" data-journal="ijo" data-themes="methods ai knee" data-date="2026-05">
         <div class="pub-rail">
           <div class="pub-index">17</div>
           <div class="pub-index-slash">/ 22</div>
@@ -939,7 +594,7 @@
         </div>
       </article>
 
-      <article class="pub-card gsj rv" data-journal="gsj" data-themes="spine evidence" data-date="2026-04">
+      <article class="pub-card gsj" data-journal="gsj" data-themes="spine evidence" data-date="2026-04">
         <div class="pub-rail">
           <div class="pub-index">18</div>
           <div class="pub-index-slash">/ 22</div>
@@ -965,7 +620,7 @@
         </div>
       </article>
 
-      <article class="pub-card gsj rv d1" data-journal="gsj" data-themes="spine evidence" data-date="2026-03">
+      <article class="pub-card gsj" data-journal="gsj" data-themes="spine evidence" data-date="2026-03">
         <div class="pub-rail">
           <div class="pub-index">19</div>
           <div class="pub-index-slash">/ 22</div>
@@ -991,7 +646,7 @@
         </div>
       </article>
 
-      <article class="pub-card wjr rv d2" data-journal="wjr" data-themes="spine" data-date="2026-03">
+      <article class="pub-card wjr" data-journal="wjr" data-themes="spine" data-date="2026-03">
         <div class="pub-rail">
           <div class="pub-index">20</div>
           <div class="pub-index-slash">/ 22</div>
@@ -1017,7 +672,7 @@
         </div>
       </article>
 
-      <article class="pub-card gsj rv" data-journal="gsj" data-themes="spine evidence" data-date="2026-02">
+      <article class="pub-card gsj" data-journal="gsj" data-themes="spine evidence" data-date="2026-02">
         <div class="pub-rail">
           <div class="pub-index">21</div>
           <div class="pub-index-slash">/ 22</div>
@@ -1043,7 +698,7 @@
         </div>
       </article>
 
-      <article class="pub-card gsj rv d1" data-journal="gsj" data-themes="spine" data-date="2026-02">
+      <article class="pub-card gsj" data-journal="gsj" data-themes="spine" data-date="2026-02">
         <div class="pub-rail">
           <div class="pub-index">22</div>
           <div class="pub-index-slash">/ 22</div>
@@ -1070,9 +725,7 @@
       </article>
 
     </div>
-    <div id="empty-state" style="display:none;text-align:center;padding:60px 0">
-      <div style="font-family:var(--fmono);font-size:0.8rem;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase">No publications match</div>
-    </div>
+    <div id="empty-state" style="display:none">No papers match. Clear the search or choose All.</div>
   </div>
 </section>
 
@@ -1080,12 +733,11 @@
      so they stay out of the publication list, timeline and peer-reviewed counts. -->
 <section id="letters" class="sec">
   <div class="sec-i">
-    <div class="eyebrow rv">Correspondence</div>
-    <h2 class="s-title rv d1">Letters &amp; Commentaries <span class="s-count" title="Letters and commentaries">3</span></h2>
-    <p class="s-sub rv d2">Letters to the editor and critical commentaries engaging with published research.</p>
+    <h2 class="s-title">Letters &amp; Commentaries <span class="s-count" title="Letters and commentaries">3</span></h2>
+    <p class="s-sub">Letters to the editor and critical commentaries engaging with published research.</p>
     <div class="lt-list">
       <!-- Patient Safety in Surgery, accepted 17 Dec 2026 (proofs stage), DOI from proofs mail -->
-      <article class="lt-card rv">
+      <article class="lt-card">
         <div class="lt-mark" aria-hidden="true">&ldquo;</div>
         <div class="lt-body">
           <div class="lt-type">Letter to the Editor</div>
@@ -1094,7 +746,7 @@
           <a class="lt-link" href="https://doi.org/10.1186/s13037-026-00525-8" target="_blank" rel="noopener">Read the letter →</a>
         </div>
       </article>
-      <article class="lt-card rv d1">
+      <article class="lt-card">
         <div class="lt-mark" aria-hidden="true">&ldquo;</div>
         <div class="lt-body">
           <div class="lt-type">Critical Commentary</div>
@@ -1105,7 +757,7 @@
         </div>
       </article>
       <!-- Journal of Orthopaedic Trauma, accepted (awaiting publication), DOI pending -->
-      <article class="lt-card rv d2">
+      <article class="lt-card">
         <div class="lt-mark" aria-hidden="true">&ldquo;</div>
         <div class="lt-body">
           <div class="lt-type">Letter to the Editor</div>
@@ -1119,14 +771,13 @@
 </section>
 
 <!-- CLINICAL TRIALS -->
-<section id="trials" class="sec">
+<section id="trials" class="sec night">
   <div class="sec-i">
-    <div class="eyebrow t rv">Active Involvement</div>
-    <h2 class="s-title rv d1">Clinical Trials</h2>
-    <p class="s-sub rv d2">Multicentric trials advancing surgical evidence — as investigator and coordinator across global centers.</p>
+    <h2 class="s-title">Clinical Trials</h2>
+    <p class="s-sub">Multicentric trials advancing surgical evidence — as investigator and coordinator across global centers.</p>
     <div class="t-grid">
-      <div class="t-card rv">
-        <div class="t-status"><span class="blink"></span>Active · Jan 2026 – Dec 2026</div>
+      <div class="t-card">
+        <div class="t-status">Active · Jan 2026 – Dec 2026</div>
         <div class="t-acronym">SCOPE</div>
         <div class="t-full">Surgeons' Learning Curve Over Proficiency in Endoscopic Spine Surgery</div>
         <div class="t-rows">
@@ -1136,8 +787,8 @@
           <div class="t-row"><div class="t-key">Aim</div><div class="t-val">Define proficiency benchmarks via CUSUM analysis across international centers</div></div>
         </div>
       </div>
-      <div class="t-card rv d1">
-        <div class="t-status" style="color:var(--t3)"><span style="width:6px;height:6px;border-radius:50%;background:var(--t3);display:inline-block;flex-shrink:0"></span>Completed · Jun–Aug 2025</div>
+      <div class="t-card">
+        <div class="t-status">Completed · Jun–Aug 2025</div>
         <div class="t-acronym">DRAGON</div>
         <div class="t-full">Surgical Drapes: Resistance Against infection and cost-effectiveness in Orthopedic operatioNs</div>
         <div class="t-rows">
@@ -1154,12 +805,10 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="sec-i">
-    <div class="eyebrow t rv">Let's Connect</div>
-    <h2 class="s-title rv d1">Get in Touch</h2>
-    <p class="s-sub rv d2">Open to research collaborations, clinical AI projects, and academic opportunities worldwide.</p>
-    <div class="c-links rv d2">
-      <a href="mailto:dhibinvikash@outlook.com" class="c-link">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>Email</a>
+    <h2 class="s-title">Let's work together</h2>
+    <p class="s-sub">I'm open to research collaborations, clinical AI projects and fellowships, anywhere in the world.</p>
+    <a class="btn" href="mailto:dhibinvikash@outlook.com">dhibinvikash@outlook.com</a>
+    <div class="c-links">
       <a href="https://www.researchgate.net/profile/Dhibin-Vikash-K-P/" target="_blank" rel="noopener" class="c-link">
         <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 00-.112.437 8.365 8.365 0 00-.078.53 9 9 0 00-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 00.014 1.017 9 9 0 00.05.727 7.946 7.946 0 00.078.53c.03.18.078.32.112.437.244.743.65 1.303 1.213 1.68.565.375 1.255.565 2.073.565.818 0 1.508-.19 2.073-.565.564-.377.97-.937 1.214-1.68a3.222 3.222 0 00.112-.437c.03-.18.058-.35.077-.53.02-.18.037-.453.051-.727a31 31 0 00.014-1.017 31.121 31.121 0 00-.014-1.016 9.01 9.01 0 00-.051-.727 7.946 7.946 0 00-.077-.53 3.222 3.222 0 00-.112-.437c-.245-.744-.65-1.303-1.214-1.68C21.094.19 20.404 0 19.586 0zM8.217 2.952a7 7 0 100 14 7 7 0 000-14z"/></svg>ResearchGate</a>
       <a href="https://github.com/DHIBIN-VIKASH" target="_blank" rel="noopener" class="c-link">
@@ -1168,39 +817,25 @@
         <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
       <a href="https://orcid.org/0000-0003-1071-0084" target="_blank" rel="noopener" class="c-link">
         <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 01-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 3.872-2.484 3.872-3.722 0-2.016-1.284-3.722-3.862-3.722h-2.307z"/></svg>ORCID</a>
+      <a href="https://www.instagram.com/dhibin_vikash/" target="_blank" rel="noopener" class="c-link ig" aria-label="Instagram: @dhibin_vikash">Instagram</a>
     </div>
   </div>
 </section>
+</main>
 
-<footer>
-  <p class="ft">© 2026 <a href="index.html">Dhibin Vikash K P</a> &nbsp;·&nbsp; Physician-Scientist · AI in Healthcare &nbsp;·&nbsp; <a href="mailto:dhibinvikash@outlook.com">dhibinvikash@outlook.com</a></p>
-</footer>
+<footer><span>© 2026 Dr. Dhibin Vikash K P</span><a href="index.html">Home</a><a href="research.html">Research</a><a href="research.html#letters">Letters</a></footer>
 
+<script src="site.js"></script>
+<script src="fx.js"></script>
 <script>
-  /* CURSOR SPOTLIGHT */
-  (function(){
-    const hero=document.getElementById('page-hero'),spot=document.getElementById('heroSpot');
-    if(!hero||!spot||window.matchMedia('(pointer: coarse)').matches)return;
-    let raf;
-    hero.addEventListener('pointermove',e=>{
-      const r=hero.getBoundingClientRect();
-      const x=((e.clientX-r.left)/r.width)*100,y=((e.clientY-r.top)/r.height)*100;
-      cancelAnimationFrame(raf);
-      raf=requestAnimationFrame(()=>{spot.style.setProperty('--mx',x+'%');spot.style.setProperty('--my',y+'%')});
-    });
-  })();
-
-  /* NAV */
-  const hbg=document.getElementById('hbg'),nl=document.getElementById('nl');
-  hbg.addEventListener('click',()=>nl.classList.toggle('open'));
-  nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
-
   /* VERTICAL TIMELINE — wrap each card in a row with a point on the line, in the card's journal colour,
      labelled with the month and year from the card's data-date (YYYY-MM), e.g. "Nov 26" */
   const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const THEMES={spine:'Spine',evidence:'Evidence Synthesis',methods:'Research Methods',ai:'AI in Healthcare',knee:'Knee',global:'Global Health'};
+  const THEMES={ai:'AI in Healthcare',evidence:'Evidence Synthesis',methods:'Research Methods',spine:'Spine',knee:'Knee',global:'Global Health'};
   const pubList=document.getElementById('pub-list'),cards=Array.from(pubList.querySelectorAll('.pub-card'));
-  const themesOf=c=>(c.dataset.themes||'').split(/\s+/).filter(k=>THEMES[k]);
+  /* always listed in the THEMES order, so AI in Healthcare (the core focus) leads */
+  const themesOf=c=>{const has=(c.dataset.themes||'').split(/\s+/);return Object.keys(THEMES).filter(k=>has.includes(k))};
+  const SPARK='<svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3l2.200 6.300L19.500 11.500l-6.300 2.200L11 20l-2.200-6.300L2.500 11.500l6.300-2.200zM19 2l.9 2.600L22.500 5.500l-2.600.9L19 9l-.9-2.600L15.500 5.500l2.600-.9z"/></svg>';
   cards.forEach(c=>{
     const keys=themesOf(c);
     if(keys.length){
@@ -1208,7 +843,7 @@
       box.className='pub-themes';
       keys.forEach(k=>{
         const b=document.createElement('button');
-        b.type='button';b.className='pub-theme';b.dataset.theme=k;b.textContent=THEMES[k];
+        b.type='button';b.className='pub-theme';b.dataset.theme=k;b.textContent=THEMES[k];if(k==='ai')b.insertAdjacentHTML('afterbegin',SPARK);
         b.title='Show all '+THEMES[k]+' papers';
         box.append(b);
       });
@@ -1234,22 +869,12 @@
     row.append(node,c);
   });
 
-  /* SCROLL REVEAL */
-  const rvEls=document.querySelectorAll('.rv');
-  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}})},{threshold:0.06,rootMargin:'0px 0px -30px 0px'});
-  rvEls.forEach(el=>obs.observe(el));
-  document.querySelectorAll('#page-hero .rv').forEach((el,i)=>setTimeout(()=>el.classList.add('on'),80+i*100));
-
-  /* COUNTER */
-  const counters=document.querySelectorAll('.counter');
-  const cObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=parseFloat(el.dataset.to),dec=parseInt(el.dataset.dec||'0',10),step=to/(900/16);let cur=0;const t=setInterval(()=>{cur+=step;if(cur>=to){cur=to;clearInterval(t)}el.textContent=dec?cur.toFixed(dec):Math.floor(cur)},16);cObs.unobserve(el)})},{threshold:0.5});
-  counters.forEach(el=>cObs.observe(el));
-
   /* FILTER + SORT — rows (card + its timeline point) are what move and hide */
   const tabs=document.querySelectorAll('.f-tab'),empty=document.getElementById('empty-state'),dividers=pubList.querySelectorAll('.year-divider'),sortSel=document.getElementById('sort-sel');
   const originalOrder=Array.from(pubList.children);
   const GROUPS={other:['css','jecp','joa','jocr','wjr']};
   const JOURNAL_ORDER=['gsj','esj','jbjs','ijo','css','jecp','joa','jocr','wjr','rsq'];
+  const swap=f=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches?document.startViewTransition(f):f();
   const state={filter:'all',theme:'all',sort:'newest',q:''};
   const themeRow=document.getElementById('theme-row');
   const themeTabs=['all',...Object.keys(THEMES)].map(k=>{
@@ -1257,7 +882,7 @@
     const b=document.createElement('button');
     b.type='button';b.className='t-tab'+(k==='all'?' active':'');b.dataset.theme=k;
     b.append(k==='all'?'All themes':THEMES[k]);
-    const s=document.createElement('span');s.className='n';s.textContent=n;b.append(s);
+    if(k==='ai')b.insertAdjacentHTML('afterbegin',SPARK);
     b.hidden=n===0;
     themeRow.append(b);
     return b;
@@ -1265,7 +890,7 @@
   function setTheme(k){
     state.theme=k;
     themeTabs.forEach(t=>t.classList.toggle('active',t.dataset.theme===k));
-    apply();
+    swap(apply);
   }
   themeTabs.forEach(t=>t.addEventListener('click',()=>setTheme(t.dataset.theme)));
   pubList.addEventListener('click',e=>{
@@ -1302,23 +927,11 @@
       tabs.forEach(t=>t.classList.remove('active'));
       tab.classList.add('active');
       state.filter=tab.dataset.filter;
-      apply();
+      swap(apply);
     });
   });
-  sortSel.addEventListener('change',()=>{state.sort=sortSel.value;apply()});
+  sortSel.addEventListener('change',()=>{state.sort=sortSel.value;swap(apply)});
   document.getElementById('pub-search').addEventListener('input',e=>{state.q=e.target.value.trim().toLowerCase();apply()});
-  /* THEME TOGGLE — the head script sets the initial theme */
-  (function(){
-    const btn=document.getElementById('theme-btn'),root=document.documentElement;
-    const sync=()=>{const d=root.getAttribute('data-theme')==='dark';btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');btn.setAttribute('aria-pressed',String(d))};
-    sync();
-    btn.addEventListener('click',()=>{
-      const d=root.getAttribute('data-theme')!=='dark';
-      if(d)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
-      try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}
-      sync();
-    });
-  })();
 </script>
 </body>
 </html>
